@@ -1,0 +1,108 @@
+.mat-mdc-checkbox-ripple,
+.mdc-checkbox__ripple {
+  display: none;
+}
+
+.mdc-checkbox .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background,
+.mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background,
+.mdc-checkbox .mdc-checkbox__native-control[data-indeterminate=true]:enabled~.mdc-checkbox__background {
+  border-color: #003b75;
+  background-color: #003b75;
+  width: 20px;
+  height: 20px;
+}
+
+.mdc-checkbox__background {
+  width: 20px;
+  height: 20px;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-checkbox label {
+  float: none;
+  display: inline-block;
+  width: auto;
+  cursor: pointer;
+  position: relative;
+  margin-left: 6px;
+  top: 2px;
+  color: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-radio-button label {
+  float: none;
+  display: inline-block;
+  width: auto;
+  cursor: pointer;
+  position: relative;
+  margin-left: 6px;
+  top: 2px;
+  color: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-radio-button .mdc-radio {
+  padding: 0px;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-checkbox .mdc-checkbox {
+  padding: 0px;
+  margin: 0px;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__background {
+  top: 0px;
+  left: 0px;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-radio-button .mdc-form-field {
+  color: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+}
+.elliptical_blast_template .template-main-container .mat-mdc-radio-button .mdc-form-field label {
+  cursor: pointer;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-checkbox .mdc-form-field {
+  color: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+.elliptical_blast_template .template-main-container .mat-mdc-checkbox .mdc-form-field label{
+  cursor: pointer;
+}
+
+.elliptical_blast_template .template-main-container .page_container .form-wrap .radio-checkbox-field-holder {
+  display: block;
+  width: 100%;
+}
+
+.elliptical_blast_template .template-main-container .page_container .form-wrap .mat-mdc-radio-button~.mat-mdc-radio-button {
+  margin-left: 16px;
+}
+
+.elliptical_blast_template .template-main-container .page_container .form-wrap .mat-mdc-checkbox {
+  margin-left: 16px;
+}
+
+.elliptical_blast_template .template-main-container .parent_container .main_container .page_container .registration_container .form-wrap .mat-mdc-checkbox:first-of-type {
+  margin-left: 0px;
+}
+
+.has-error .mat-mdc-radio-group {
+  border: 1px solid #ED1C24 !important;
+  padding: 5px !important;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.has-error .checkbox-group {
+  border: 1px solid #ED1C24 !important;
+  padding: 5px !important;
+  display: flex;
+  flex-wrap: wrap;
+}

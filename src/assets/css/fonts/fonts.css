@@ -1,0 +1,135 @@
+@font-face {
+  font-family: 'AvenirLTStd-Black';
+  src: url('AvenirLTStd-Black.eot');
+  src: url('AvenirLTStd-Black.eot?#iefix') format('embedded-opentype'),
+    /*url('AvenirLTStd-Black.woff2') format('woff2'),*/
+  url('AvenirLTStd-Black.woff') format('woff'),
+  url('AvenirLTStd-Black.ttf') format('truetype'),
+  url('AvenirLTStd-Black.svg#flama_condensedextrabold') format('svg');
+  font-weight: normal;
+  font-style: normal;
+
+}
+@font-face {
+  font-family: 'Avenir-Black';
+  src: url('Avenir-Book.eot');
+  src: url('Avenir-Book.eot?#iefix') format('embedded-opentype'),
+  url('Avenir-Book.ttf') format('truetype'),
+  url('Avenir-Book.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-Bold';
+  src: url('EndzoneSans-Bold.eot');
+  src: url('EndzoneSans-Bold.woff') format('woff'), url('EndzoneSans-Bold.ttf') format('truetype'), url('EndzoneSans-Bold.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-BoldItalic';
+  src: url('EndzoneSans-BoldItalic.eot');
+  src: url('EndzoneSans-BoldItalic.woff') format('woff'), url('EndzoneSans-BoldItalic.ttf') format('truetype'), url('EndzoneSans-BoldItalic.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-Light';
+  src: url('EndzoneSans-Light.eot');
+  src: url('EndzoneSans-Light.woff') format('woff'), url('EndzoneSans-Light.ttf') format('truetype'), url('EndzoneSans-Light.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-LightItalic';
+  src: url('EndzoneSans-LightItalic.eot');
+  src: url('EndzoneSans-LightItalic.woff') format('woff'), url('EndzoneSans-LightItalic.ttf') format('truetype'), url('EndzoneSans-LightItalic.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-Medium';
+  src: url('EndzoneSans-Medium.eot');
+  src: url('EndzoneSans-Medium.woff') format('woff'), url('EndzoneSans-Medium.ttf') format('truetype'), url('EndzoneSans-Medium.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSans-MediumItalic';
+  src: url('EndzoneSans-MediumItalic.eot');
+  src: url('EndzoneSans-MediumItalic.woff') format('woff'), url('EndzoneSans-MediumItalic.ttf') format('truetype'), url('EndzoneSans-MediumItalic.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EndzoneSlab-Bold';
+  src: url('EndzoneSlab-Bold.eot');
+  src: url('EndzoneSlab-Bold.woff') format('woff'), url('EndzoneSlab-Bold.ttf') format('truetype'), url('EndzoneSlab-Bold.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Arial-BoldMT';
+  src: url('Arial-BoldMT.eot');
+  src: url('Arial-BoldMT.woff') format('woff'), url('Arial-BoldMT.ttf') format('truetype'), url('Arial-BoldMT.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ArialMT';
+  src: url('Arial_MT.eot?v=2020');
+  src: url('Arial_MT.woff?v=2020') format('woff'), url('Arial_MT.ttf?v=2020') format('truetype'), url('Arial_MT.svg?v=2020') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'HelveticaNeue-Bold';
+  src: url('HelveticaNeue-Bold.eot');
+  src: url('HelveticaNeue-Bold.woff') format('woff'), url('HelveticaNeue-Bold.ttf') format('truetype'), url('HelveticaNeue-Bold.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+@font-face {
+  font-family: 'All-ProSans-Bold';
+  src: url('All-ProSans-Bold.eot?#iefix') format('embedded-opentype'),  url('All-ProSans-Bold.otf')  format('opentype'),
+  url('All-ProSans-Bold.woff') format('woff'), url('All-ProSans-Bold.ttf')  format('truetype'), url('All-ProSans-Bold.svg#All-ProSans-Bold') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'All-ProSans-Medium';
+  src: url('All-ProSans-Medium.eot?#iefix') format('embedded-opentype'),  url('All-ProSans-Medium.otf')  format('opentype'),
+  url('All-ProSans-Medium.woff') format('woff'), url('All-ProSans-Medium.ttf')  format('truetype'), url('All-ProSans-Medium.svg#All-ProSans-Medium') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'All-ProSans-Regular';
+  src: url('All-ProSans-Regular.eot?#iefix') format('embedded-opentype'),  url('All-ProSans-Regular.otf')  format('opentype'),
+  url('All-ProSans-Regular.woff') format('woff'), url('All-ProSans-Regular.ttf')  format('truetype'), url('All-ProSans-Regular.svg#All-ProSans-Regular') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'All-ProSans-SemiBold';
+  src: url('All-ProSans-SemiBold.eot?#iefix') format('embedded-opentype'),  url('All-ProSans-SemiBold.otf')  format('opentype'),
+  url('All-ProSans-SemiBold.woff') format('woff'), url('All-ProSans-SemiBold.ttf')  format('truetype'), url('All-ProSans-SemiBold.svg#All-ProSans-SemiBold') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}

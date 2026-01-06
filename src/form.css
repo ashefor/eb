@@ -1,0 +1,42 @@
+.custom-form-label {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 16px;
+  color: #313136;
+  margin-bottom: 8px;
+  line-height: 24px;
+  text-transform: capitalize;
+}
+
+.custom-form-label.required::after {
+  content: '*';
+}
+
+.custom-form-input {
+  min-height: 40px;
+  outline: none;
+  /* background: #fafafa; */
+  border-width: 1px;
+  border-color: #000000;
+  border-style: solid;
+  padding: 14px 16px;
+  opacity: 1;
+  display: block;
+  width: 100%;
+  line-height: 20px;
+  font-size: 14px;
+  appearance: none;
+  background-clip: padding-box;
+}
+
+.custom-form-input::placeholder {
+  color: #A8A8A8;
+}
+
+.custom-form-input.ng-invalid.ng-touched,
+.custom-form-input.ng-invalid.ng-dirty,
+.wm-form-check-input.ng-invalid.ng-touched,
+.wm-form-check-input.ng-invalid.ng-dirty,
+.has-error {
+  border-color: red !important;
+}

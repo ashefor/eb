@@ -1,0 +1,8 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.min.css";
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+@import url("../../assets/css/elliptical_blast_template.css");
+@import url("../../assets/css/fonts/fonts.css");
+@import url("../../assets/css/lib/toaster.css");
+@import url("../../assets/css/template-design.css");
+@import url("../../form.css");
+@import url("../../styles.css");

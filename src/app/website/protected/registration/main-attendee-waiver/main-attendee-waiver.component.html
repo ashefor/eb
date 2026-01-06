@@ -1,0 +1,1202 @@
+<ng-template #defaultContentSwitchImage>
+    <div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+        [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+        src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+        alt="default video thumbnail">
+</ng-template>
+
+
+<div class="elliptical_blast_template">
+    <div class="selected-template-body">
+        <div>
+            <app-event-details-heading></app-event-details-heading>
+            <div class="template-main-container bse-regular-style" data-bse-in-page-template-container="">
+                <div class="template-main-container-inner page_container">
+                    <div class="body_container bse-tb-content-wrapper wv_body_container"
+                        data-use_bse_button_self_config="yes" data-background="#ffffff"
+                        data-auto-update-data-attributes="background"
+                        data-style_output_field_name="content_styles[body_container]"
+                        data-visibility_toggle_type='inline'
+                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="body_container"
+                                        data-global_style_background="secondary_color"
+                                        data-global_style_color="primary_color"
+                                        appGlobalStyles>
+                        <app-inline-spinner *ngIf="isLoadingForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+                        <div class="registration_content_section">
+                            <ng-container *ngIf="attendee">
+                                <form [formGroup]="attendeeForm!">
+                                    <ng-container
+                                        *ngIf="attendee && mainAttendeeFormFields && mainAttendeeFormFields.length > 0">
+                                        <div class="waiver-reg">
+                                            <div class="registration_main_content reg">
+                                                <div
+                                                    class="personal-information registration_section_container waiver_section_container">
+                                                    <div class="waiver_heading_text_container" 
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="waiver_heading_text_container"
+                                                    appGlobalStyles>
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_title_group_content_type) && waiver_title_group_content_type && strtolower(waiver_title_group_content_type) == 'text'">
+                                                            <div class="waiver_title_text_main_container">
+                                                                <div class="waiver-header"
+                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="waiver_heading_text"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles>
+                                                                        <div *ngIf="!empty(waiver_heading_text) else default_waiver_heading_text"
+                                                                            [innerHTML]="waiver_heading_text">
+                                                                        </div>
+                                                                        <ng-template #default_waiver_heading_text>
+                                                                            <div class="waiver-header">WAIVER OF
+                                                                                LIABILITY <br />
+                                                                                AND RELEASE</div>
+                                                                        </ng-template>
+                                                                    </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_title_group_content_type) && waiver_title_group_content_type && strtolower(waiver_title_group_content_type) == 'image'">
+                                                            <div
+                                                                class="waiver_title_image_main_container content_switch_container">
+                                                                <div class="fullscreen-image-preview">
+                                                                    <div *ngIf="!empty(waiver_title_content_switch_image) ; else defaultContentSwitchImage"
+                                                                        [innerHTML]="waiver_title_content_switch_image">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_title_group_content_type) && waiver_title_group_content_type && strtolower(waiver_title_group_content_type) == 'video'">
+                                                            <div
+                                                                class="waiver_title_main_video_container content_switch_container">
+                                                                <div
+                                                                class="video_iframe_container content_info_video_preview fullscreen-video-preview">
+                                                                <ng-container
+                                                                    *ngIf="!empty(waiver_title_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                    <iframe class="fullscreen-iframe"
+                                                                        [src]="waiver_title_content_switch_video"
+                                                                        frameborder="0"
+                                                                        allow="autoplay; fullscreen;"
+                                                                        webkitallowfullscreen
+                                                                        mozallowfullscreen
+                                                                        allowfullscreen></iframe>
+                                                                </ng-container>
+                                                            </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                        *ngIf="!empty(waiver_title_group_content_type) && waiver_title_group_content_type && strtolower(waiver_title_group_content_type) == 'carousel'">
+                                                        <div class="content_switch_container">
+                                                          <div class="content_container_general_carousel_wrapper">
+                                                            <swiper-container swiperElement [config]="waiverTitleCarouselOptions" init="false">
+                                                              <swiper-slide
+                                                                *ngFor="let slide of waiver_title_content_switch_carousel_items; let index = index">
+                                                                <div class="slide_item edit-element-link">
+                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                  </ng-container>
+                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                      allowfullscreen></iframe>
+                                                                  </ng-container>
+                                                                </div>
+                                                              </swiper-slide>
+                                                            </swiper-container>
+                                                            <ng-container *ngIf="count(waiver_title_content_switch_carousel_items) > 1">
+                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                              </div>
+                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                              </div>
+                                                            </ng-container>
+                                                          </div>
+                                                        </div>
+                                                      </ng-container>
+                                                    </div>
+                                                </div>
+                                                <div class="registration_section_container">
+                                                    <div class="waiver_sub_text_container"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="waiver_sub_text_container"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_description_group_content_type) && waiver_description_group_content_type && strtolower(waiver_description_group_content_type) == 'text'">
+                                                            <div class="waiver_description_text_main_container">
+                                                                <div
+                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="waiver_sub_text"
+                                                    appGlobalStyles>
+                                                                    <div *ngIf="!empty(waiver_sub_text) else default_waiver_sub_text"
+                                                                        [innerHTML]="waiver_sub_text">
+                                                                    </div>
+                                                                    <ng-template #default_waiver_sub_text>
+                                                                        <div> Lorem ipsum dolor sit amet,
+                                                                            consectetur
+                                                                            adipiscing elit, sed do eiusmod tempor
+                                                                            incididunt
+                                                                            ut labore et dolore magna aliqua. Ut enim ad
+                                                                            minim veniam,
+                                                                            quis nostrud
+                                                                            exercitation ullamco laboris nisi ut aliquip
+                                                                            ex
+                                                                            ea commodo consequat. Duis aute irure dolor
+                                                                            in reprehenderit
+                                                                            in
+                                                                            voluptate velit esse cillum dolore eu fugiat
+                                                                            nulla pariatur.
+                                                                            Excepteur sint occaecat cupidatat non
+                                                                            proident.
+                                                                        </div>
+                                                                    </ng-template>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_description_group_content_type) && waiver_description_group_content_type && strtolower(waiver_description_group_content_type) == 'image'">
+                                                            <div
+                                                                class="waiver_description_image_main_container content_switch_container">
+                                                                <div class="fullscreen-image-preview">
+                                                                    <div *ngIf="!empty(waiver_description_content_switch_image) ; else defaultContentSwitchImage"
+                                                                        [innerHTML]="waiver_description_content_switch_image">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(waiver_description_group_content_type) && waiver_description_group_content_type && strtolower(waiver_description_group_content_type) == 'video'">
+                                                            <div
+                                                                class="waiver_description_main_video_container content_switch_container">
+                                                                <div
+                                                                class="video_iframe_container waiver_description_video_preview fullscreen-video-preview">
+                                                                <ng-container
+                                                                    *ngIf="!empty(waiver_description_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                    <iframe class="fullscreen-iframe"
+                                                                        [src]="waiver_description_content_switch_video"
+                                                                        frameborder="0"
+                                                                        allow="autoplay; fullscreen;"
+                                                                        webkitallowfullscreen
+                                                                        mozallowfullscreen
+                                                                        allowfullscreen></iframe>
+                                                                </ng-container>
+                                                            </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                        *ngIf="!empty(waiver_description_group_content_type) && waiver_description_group_content_type && strtolower(waiver_description_group_content_type) == 'carousel'">
+                                                        <div class="content_switch_container">
+                                                          <div class="content_container_general_carousel_wrapper">
+                                                            <swiper-container swiperElement [config]="waiverDescriptionCarouselOptions" init="false">
+                                                              <swiper-slide
+                                                                *ngFor="let slide of waiver_description_content_switch_carousel_items; let index = index">
+                                                                <div class="slide_item edit-element-link">
+                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                  </ng-container>
+                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                      allowfullscreen></iframe>
+                                                                  </ng-container>
+                                                                </div>
+                                                              </swiper-slide>
+                                                            </swiper-container>
+                                                            <ng-container *ngIf="count(waiver_description_content_switch_carousel_items) > 1">
+                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                              </div>
+                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                              </div>
+                                                            </ng-container>
+                                                          </div>
+                                                        </div>
+                                                      </ng-container>
+                                                    </div>
+                                                </div>
+
+                                                <div class=" divider_container">
+                                                    <hr class="line_divider "
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="line_divider"
+                                                    data-global_style_background="primary_color"
+                                                    appGlobalStyles />
+                                                </div>
+                                                <div
+                                                    class="personal-information registration_section_container agree_to_accept_container">
+                                                    <div class="accept_text_container" 
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="accept_text_container"
+                                                    appGlobalStyles>
+                                                        <ng-container
+                                                            *ngIf="!empty(accept_info_group_content_type) && accept_info_group_content_type && strtolower(accept_info_group_content_type) == 'text'">
+                                                            <div class="accept_info_text_main_container">
+                                                                <div class="agree-to-accept-header"
+                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="agree_accept_text"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles>
+                                                                <div *ngIf="!empty(agree_accept_text) else default_agree_accept_text"
+                                                                    [innerHTML]="agree_accept_text">
+
+                                                                </div>
+                                                                <ng-template #default_agree_accept_text>
+                                                                    <div class="">AGREE TO AND ACCEPTED: </div>
+                                                                </ng-template>
+                                                            </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(accept_info_group_content_type) && accept_info_group_content_type && strtolower(accept_info_group_content_type) == 'image'">
+                                                            <div
+                                                                class="accept_info_image_main_container content_switch_container">
+                                                                <div>
+                                                                    <div class="fullscreen-image-preview">
+                                                                        <div *ngIf="!empty(accept_info_content_switch_image) ; else defaultContentSwitchImage"
+                                                                            [innerHTML]="accept_info_content_switch_image">
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="!empty(accept_info_group_content_type) && accept_info_group_content_type && strtolower(accept_info_group_content_type) == 'video'">
+                                                            <div
+                                                                class="accept_info_main_video_container content_switch_container">
+                                                                <div
+                                                                class="video_iframe_container accept_info_video_preview fullscreen-video-preview">
+                                                                <ng-container
+                                                                    *ngIf="!empty(accept_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                    <iframe class="fullscreen-iframe"
+                                                                        [src]="accept_info_content_switch_video"
+                                                                        frameborder="0"
+                                                                        allow="autoplay; fullscreen;"
+                                                                        webkitallowfullscreen
+                                                                        mozallowfullscreen
+                                                                        allowfullscreen></iframe>
+                                                                </ng-container>
+                                                            </div>
+                                                            </div>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                        *ngIf="!empty(accept_info_group_content_type) && accept_info_group_content_type && strtolower(accept_info_group_content_type) == 'carousel'">
+                                                        <div class="content_switch_container">
+                                                          <div class="content_container_general_carousel_wrapper">
+                                                            <swiper-container swiperElement [config]="waiverAcceptInfoCarouselOptions" init="false">
+                                                              <swiper-slide
+                                                                *ngFor="let slide of waiver_accept_info_content_switch_carousel_items; let index = index">
+                                                                <div class="slide_item edit-element-link">
+                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                  </ng-container>
+                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                      allowfullscreen></iframe>
+                                                                  </ng-container>
+                                                                </div>
+                                                              </swiper-slide>
+                                                            </swiper-container>
+                                                            <ng-container *ngIf="count(waiver_accept_info_content_switch_carousel_items) > 1">
+                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                              </div>
+                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                              </div>
+                                                            </ng-container>
+                                                          </div>
+                                                        </div>
+                                                      </ng-container>
+
+                                                    </div>
+                                                </div>
+                                                <div class="information registration_form_fields_container">
+                                                    <div class="form-wrap">
+                                                        <ng-container
+                                                            *ngIf="groupedFields['waiver personal information'] && groupedFields['waiver personal information'].length">
+                                                            <div class="waiver_form_fields">
+                                                                <div class="row form_field_row_holder">
+                                                                    <app-form-field-item
+                                                                        *ngFor="let mainAttendeeFormField of groupedFields['waiver personal information']"
+                                                                        [formFieldData]="mainAttendeeFormField"
+                                                                        [postErrors]="postErrors"
+                                                                        [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                                                          (postErrors && !empty(postErrors) && !empty(mainAttendeeFormField['machine_name']) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                                                          'col-xs-12 col-left d-block form_field_col_holder form-item',
+                                                          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                                                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                                                        ]"></app-form-field-item>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+                                                        <ng-container formArrayName="guests">
+                                                            <ng-container
+                                                                *ngFor="let control of guests.controls; let i = index">
+                                                                <div
+                                                                    class="bse-tb-content-wrapper guest_divider_container">
+                                                                    <hr class="line_divider"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="line_divider"
+                                                    data-global_style_background="primary_color"
+                                                    appGlobalStyles />
+                                                                </div>
+                                                                <div class="waiver_form_fields">
+                                                                    <div class="row form_field_row_holder">
+                                                                        <ng-container
+                                                                            *ngIf="(!empty(groupedFields['guests']) && !empty(groupedFields['guests'][i]) && !empty(groupedFields['guests'][i]['waiver guest information']) && isArray(groupedFields['guests'][i]['waiver guest information']))">
+                                                                            <app-form-field-item
+                                                                                *ngFor="let mainAttendeeFormField of groupedFields['guests'][i]['waiver guest information']"
+                                                                                [formFieldData]="mainAttendeeFormField"
+                                                                                [currentFormIndex]="(i+1)"
+                                                                                [postErrors]="postErrors"
+                                                                                [attendeeFormGroupRef]="control"
+                                                                                [ngClass]="[
+                                                  (postErrors && !empty(postErrors) && !empty(mainAttendeeFormField['machine_name']) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                                                  'col-xs-12 col-left d-block form_field_col_holder form-item',
+                                                  (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                                  (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                                                  (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                                  (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                                  ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                                                ]"></app-form-field-item>
+                                                                        </ng-container>
+                                                                    </div>
+                                                                </div>
+                                                            </ng-container>
+                                                        </ng-container>
+
+                                                        <ng-container
+                                                            *ngIf="(showOver18NotesSection || (!empty(groupedFields['waiver guardian information']) && isArray(groupedFields['waiver guardian information'])))">
+                                                            <div class="reminder_text_divider_container">
+                                                                <hr class="line_divider "
+                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="line_divider"
+                                                    data-global_style_background="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles />
+                                                            </div>
+                                                           <ng-container *ngIf="!empty(guestRegistrationEnabled) && guestRegistrationEnabled">
+                                                             <div class="waiver_form_row reminder_holder">
+                                                                <div class="" *ngIf="isMainAttendee">
+                                                                    <div class="form-title-text reminder_heading_text_container"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="reminder_heading_text_container"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles>
+                                                                        
+                                                                        <ng-container *ngIf="!empty(waiver_reminder_text_heading_media_group_type_field) && waiver_reminder_text_heading_media_group_type_field && strtolower(waiver_reminder_text_heading_media_group_type_field) == 'text'">
+                                                                            <div *ngIf="!empty(reminder_heading_text) else default_reminder_heading_text"
+                                                                            [innerHTML]="reminder_heading_text">
+
+                                                                        </div>
+                                                                        <ng-template #default_reminder_heading_text>
+
+                                                                            <div>Reminder</div>
+                                                                        </ng-template>
+                                                                        </ng-container>
+
+                                                                        
+                                                        <ng-container
+                                                        *ngIf="!empty(waiver_reminder_text_heading_media_group_type_field) && waiver_reminder_text_heading_media_group_type_field && strtolower(waiver_reminder_text_heading_media_group_type_field) == 'image'">
+                                                        <div
+                                                            class="content_switch_container">
+                                                            <div>
+                                                                <div class="fullscreen-image-preview">
+                                                                    <div *ngIf="!empty(waiver_reminder_text_heading_content_switch_image) ; else defaultContentSwitchImage"
+                                                                        [innerHTML]="waiver_reminder_text_heading_content_switch_image">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ng-container>
+
+                                                    <ng-container
+                                                        *ngIf="!empty(waiver_reminder_text_heading_media_group_type_field) && waiver_reminder_text_heading_media_group_type_field && strtolower(waiver_reminder_text_heading_media_group_type_field) == 'video'">
+                                                        <div
+                                                            class="content_switch_container">
+                                                            <div
+                                                            class="video_iframe_container fullscreen-video-preview">
+                                                            <ng-container
+                                                                *ngIf="!empty(waiver_reminder_text_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                <iframe class="fullscreen-iframe"
+                                                                    [src]="waiver_reminder_text_heading_content_switch_video"
+                                                                    frameborder="0"
+                                                                    allow="autoplay; fullscreen;"
+                                                                    webkitallowfullscreen
+                                                                    mozallowfullscreen
+                                                                    allowfullscreen></iframe>
+                                                            </ng-container>
+                                                        </div>
+                                                        </div>
+                                                    </ng-container>
+
+                                                    <ng-container
+                                                    *ngIf="!empty(waiver_reminder_text_heading_media_group_type_field) && waiver_reminder_text_heading_media_group_type_field && strtolower(waiver_reminder_text_heading_media_group_type_field) == 'carousel'">
+                                                    <div class="content_switch_container">
+                                                      <div class="content_container_general_carousel_wrapper">
+                                                        <swiper-container swiperElement [config]="waiverReminderTextHeadingCarouselOptions" init="false">
+                                                          <swiper-slide
+                                                            *ngFor="let slide of waiver_reminder_text_heading_content_switch_carousel_items; let index = index">
+                                                            <div class="slide_item edit-element-link">
+                                                              <ng-container *ngIf="slide.type == 'image'">
+                                                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                              </ng-container>
+                                                              <ng-container *ngIf="slide.type == 'video'">
+                                                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                  allowfullscreen></iframe>
+                                                              </ng-container>
+                                                            </div>
+                                                          </swiper-slide>
+                                                        </swiper-container>
+                                                        <ng-container *ngIf="count(waiver_reminder_text_heading_content_switch_carousel_items) > 1">
+                                                          <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                            <img [src]="slide_previous_icon" alt="Prev" />
+                                                          </div>
+                                                          <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                            <img [src]="slide_next_icon" alt="Prev" />
+                                                          </div>
+                                                        </ng-container>
+                                                      </div>
+                                                    </div>
+                                                  </ng-container>
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="" *ngIf="showOver18NotesSection">
+                                                                    <div class="sub-text sub_txt_error reminder_text_container bse-tb-content-wrapper"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="reminder_text_container"
+                                                    data-global_style_color="neutral_color_1"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                                        
+                                                                        <ng-container *ngIf="!empty(waiver_reminder_text_media_group_type_field) && waiver_reminder_text_media_group_type_field && strtolower(waiver_reminder_text_media_group_type_field) == 'image'">
+                                                                            <div>
+                                                                                <div *ngIf="!empty(reminder_text) else default_reminder_text"
+                                                                            [innerHTML]="reminder_text">
+
+                                                                        </div>
+                                                                        <ng-template #default_reminder_text>
+                                                                            <div>Reminder if you have guests over the
+                                                                                age 18, please remind them
+                                                                                to check their email.
+                                                                                They will nd to login and sign their
+                                                                                waiver.</div>
+                                                                        </ng-template>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                        *ngIf="!empty(waiver_reminder_text_media_group_type_field) && waiver_reminder_text_media_group_type_field && strtolower(waiver_reminder_text_media_group_type_field) == 'image'">
+                                                                        <div
+                                                                            class="content_switch_container">
+                                                                            <div>
+                                                                                <div class="fullscreen-image-preview">
+                                                                                    <div *ngIf="!empty(waiver_reminder_text_content_switch_image) ; else defaultContentSwitchImage"
+                                                                                        [innerHTML]="waiver_reminder_text_content_switch_image">
+                
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </ng-container>
+                
+                                                                    <ng-container
+                                                                        *ngIf="!empty(waiver_reminder_text_media_group_type_field) && waiver_reminder_text_media_group_type_field && strtolower(waiver_reminder_text_media_group_type_field) == 'video'">
+                                                                        <div
+                                                                            class="content_switch_container">
+                                                                            <div
+                                                                            class="video_iframe_container fullscreen-video-preview">
+                                                                            <ng-container
+                                                                                *ngIf="!empty(waiver_reminder_text_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                                <iframe class="fullscreen-iframe"
+                                                                                    [src]="waiver_reminder_text_content_switch_video"
+                                                                                    frameborder="0"
+                                                                                    allow="autoplay; fullscreen;"
+                                                                                    webkitallowfullscreen
+                                                                                    mozallowfullscreen
+                                                                                    allowfullscreen></iframe>
+                                                                            </ng-container>
+                                                                        </div>
+                                                                        </div>
+                                                                    </ng-container>
+                
+                                                                    <ng-container
+                                                                    *ngIf="!empty(waiver_reminder_text_media_group_type_field) && waiver_reminder_text_media_group_type_field && strtolower(waiver_reminder_text_media_group_type_field) == 'carousel'">
+                                                                    <div class="content_switch_container">
+                                                                      <div class="content_container_general_carousel_wrapper">
+                                                                        <swiper-container swiperElement [config]="waiverReminderTextCarouselOptions" init="false">
+                                                                          <swiper-slide
+                                                                            *ngFor="let slide of waiver_reminder_text_content_switch_carousel_items; let index = index">
+                                                                            <div class="slide_item edit-element-link">
+                                                                              <ng-container *ngIf="slide.type == 'image'">
+                                                                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                              </ng-container>
+                                                                              <ng-container *ngIf="slide.type == 'video'">
+                                                                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                                  allowfullscreen></iframe>
+                                                                              </ng-container>
+                                                                            </div>
+                                                                          </swiper-slide>
+                                                                        </swiper-container>
+                                                                        <ng-container *ngIf="count(waiver_reminder_text_content_switch_carousel_items) > 1">
+                                                                          <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                            <img [src]="slide_previous_icon" alt="Prev" />
+                                                                          </div>
+                                                                          <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                            <img [src]="slide_next_icon" alt="Prev" />
+                                                                          </div>
+                                                                        </ng-container>
+                                                                      </div>
+                                                                    </div>
+                                                                  </ng-container>
+                                                                    </div>
+                                                                </div>
+                                                                <ng-container
+                                                                    *ngIf="isMainAttendee && (!empty(groupedFields['waiver guardian information']) && isArray(groupedFields['waiver guardian information']))">
+                                                                    <div class="">
+                                                                        <div class="form-title-text under_18_heading_text_container"
+                                                                        [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="under_18_heading_text_container"
+                                                                        data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                                        appGlobalStyles>
+                                                                            <ng-container *ngIf="!empty(waiver_under_18_heading_media_group_type_field) && waiver_under_18_heading_media_group_type_field && strtolower(waiver_under_18_heading_media_group_type_field) == 'text'">
+                                                                                <div>
+                                                                                    <div *ngIf="!empty(under_18_heading_text) else default_under_18_heading_text"
+                                                                                [innerHTML]="under_18_heading_text">
+
+                                                                            </div>
+                                                                            <ng-template #default_under_18_heading_text>
+                                                                                <div>The following must be completed if
+                                                                                    the
+                                                                                    participant is under the
+                                                                                    age of 18</div>
+                                                                            </ng-template>
+                                                                                </div>
+                                                                            </ng-container>
+
+                                                                            <ng-container
+                                                                            *ngIf="!empty(waiver_under_18_heading_media_group_type_field) && waiver_under_18_heading_media_group_type_field && strtolower(waiver_under_18_heading_media_group_type_field) == 'image'">
+                                                                            <div
+                                                                                class="content_switch_container">
+                                                                                <div>
+                                                                                    <div class="fullscreen-image-preview">
+                                                                                        <div *ngIf="!empty(waiver_under_18_heading_content_switch_image) ; else defaultContentSwitchImage"
+                                                                                            [innerHTML]="waiver_under_18_heading_content_switch_image">
+                    
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+                    
+                                                                        <ng-container
+                                                                            *ngIf="!empty(waiver_under_18_heading_media_group_type_field) && waiver_under_18_heading_media_group_type_field && strtolower(waiver_under_18_heading_media_group_type_field) == 'video'">
+                                                                            <div
+                                                                                class="content_switch_container">
+                                                                                <div
+                                                                                class="video_iframe_container fullscreen-video-preview">
+                                                                                <ng-container
+                                                                                    *ngIf="!empty(waiver_under_18_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                                    <iframe class="fullscreen-iframe"
+                                                                                        [src]="waiver_under_18_heading_content_switch_video"
+                                                                                        frameborder="0"
+                                                                                        allow="autoplay; fullscreen;"
+                                                                                        webkitallowfullscreen
+                                                                                        mozallowfullscreen
+                                                                                        allowfullscreen></iframe>
+                                                                                </ng-container>
+                                                                            </div>
+                                                                            </div>
+                                                                        </ng-container>
+                    
+                                                                        <ng-container
+                                                                        *ngIf="!empty(waiver_under_18_heading_media_group_type_field) && waiver_under_18_heading_media_group_type_field && strtolower(waiver_under_18_heading_media_group_type_field) == 'carousel'">
+                                                                        <div class="content_switch_container">
+                                                                          <div class="content_container_general_carousel_wrapper">
+                                                                            <swiper-container swiperElement [config]="waiverUnder18HeadingCarouselOptions" init="false">
+                                                                              <swiper-slide
+                                                                                *ngFor="let slide of waiver_under_18_heading_content_switch_carousel_items; let index = index">
+                                                                                <div class="slide_item edit-element-link">
+                                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                                  </ng-container>
+                                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                                      allowfullscreen></iframe>
+                                                                                  </ng-container>
+                                                                                </div>
+                                                                              </swiper-slide>
+                                                                            </swiper-container>
+                                                                            <ng-container *ngIf="count(waiver_under_18_heading_content_switch_carousel_items) > 1">
+                                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                                              </div>
+                                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                                              </div>
+                                                                            </ng-container>
+                                                                          </div>
+                                                                        </div>
+                                                                      </ng-container>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <div class="sub-text under_18_text_container"
+                                                                        [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="under_18_text_container"
+                                                                        data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                                        appGlobalStyles>
+                                                                            <ng-container *ngIf="!empty(waiver_under_18_content_media_group_type_field) && waiver_under_18_content_media_group_type_field && strtolower(waiver_under_18_content_media_group_type_field) == 'text'">
+                                                                                <div>
+                                                                                    <div *ngIf="!empty(under_18_text) else default_under_18_text"
+                                                                                [innerHTML]="under_18_text">
+
+                                                                            </div>
+                                                                            <ng-template #default_under_18_text>
+                                                                                <div>I represent that I am a parent or
+                                                                                    legal
+                                                                                    guardian of the minor
+                                                                                    who has
+                                                                                    signed the above release, and I
+                                                                                    hereby
+                                                                                    agree to be bound
+                                                                                    thereby:</div>
+                                                                            </ng-template>
+                                                                                </div>
+                                                                            </ng-container>
+
+                                                                            <ng-container
+                                                                            *ngIf="!empty(waiver_under_18_content_media_group_type_field) && waiver_under_18_content_media_group_type_field && strtolower(waiver_under_18_content_media_group_type_field) == 'image'">
+                                                                            <div
+                                                                                class="content_switch_container">
+                                                                                <div>
+                                                                                    <div class="fullscreen-image-preview">
+                                                                                        <div *ngIf="!empty(waiver_under_18_content_switch_image) ; else defaultContentSwitchImage"
+                                                                                            [innerHTML]="waiver_under_18_content_switch_image">
+                    
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+                    
+                                                                        <ng-container
+                                                                            *ngIf="!empty(waiver_under_18_content_media_group_type_field) && waiver_under_18_content_media_group_type_field && strtolower(waiver_under_18_content_media_group_type_field) == 'video'">
+                                                                            <div
+                                                                                class="content_switch_container">
+                                                                                <div
+                                                                                class="video_iframe_container fullscreen-video-preview">
+                                                                                <ng-container
+                                                                                    *ngIf="!empty(waiver_under_18_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                                    <iframe class="fullscreen-iframe"
+                                                                                        [src]="waiver_under_18_content_switch_video"
+                                                                                        frameborder="0"
+                                                                                        allow="autoplay; fullscreen;"
+                                                                                        webkitallowfullscreen
+                                                                                        mozallowfullscreen
+                                                                                        allowfullscreen></iframe>
+                                                                                </ng-container>
+                                                                            </div>
+                                                                            </div>
+                                                                        </ng-container>
+                    
+                                                                        <ng-container
+                                                                        *ngIf="!empty(waiver_under_18_content_media_group_type_field) && waiver_under_18_content_media_group_type_field && strtolower(waiver_under_18_content_media_group_type_field) == 'carousel'">
+                                                                        <div class="content_switch_container">
+                                                                          <div class="content_container_general_carousel_wrapper">
+                                                                            <swiper-container swiperElement [config]="waiverUnder18ContentCarouselOptions" init="false">
+                                                                              <swiper-slide
+                                                                                *ngFor="let slide of waiver_under_18_content_switch_carousel_items; let index = index">
+                                                                                <div class="slide_item edit-element-link">
+                                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                                  </ng-container>
+                                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                                      allowfullscreen></iframe>
+                                                                                  </ng-container>
+                                                                                </div>
+                                                                              </swiper-slide>
+                                                                            </swiper-container>
+                                                                            <ng-container *ngIf="count(waiver_under_18_content_switch_carousel_items) > 1">
+                                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                                              </div>
+                                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                                              </div>
+                                                                            </ng-container>
+                                                                          </div>
+                                                                        </div>
+                                                                      </ng-container>
+                                                                        </div>
+                                                                    </div>
+                                                                </ng-container>
+                                                            </div>
+                                                            
+                                                            <div class="waiver_form_fields"
+                                                                *ngIf="isMainAttendee && (!empty(groupedFields['waiver guardian information']) && isArray(groupedFields['waiver guardian information']))">
+                                                                <div class="row form_field_row_holder">
+                                                                    <app-form-field-item
+                                                                        *ngFor="let mainAttendeeFormField of groupedFields['waiver guardian information']"
+                                                                        [formFieldData]="mainAttendeeFormField"
+                                                                        [postErrors]="postErrors"
+                                                                        [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                                 (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                                 'col-xs-12 col-left d-block form_field_col_holder form-item',
+                                 (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                 (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                                 (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                 (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                 ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                               ]"></app-form-field-item>
+                                                                </div>
+                                                            </div>
+                                                           </ng-container>
+
+                                                            <ng-container>
+                                                                <div
+                                                                    class="personal-information waiver_form_row agree_to_accept_container">
+                                                                    <div class="rules_and_regulation_header_container"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_and_regulation_header_container"
+                                                                        appGlobalStyles>
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_title_group_content_type) && rules_regulation_title_group_content_type && strtolower(rules_regulation_title_group_content_type) == 'text'">
+                                                                            <div
+                                                                                class="rules_regulation_title_text_main_container">
+                                                                                <div class="agree-to-accept-header"
+                                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_and_regulation_header"
+                                                                        data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                                        appGlobalStyles>
+                                                                                        <div *ngIf="!empty(rules_and_regulation_header) else default_rules_and_regulation_header"
+                                                                                            [innerHTML]="rules_and_regulation_header">
+
+                                                                                        </div>
+                                                                                        <ng-template
+                                                                                            #default_rules_and_regulation_header>
+                                                                                            <div>RULES AND REGULATION
+                                                                                            </div>
+                                                                                        </ng-template>
+                                                                                    </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_title_group_content_type) && rules_regulation_title_group_content_type && strtolower(rules_regulation_title_group_content_type) == 'image'">
+                                                                            <div
+                                                                                class="rules_regulation_title_image_main_container content_switch_container">
+                                                                                <div>
+                                                                                    <div class="rules_regulation_title_image_content_container"
+                                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_regulation_title_image_content_container"
+                                                                        appGlobalStyles>
+                                                                                        <div
+                                                                                            class="fullscreen-image-preview">
+                                                                                            <div *ngIf="!empty(rules_regulation_title_content_switch_image) ; else defaultContentSwitchImage"
+                                                                                                [innerHTML]="rules_regulation_title_content_switch_image">
+
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_title_group_content_type) && rules_regulation_title_group_content_type && strtolower(rules_regulation_title_group_content_type) == 'video'">
+                                                                            <div
+                                                                                class="rules_regulation_title_main_video_container content_switch_container">
+                                                                                <div class="">
+                                                                                    <div class="rules_regulation_title_main_video_container_wrapper"
+                                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_regulation_title_main_video_container_wrapper"
+                                                                        appGlobalStyles>
+                                                                                        <div
+                                                                                            class="video_iframe_container rules_regulation_title_video_preview fullscreen-video-preview">
+                                                                                            <ng-container
+                                                                                                *ngIf="!empty(rules_regulation_title_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                                                <iframe
+                                                                                                    class="fullscreen-iframe"
+                                                                                                    [src]="rules_regulation_title_content_switch_video"
+                                                                                                    frameborder="0"
+                                                                                                    allow="autoplay; fullscreen;"
+                                                                                                    webkitallowfullscreen
+                                                                                                    mozallowfullscreen
+                                                                                                    allowfullscreen></iframe>
+                                                                                            </ng-container>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                        *ngIf="!empty(rules_regulation_title_group_content_type) && rules_regulation_title_group_content_type && strtolower(rules_regulation_title_group_content_type) == 'carousel'">
+                                                                        <div class="content_switch_container">
+                                                                          <div class="content_container_general_carousel_wrapper">
+                                                                            <swiper-container swiperElement [config]="rulesRegulationTitleContentCarouselOptions" init="false">
+                                                                              <swiper-slide
+                                                                                *ngFor="let slide of waiver_rules_regulation_title_content_switch_carousel_items; let index = index">
+                                                                                <div class="slide_item edit-element-link">
+                                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                                  </ng-container>
+                                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                                      allowfullscreen></iframe>
+                                                                                  </ng-container>
+                                                                                </div>
+                                                                              </swiper-slide>
+                                                                            </swiper-container>
+                                                                            <ng-container *ngIf="count(waiver_rules_regulation_title_content_switch_carousel_items) > 1">
+                                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                                              </div>
+                                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                                              </div>
+                                                                            </ng-container>
+                                                                          </div>
+                                                                        </div>
+                                                                      </ng-container>
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="waiver_form_row">
+                                                                    <div>
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_description_group_content_type) && rules_regulation_description_group_content_type && strtolower(rules_regulation_description_group_content_type) == 'text'">
+                                                                            <div
+                                                                                class="rules_regulation_description_text_main_container">
+                                                                                <div class="waiver-subheader page_bottom_text_container"
+                                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="page_bottom_text_container"
+                                                                        data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                                        appGlobalStyles>
+                                                                                    <div *ngIf="!empty(page_bottom_text) else default_page_bottom_text"
+                                                                                        [innerHTML]="page_bottom_text">
+
+                                                                                    </div>
+                                                                                    <ng-template
+                                                                                        #default_page_bottom_text>
+                                                                                        <div>Lorem ipsum dolor sit amet,
+                                                                                            consectetur
+                                                                                            adipiscing
+                                                                                            elit, sed do
+                                                                                            eiusmod tempor incididunt ut
+                                                                                            labore et
+                                                                                            dolore magna
+                                                                                            aliqua.
+                                                                                            Ut enim ad minim veniam,
+                                                                                            quis nostrud
+                                                                                            exercitation
+                                                                                            ullamco laboris
+                                                                                            nisi ut aliquip ex ea
+                                                                                            commodo consequat.
+                                                                                            Duis aute
+                                                                                            irure dolor in
+                                                                                            reprehenderit in voluptate
+                                                                                            velit esse
+                                                                                            cillum dolore
+                                                                                            eu fugiat nulla
+                                                                                            pariatur.
+                                                                                            Excepteur sint occaecat
+                                                                                            cupidatat non
+                                                                                            proident.
+                                                                                        </div>
+                                                                                    </ng-template>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_description_group_content_type) && rules_regulation_description_group_content_type && strtolower(rules_regulation_description_group_content_type) == 'image'">
+                                                                            <div
+                                                                                class="rules_regulation_description_image_main_container content_switch_container">
+                                                                                <div>
+                                                                                    <div class="rules_regulation_description_image_content_container"
+                                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_regulation_description_image_content_container"
+                                                                        appGlobalStyles>
+                                                                                        <div
+                                                                                            class="fullscreen-image-preview">
+                                                                                            <div *ngIf="!empty(rules_regulation_description_content_switch_image) ; else defaultContentSwitchImage"
+                                                                                                [innerHTML]="rules_regulation_description_content_switch_image">
+
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                            *ngIf="!empty(rules_regulation_description_group_content_type) && rules_regulation_description_group_content_type && strtolower(rules_regulation_description_group_content_type) == 'video'">
+                                                                            <div
+                                                                                class="rules_regulation_description_main_video_container content_switch_container">
+                                                                                <div class="">
+                                                                                    <div class="rules_regulation_description_main_video_container_wrapper"
+                                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="rules_regulation_description_main_video_container_wrapper"
+                                                                        appGlobalStyles>
+                                                                                        <div
+                                                                                            class="video_iframe_container rules_regulation_description_video_preview fullscreen-video-preview">
+                                                                                            <ng-container
+                                                                                                *ngIf="!empty(rules_regulation_description_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                                                <iframe
+                                                                                                    class="fullscreen-iframe"
+                                                                                                    [src]="rules_regulation_description_content_switch_video"
+                                                                                                    frameborder="0"
+                                                                                                    allow="autoplay; fullscreen;"
+                                                                                                    webkitallowfullscreen
+                                                                                                    mozallowfullscreen
+                                                                                                    allowfullscreen></iframe>
+                                                                                            </ng-container>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                        <ng-container
+                                                                        *ngIf="!empty(rules_regulation_description_group_content_type) && rules_regulation_description_group_content_type && strtolower(rules_regulation_description_group_content_type) == 'carousel'">
+                                                                        <div class="content_switch_container">
+                                                                          <div class="content_container_general_carousel_wrapper">
+                                                                            <swiper-container swiperElement [config]="rulesRegulationDescriptionContentCarouselOptions" init="false">
+                                                                              <swiper-slide
+                                                                                *ngFor="let slide of waiver_rules_regulation_description_content_switch_carousel_items; let index = index">
+                                                                                <div class="slide_item edit-element-link">
+                                                                                  <ng-container *ngIf="slide.type == 'image'">
+                                                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                                                                  </ng-container>
+                                                                                  <ng-container *ngIf="slide.type == 'video'">
+                                                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                                                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                                                                      allowfullscreen></iframe>
+                                                                                  </ng-container>
+                                                                                </div>
+                                                                              </swiper-slide>
+                                                                            </swiper-container>
+                                                                            <ng-container *ngIf="count(waiver_rules_regulation_description_content_switch_carousel_items) > 1">
+                                                                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                                                              </div>
+                                                                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                                                                <img [src]="slide_next_icon" alt="Prev" />
+                                                                              </div>
+                                                                            </ng-container>
+                                                                          </div>
+                                                                        </div>
+                                                                      </ng-container>
+                                                                    </div>
+                                                                </div>
+                                                            </ng-container>
+                                                        </ng-container>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="waiver-buttons-section">
+                                                <div class="registration_section_container">
+                                                    <div class="required-guide-wrapper">
+                                                        <div class="required_text_wrapper">
+                                                            <div class=""
+                                                            [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="label"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                                        appGlobalStyles
+                                                                [style]="(!empty(required_text_default_styles) ? createObjectStyles(required_text_default_styles) : '')">
+                                                                <p *ngIf="!empty(required_text) else default_required_text"
+                                                                    [innerHTML]="required_text"></p>
+                                                                <ng-template #default_required_text>
+                                                                    <p class="required-guide"
+                                                                        [style]="!empty(required_text_default_styles) ? createObjectStyles(required_text_default_styles) : ''">
+                                                                        Required fields<span
+                                                                            class="required-star">*</span>
+                                                                    </p>
+                                                                </ng-template>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="continue-buttons">
+                                                        <ng-container *ngIf="isMainAttendee">
+                                                            <div class="save_and_complete_later_button_wrapper">
+                                                                <button (click)="goToActivities()" type="button"
+                                                                    class="save back-button"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="back_button"
+                                                                        data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                                        appGlobalStyles><i
+                                                                        class="fa fa-angle-double-left"></i>
+                                                                    Back</button>
+                                                            </div>
+                                                            <div class="save_and_complete_later_button_wrapper"
+                                                                *ngIf="save_and_complete_enabled && false">
+                                                                <button type="button" class="save button"
+                                                                    (click)="handleWaiverFormSubmission(FormSubmissionActionType.saveAndCompleteLater)"
+                                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="save_button"
+                                                                        data-global_style_background="secondary_color"
+                                                                data-global_style_color="primary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                                        appGlobalStyles>Save
+                                                                    And Complete
+                                                                    Later</button>
+                                                            </div>
+                                                        </ng-container>
+                                                        <div class="continue_button_wrapper">
+                                                            <button (click)="handleWaiverFormSubmission()" type="button"
+                                                                class="continue button selected"
+                                                                [global_styles]="currentTemplateGlobalStyles"
+                                                                        [content_styles]="$content_styles"
+                                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                                        content_style_key="continue_button"
+                                                                        data-global_style_color="secondary_color"
+                                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                                        appGlobalStyles>Submit</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </form>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

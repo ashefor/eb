@@ -1,0 +1,176 @@
+{
+	"$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+	"version": 1,
+	"newProjectRoot": "projects",
+	"projects": {
+		"elliptical-blast-self-config-frontend-app": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "",
+			"sourceRoot": "src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"outputPath": "dist/elliptical-blast-self-config-frontend-app/browser",
+						"index": "src/index.html",
+						"main": "src/main.ts",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "tsconfig.app.json",
+						"assets": [
+							"src/assets"
+						],
+						"styles": [
+						],
+						"scripts": [],
+						"allowedCommonJsDependencies": [
+							"moment",
+							"moment-timezone",
+							"angular-cropperjs",
+							"cropperjs"
+						],
+						"extraWebpackConfig": "webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "10mb",
+									"maximumError": "15mb"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "1mb",
+									"maximumError": "2mb"
+								}
+							],
+"extraWebpackConfig": "webpack.prod.config.js",
+"optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": true,
+              "vendorChunk": true,
+              "buildOptimizer": true
+						},
+						"development": {
+							"buildOptimizer": false,
+							"optimization": true,
+							"vendorChunk": true,
+							"extractLicenses": false,
+							"sourceMap": true,
+							"namedChunks": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"production": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build:production",
+							"extraWebpackConfig": "webpack.prod.config.js"
+						},
+						"development": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"extraWebpackConfig": "webpack.config.js"
+					}
+				},
+				"extract-i18n": {
+					"builder": "ngx-build-plus:extract-i18n",
+					"options": {
+						"browserTarget": "elliptical-blast-self-config-frontend-app:build",
+						"extraWebpackConfig": "webpack.config.js"
+					}
+				},
+				"test": {
+					"builder": "@ngx-env/builder:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "tsconfig.spec.json",
+						"assets": [
+							"src/assets"
+						],
+						"styles": [
+							"@angular/material/prebuilt-themes/indigo-pink.css",
+							"src/styles.css"
+						],
+						"scripts": []
+					}
+				},
+				"server": {
+					"builder": "@ngx-env/builder:server",
+					"options": {
+						"outputPath": "dist/elliptical-blast-self-config-frontend-app/server",
+						"main": "server.ts",
+						"tsConfig": "tsconfig.server.json"
+					},
+					"configurations": {
+						"production": {
+							"outputHashing": "media"
+						},
+						"development": {
+							"buildOptimizer": false,
+							"optimization": true,
+							"sourceMap": true,
+							"extractLicenses": false,
+							"vendorChunk": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve-ssr": {
+					"builder": "@nguniversal/builders:ssr-dev-server",
+					"configurations": {
+						"development": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build",
+							"serverTarget": "elliptical-blast-self-config-frontend-app:server"
+						},
+						"production": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build:production",
+							"serverTarget": "elliptical-blast-self-config-frontend-app:server:production"
+						}
+					},
+					"defaultConfiguration": "development"
+				},
+				"prerender": {
+					"builder": "@nguniversal/builders:prerender",
+					"options": {
+						"routes": [
+							"/"
+						]
+					},
+					"configurations": {
+						"production": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build:production",
+							"serverTarget": "elliptical-blast-self-config-frontend-app:server:production"
+						},
+						"development": {
+							"browserTarget": "elliptical-blast-self-config-frontend-app:build:development",
+							"serverTarget": "elliptical-blast-self-config-frontend-app:server:development"
+						}
+					},
+					"defaultConfiguration": "production"
+				}
+			}
+		}
+	},
+	"cli": {
+		"analytics": "dc8fdad7-7a47-4c2e-b444-c0bd0690703f"
+	}
+}

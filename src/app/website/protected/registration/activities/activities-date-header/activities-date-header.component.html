@@ -1,0 +1,21 @@
+<ng-container *ngIf="!empty(display_heading) && !empty(date_group)">
+    <div class="agenda-dates slide agenda-dates-filter activity-agenda-dates"
+        id="agenda_date_button_{{ date_group }}"
+        [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="$content_styles"
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        [content_style_key]="isFirst ? 'active_agenda_date_tab' : contentStyleKey"
+        data-global_style_background="secondary_color"
+        data-global_style_border_color="primary_color"
+        data-global_style_color="primary_color"
+        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+        appGlobalStyles
+        [attr.data-target]="'agenda_' + date_group"
+        [attr.data-slide_position]="date_group_count"
+        [attr.data-activity_day_button]="'activity_day_button_' + date_group"
+        (click)="openActivityDay($event.target)"
+    >
+        {{ display_heading }}
+    </div>
+</ng-container>

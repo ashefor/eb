@@ -1,0 +1,29 @@
+.error-holder {
+  color: #ED1C24;
+  margin: 0px;
+  padding: 20px 0px;
+  font-size: 16px;
+  line-height: 20px;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.error-holder p,
+.error-holder .error-item {
+  color: #ED1C24;
+  margin: 0 auto;
+  padding-bottom: 7px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.modal-body {
+  padding: 20px 50px 30px
+}
+
+@media(max-width:599px) {
+  .modal-body {
+    padding: 20px 0px 30px
+  }
+}

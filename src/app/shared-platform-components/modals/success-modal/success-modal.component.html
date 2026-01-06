@@ -1,0 +1,23 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+  <div class="modal-content-x" id="bse_success_modal_popup" data-use_bse_toolbar="true" style="display: block;"
+      [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+      <div class="modal-content-body bse-tb-content-wrapper"
+        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_body']) :''">
+        <div class="close_modal_hide_container">
+          <span (click)="dismiss()" role="button" class="close-modal edit-element-link bse-tb-content-wrapper"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+        </div>
+        <div class="modal-body-main">
+          <div class="success_popup_inner">
+            <div class="modal_txt_title paragraph-16" style="word-break: break-word;">
+              <div
+                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_text'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_text']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')"
+                [innerHTML]="success_message"
+              >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="speaker-box">
+    <div class="speakers-item-wrapper">
+        <div *ngIf="!empty(default_speaker_headshot)">
+            <div>
+                <div class="partners_img_box bse-tb-content-wrapper edit-element-link"
+                    data-edit-panel="edit-speaker-panel" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="partners_img_box"
+                    appGlobalStyles>
+                    <img [src]="default_speaker_headshot" alt="Speakers headshot"
+                        class="default-speaker-headshot-preview">
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="speakers-title-container bse-tb-custom-tag" data-use_bse_toolbar="true"
+                data-bse_toolbar_actions="label" data-bse_toolbar_target_options="label:.speakers_item_title"
+                data-bse_toolbar_container_class="floating_toolbar" data-bse_toolbar_label="Text">
+                <div class="speakers_item_title bse-tb-content-wrapper edit-element-link"
+                    data-edit-panel="edit-text-box-panel" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" 
+                    content_style_key="speakers_item_title" data-global_style_color="primary_color" appGlobalStyles>
+                    <div>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt
+                        ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo
+                        dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor
+                        sit amet…Read More</div>
+                </div>
+            </div>
+        </div>
+        <div class="partners_link_container">
+            <div class="partners-link-container bse-tb-custom-tag" data-use_bse_toolbar="true"
+                data-bse_toolbar_actions="visibility-toggle"
+                data-bse_toolbar_target_options="visibility-toggle:.partners_link_container"
+                data-bse_toolbar_container_class="floating_toolbar" data-non_responsive_label="Text">
+                <div class="partners_link_container bse-tb-content-wrapper"
+                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" 
+                    content_style_key="partners_link_container" data-global_style_color="accent_color_2" appGlobalStyles>
+                    <a href="javascript:void(0);" class="partner_site_link edit-element-link"
+                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" 
+                        content_style_key="partner_site_link" data-global_style_background="accent_color_2"
+                        data-global_style_color="secondary_color" appGlobalStyles
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')">Visit our
+                        site</a>
+                </div>
+            </div>
+        </div>
+        <!-- end of speaker image item wrapper -->
+    </div>
+</div>

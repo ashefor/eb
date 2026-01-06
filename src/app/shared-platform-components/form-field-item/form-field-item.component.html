@@ -1,0 +1,127 @@
+<ng-container *ngIf="formField && isObject(formField) && !empty(formField) && !empty(formField.machine_name)">
+  <ng-container *ngIf="hideAllocatedOptionField">
+    <app-hidden-input-field
+      [fieldName]="!empty(formField['machine_name']) ? ((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']) : ''"
+      [fieldValue]="(!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']] : (!empty(formField['default_value']) ? formField['default_value'] : '')"
+      [attendeeFormGroupRef]="attendeeFormGroupRef"
+    ></app-hidden-input-field>
+  </ng-container>
+  <ng-container *ngIf="!hideAllocatedOptionField">
+  <div [ngClass]="['col-xs-12 form-field-item-body-holder']">
+
+    <div class="custom-tags"
+      *ngIf="(formField['type'] && formField['type'] === 'image_upload') else nonHeadshotFieldLabel">
+      <div class="" data-output_input_element="head_shot_label_html"
+        *ngIf="!empty(headShotLabelHtml) else staticHeadShotLabelHtml" [innerHTML]="headShotLabelHtml">
+      </div>
+      <ng-template #staticHeadShotLabelHtml>
+        <div class="" data-output_input_element="head_shot_label_html">
+          <div>
+            <label class="field-label head-shot-label" [style]="contentLabelStyles">
+              <span class="headshot-help-text">
+                <span>
+                  {{!empty(formField['display_name']) ? formField['display_name'] : ''}}:
+                  {{(!empty(formField['required_for_frontend']) && strtoupper(formField['required_for_frontend']) === "YES") ? '*' : ""}}
+                </span>
+                <br>
+              </span>
+              <span style="font-weight: normal;
+              font-size: 14px;">
+                (Image Specs: minimum image size: 640 x 640 pixels no larger than 2MB, acceptable file formats are jpg,
+                png or gif).
+              </span>
+            </label>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <ng-template #nonHeadshotFieldLabel>
+      <label [ngClass]="[
+        'field-label custom-tags paragraph-16',
+         (formField['is_email_field'] && formField['is_email_field']===true) ? 'email_box' : ''
+        ]" 
+        [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="$content_styles" 
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        content_style_key="label"
+        data-global_style_color="primary_color"
+        data-global_style_font_family="body_font"
+        appGlobalStyles *ngIf="(
+            !(!empty(formField['required_for_frontend']) && strtoupper(formField['required_for_frontend']) === 'YES')
+            && hasAttendeeTypeField
+            && (!empty(formField['is_cell_phone_field']) && formField['is_cell_phone_field']===true)
+          ); else requiredLabel">
+        {{!empty(formField['display_name']) ? formField['display_name'] : ''}}:
+        <span id="cell_required{{currentIndex}}">*</span>
+      </label>
+      <ng-template #requiredLabel>
+        <label [ngClass]="[
+          'field-label custom-tags paragraph-16',
+            (formField['is_email_field'] && formField['is_email_field']===true) ? 'email_box' : ''
+          ]"
+          [global_styles]="currentTemplateGlobalStyles"
+          [content_styles]="$content_styles" 
+          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated"
+          content_style_key="label"
+          data-global_style_color="primary_color"
+          data-global_style_font_family="body_font"
+          appGlobalStyles
+          >
+          {{!empty(formField['display_name']) ? formField['display_name'] : ''}}:
+          {{(
+          (!empty(formField['required_for_frontend']) && strtoupper(formField['required_for_frontend']) === "YES")
+          ||
+          (
+          hasAttendeeTypeField
+          && (isBoolean(formField['is_company_field']) && formField['is_company_field'])
+          )
+          ) ? '*' : ""}}
+        </label>
+      </ng-template>
+    </ng-template>
+    <ng-container *ngIf="(!empty(formField['type']) && (formField['type'] === 'text' || formField['type'] === 'date'))">
+      <app-text-input-field [type]="formField['type']" [formFieldData]="formField" [attendeeData]="attendeeData" [currentIndex]="currentIndex"
+        [attendeeFormGroupRef]="attendeeFormGroupRef" [ngClass]="[
+        'text-input-field-holder',
+        (postErrors && !empty(postErrors) && !empty(postErrors[formField['machine_name']])) ? 'has-error' : '',
+        ]" [style]="selectLabelStyles"></app-text-input-field>
+    </ng-container>
+    <ng-container *ngIf="(!empty(formField['type']) && formField['type'] === 'textarea')">
+      <app-multi-line-text-input-field [formFieldData]="formField" [attendeeData]="attendeeData"
+        [currentIndex]="currentIndex" [attendeeFormGroupRef]="attendeeFormGroupRef" [ngClass]="[
+        'multi-line-text-input-field-holder',
+        (postErrors && !empty(postErrors) && !empty(postErrors[formField['machine_name']])) ? 'has-error' : '',
+        ]" [style]="selectLabelStyles"></app-multi-line-text-input-field>
+    </ng-container>
+
+    <ng-container *ngIf="(!empty(formField['type']) && (inArray(formField['type'], ['select', 'multi_select'])))">
+      <app-select-dropdown-field [formFieldData]="formField" [attendeeData]="attendeeData" [currentIndex]="currentIndex"
+        [attendeeFormGroupRef]="attendeeFormGroupRef" [ngClass]="[
+        'select-dropdown-field-holder',
+        (postErrors && !empty(postErrors) && !empty(postErrors[formField['machine_name']])) ? 'has-error' : '',
+        ]"></app-select-dropdown-field>
+    </ng-container>
+
+    <ng-container
+      *ngIf="(!empty(formField['type']) && (inArray(formField['type'], ['radio', 'checkbox', 'multi_checkbox'])))">
+      <app-radio-checkbox-field [formFieldData]="formField" [attendeeData]="attendeeData" [currentIndex]="currentIndex"
+        [attendeeFormGroupRef]="attendeeFormGroupRef" [style]="contentLabelStyles" [ngClass]="[
+        'radio-checkbox-field-holder',
+        (postErrors && !empty(postErrors) && !empty(postErrors[formField['machine_name']])) ? 'has-error' : '',
+        ]"></app-radio-checkbox-field>
+    </ng-container>
+
+    <ng-container *ngIf="(!empty(formField['type']) && (inArray(formField['type'], ['image_upload'])))">
+      <app-image-upload-field [formFieldData]="formField" [attendeeData]="attendeeData" [currentIndex]="currentIndex"
+        [attendeeFormGroupRef]="attendeeFormGroupRef" [style]="contentLabelStyles" [ngClass]="[
+        'image-upload-field-holder',
+        (postErrors && !empty(postErrors) && !empty(postErrors[formField['machine_name']])) ? 'has-error' : '',
+        ]"></app-image-upload-field>
+    </ng-container>
+  </div>
+  </ng-container>
+</ng-container>

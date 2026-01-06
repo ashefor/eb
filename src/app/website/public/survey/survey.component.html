@@ -1,0 +1,158 @@
+<div class="elliptical_blast_template survey_page">
+  <div class="main-container bse-regular-style ">
+    <div class="bse-tb-custom-tag" style="display:block;">
+      <div class="bse-tb-content-wrapper main_container_wrapper"
+        appAutoAdjustBackground
+        [style]="!empty($body_styles) ? $body_styles : ''"
+        [data-uploaded_image_width]="!empty($body_background_uploaded_image_width) ? $body_background_uploaded_image_width : 0"
+        [data-uploaded_image_height]="!empty($body_background_uploaded_image_height) ? $body_background_uploaded_image_height : 0"
+        [data-background_type]="!empty($body_background_type) ? $body_background_type : ''"
+        data-image_background_selector=".main_container_wrapper"
+      >
+        <div class="main-container-inner">
+          <app-event-name-and-logo></app-event-name-and-logo>
+          <div><br /> <br /></div>
+          <div class="form-container-wrapper">
+            <div class="bse-tb-custom-tag" style="width:100%;align-self:center;">
+              <div class="form-container form_container_body bse-tb-content-wrapper"
+                [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_form_container'])) ? createObjectStyles($current_template_data['content_styles']['survey_form_container']) : (!empty($primary_color) && !empty($secondary_color)) ? 'border: 1px solid ' +$primary_color+';' +'background:'+$secondary_color+';' +'color:'+$primary_color+';' : ''">
+                <div class="page_title_wrapper">
+                  <div class="survey-title-holder" style="text-align:center;">
+                    <div class="survey_title_main_container bse-tb-custom-tag">
+                      <div class="title survey-title edit-element-link bse-tb-content-wrapper heading-24"
+                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_title'])) ? createObjectStyles($current_template_data['content_styles']['survey_title']) : (!empty($primary_color)) ? 'color:'+$primary_color+';' : ''">
+                        <div *ngIf="!empty(surveyData) && !empty(surveyData['title']); else defaultTitle"
+                          [innerHTML]="surveyData['title']">
+
+                        </div>
+                        <ng-template #defaultTitle></ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="add-survey-details-wrapper" style="background:transparent;">
+                  <ng-container *ngIf="questions && questions.length">
+                    <div class="survey-content-container" [formGroup]="form">
+                      <div style="clear:both"></div>
+                      <div style="position: relative; width: 100%;">
+                        <div class="row">
+                          <div class="survey_board col-sm-12 col-xs-12 text-left">
+                            <div class="survey_question" class="survey_question"
+                              *ngFor="let question of surveyData['questions']; let i = index">
+                              <div class="row">
+                                <div class="col-xs-12 form-group">
+                                  <ng-container [ngSwitch]="question['type']">
+                                    <ng-container *ngSwitchCase="'text'">
+                                      <label [htmlFor]="'data_'+question['id']" class="question_label survey_text paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">{{question['name']}}{{question['required']
+                                        == 'Yes'? '*': ''}}</label>
+                                      <textarea [formControlName]="question['id']" rows="6"
+                                        [id]="'data_'+question['id']" [name]="question['id']"
+                                        class="question_field form-control"></textarea>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'checkbox'">
+                                      <label class="question_label survey_text edit-element-link paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">
+                                        {{question['name']}}{{question['required']
+                                        == 'Yes'? '*': ''}}
+                                      </label>
+                                      <div [formArrayName]="question['id']">
+                                        <div class="option_field_holder">
+                                          <ng-container
+                                            *ngFor="let item of buildFormArray(question['id']).controls; let i = index">
+                                            <div class="form_label check-inline">
+                                              <input type="checkbox" name="" [id]="'data_'+question['id']+'_'+i"
+                                                class="question_field"
+                                                (change)="onChange(question['options'], question['id'])"
+                                                [formControlName]="i" />
+                                              <label [htmlFor]="'data_'+question['id']+'_'+i"
+                                                class="survey_text paragraph-16">{{question['options'][i]}}</label>
+                                            </div>
+                                          </ng-container>
+                                        </div>
+                                      </div>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'radio'">
+                                      <label class="question_label survey_text edit-element-link paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">
+                                        {{question['name']}}{{question['required'] == 'Yes'? '*': ''}}
+                                      </label>
+                                      <div class=" option_field_holder">
+                                        <div *ngFor="let radio of $any(question['options'])"
+                                          class="form_label check-inline">
+                                          <input type="radio" class="question_field" [formControlName]="question['id']"
+                                            type="radio" [value]="radio" [name]="question['id']" [id]="radio" />
+                                          <label [htmlFor]="radio" class="survey_text paragraph-16">
+                                            {{radio}}
+                                          </label>
+                                        </div>
+                                      </div>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'select'">
+                                      <label [htmlFor]="question['id']"
+                                        class="question_label survey_text edit-element-link paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">
+                                        {{question['name']}}{{question['required'] == 'Yes'? '*': ''}}
+                                      </label>
+                                      <select [formControlName]="question['id']" [id]="question['id']"
+                                        class="question_field form-control paragraph-16">
+                                        <option class="form-control" disabled selected [value]="null">Select One
+                                        </option>
+                                        <option class="form-control" *ngFor="let option of $any(question['options'])"
+                                          [value]="option">{{option}}
+                                        </option>
+                                      </select>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'rating'">
+                                      <label [htmlFor]="question['id']"
+                                        class="question_label survey_text edit-element-link paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">{{question['name']}}{{question['required']
+                                        == 'Yes'? '*': ''}}</label>
+                                      <div class="range">
+                                        <div class="d-flex justify-content-between">
+                                          <span class="rating-number">{{question['minimum_rating']}}</span>
+                                          <span class="rating-number">{{question['maximum_rating']}}</span>
+                                        </div>
+                                        <input [formControlName]="question['id']" [id]="question['id']" type="range"
+                                          [value]="question['answer']" [step]="question['rating_interval']"
+                                          [min]="question['minimum_rating']" [max]="question['maximum_rating']" />
+                                        <div class="max_min_label">
+                                          <span
+                                            class="rating-title min_label survey_text">{{question['minimum_rating_title']}}</span>
+                                          <span
+                                            class="rating-title max_label survey_text">{{question['maximum_rating_title']}}</span>
+                                        </div>
+                                      </div>
+                                    </ng-container>
+                                    <ng-container *ngSwitchDefault>
+                                      <label [htmlFor]="question['id']"
+                                        class="question_label survey_text edit-element-link paragraph-16"
+                                        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['survey_label'])) ? createObjectStyles($current_template_data['content_styles']['survey_label']) : ''">{{question['name']}}{{question['required']
+                                        == 'Yes'? '*': ''}}</label>
+                                      <input type="text" [formControlName]="question['id']" [id]="question['id']"
+                                        class="question_field form-control" [name]="question['id']" />
+                                    </ng-container>
+                                  </ng-container>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div id="survey-d-form" class="form-questions">
+                      <div class="submit-form-group">
+                        <button type="button" (click)="onSubmit()" class="submit-survey-btn edit-element-link paragraph-16"
+                          [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['submit_button'])) ? createObjectStyles($current_template_data['content_styles']['submit_button']) : (!empty($accent_color_2) && !empty($secondary_color)) ? 'color:'+$secondary_color+';' +'background:'+$accent_color_2+';' : ''">Submit</button>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="agenda_template_tabs">
+    <div class="registration_section_container reg registration_tab_container">
+        <div class="template_tabs_holder" [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="template_tabs_holder"
+            appGlobalStyles>
+
+            <div class="desktop_template_tabs">
+                 <ng-container *ngIf="agendaCategoryAndTemplateRecords.length > 0">
+                    <div style="flex: 1; min-width: 1px;">
+                        <swiper-container class="template-tabs" swiperElement #desktopSwiperRef [config]="agendaInfoOptions" init="false">
+                            <swiper-slide *ngFor="let item of agendaCategoryAndTemplateRecords; let index = index"
+                                (click)="changeAgendaTab(item, index)">
+                                <ng-container *ngIf="{ isSelected: item | isSelectedAgenda: selectedAgendaAndTemplateRecord } as selectionData">
+                                    <div class="template-tab"
+                                        [class]="selectionData.isSelected ? 'active' : 'non_active_template_tabs'"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        [content_style_key]="selectionData.isSelected ? 'active_template_tab' : 'template_tab'"
+                                        appGlobalStyles data-global_style_background="accent_color_1"
+                                        data-global_style_color="primary_color"
+                                        data-global_style_border_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')">
+                                        {{ item.agenda_category_name }}
+                                        <br>
+                                        {{ item.agenda_template_name }}
+                                    </div>
+                                </ng-container>
+                            </swiper-slide>
+                        </swiper-container>
+                    </div>
+                     <div style="display: flex; align-items: center; gap: 8px;">
+                        <button type="button" *ngIf="agendaCategoryAndTemplateRecords.length > 3" [disabled]="isBeginningSlide" class="swiper-button swiper-button-prev"
+                        aria-label="Prev" role="button" [class]="isBeginningSlide? 'disabled': ''">
+                        <i class="fa fa-angle-left"></i>
+                    </button>
+                    <button type="button" *ngIf="agendaCategoryAndTemplateRecords.length > 3" [disabled]="isEndSlide" class="swiper-button swiper-button-next"
+                        aria-label="Next" role="button" [class]="isEndSlide? 'disabled': ''">
+                        <i class="fa fa-angle-right"></i>
+                    </button>
+                     </div>
+                </ng-container>
+            </div>
+            <div class="mobile_template_tabs">
+                <ng-container *ngIf="agendaCategoryAndTemplateRecords.length > 0">
+                    <div *ngIf="agendaCategoryAndTemplateRecords.length > 2" class="swiper-button swiper-button-prev"
+                        aria-label="Prev" role="button">
+                        <i class="fa fa-angle-left"></i>
+                    </div>
+                    <div style="flex: 1; min-width: 1px;">
+                        <swiper-container class="template-tabs" swiperElement [config]="agendaInfoOptions" init="false">
+                            <swiper-slide *ngFor="let item of agendaCategoryAndTemplateRecords; let index = index"
+                                (click)="changeAgendaTab(item, index)">
+                                <ng-container *ngIf="{ isSelected: item | isSelectedAgenda: selectedAgendaAndTemplateRecord } as selectionData">
+                                    <div class="template-tab"
+                                        [class]="selectionData.isSelected ? 'active' : 'non_active_template_tabs'"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        [content_style_key]="selectionData.isSelected ? 'active_template_tab' : 'template_tab'"
+                                        appGlobalStyles data-global_style_background="accent_color_1"
+                                        data-global_style_color="primary_color"
+                                        data-global_style_border_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')">
+                                        {{ item.agenda_category_name }}
+                                        <br>
+                                        {{ item.agenda_template_name }}
+                                    </div>
+                                </ng-container>
+                            </swiper-slide>
+                        </swiper-container>
+                    </div>
+                    <div *ngIf="agendaCategoryAndTemplateRecords.length > 2" class="swiper-button swiper-button-next"
+                        aria-label="Next" role="button">
+                        <i class="fa fa-angle-right"></i>
+                    </div>
+                </ng-container>
+
+            </div>
+        </div>
+    </div>
+
+</div>

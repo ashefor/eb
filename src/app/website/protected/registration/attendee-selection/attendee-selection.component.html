@@ -1,0 +1,313 @@
+<ng-template #defaultContentSwitchImage>
+    <div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+        [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+        src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+        alt="default video thumbnail">
+</ng-template>
+
+
+<div>
+    <div>
+
+        <ng-container *ngIf="!empty(availableMappedAgendaRecords) && availableMappedAgendaRecords.length > 0">
+              <app-agendat-template-tab 
+              [selected_page_template_data]="selected_page_template_data"
+                [current_client_event_template]="current_client_event_template"
+                [currentTemplateGlobalStyles]="currentTemplateGlobalStyles"
+                [use_default_fonts]="use_default_fonts"
+              [agendaCategoryAndTemplateRecords]="availableMappedAgendaRecords" 
+              [selectedAgendaAndTemplateRecord]="selectedAgendaAndTemplateRecord" 
+              [selectedIndex]="selectedTabIndex" 
+              (agendaTabChanged)="changeAgendaTab($event)"></app-agendat-template-tab>
+        </ng-container>
+
+        <div class="registration_content_section">
+            <div class="">
+                <div class="registration_main_content reg" id="attendee-selection-reference-container">
+                    <app-inline-spinner *ngIf="isLoadingForm; else showPage" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+                    <ng-template #showPage>
+                         <div class="attendee-selection-registration registration_section_container">
+                        <ng-container *ngIf="((!empty(attendeeDataRecords) && attendeeDataRecords.total_count > 0) || (!empty(attendeeRecords) && attendeeRecords.length > 0)) ; else no_attendees_template">
+                            <div class="select_a_player_to_interview_text_wrapper"
+                            [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="select_a_player_to_interview_text_wrapper" appGlobalStyles>
+                            <div class="heading-title" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="select_a_player_to_interview_text" appGlobalStyles
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'heading_font' : '')">
+
+                                <div *ngIf="!empty(select_a_player_to_interview_text); else default_select_a_player_to_interview_text"
+                                    [innerHTML]="select_a_player_to_interview_text">
+                                </div>
+                                <ng-template #default_select_a_player_to_interview_text>
+                                    <div>
+                                        PLEASE SELECT A PLAYER FROM THE LIST BELOW TO INTERVIEW
+                                    </div>
+                                </ng-template>
+
+                            </div>
+                        </div>
+
+                        <div class="registration_text_body_container" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="registration_text_body_container" appGlobalStyles
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')">
+                            <div *ngIf="!empty(registration_text); else default_registration_text"
+                                [innerHTML]="registration_text">
+                            </div>
+                            <ng-template #default_registration_text>
+                                <div>Player selection</div>
+                            </ng-template>
+                        </div>
+
+
+                        <div class="attendee-selection-list-container">
+                            <div class="attendee-search-bar-container">
+                                <div class="search-container-item">
+                                    <div class="sort_letters_box " [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="sort_letters_box" appGlobalStyles>
+                                        <div class="sort_letters_container">
+                                            <div class="sort-option-text edit-element-link">
+                                                <div class="attendee_sort_title sort_by_text"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="sort_by_text"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                    <div *ngIf="!empty(sort_text) ; else default_sort_text"
+                                                        [innerHTML]="sort_text">
+
+                                                    </div>
+                                                    <ng-template #default_sort_text>
+                                                        <div>Sort By:</div>
+                                                    </ng-template>
+                                                </div>
+                                            </div>
+                                            <select [(ngModel)]="sort_by" (ngModelChange)="sortAttendees($event)"
+                                                class="sort_select_options edit-element-link" name="" id=""
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="sort_select_options"
+                                                data-global_style_background="secondary_color"
+                                                data-global_style_color="primary_color"
+                                                data-global_style_border_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                appGlobalStyles>
+                                                <option value="first_name">First Name A-Z</option>
+                                                <option value="last_name">Last Name A-Z</option>
+                                                <option value="company">Company A-Z</option>
+                                                <option value="last_updated">Last Updated</option>
+                                                <option value="date_created">Date Created</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="search-container-item">
+                                    <div class="search_container" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="search_container" appGlobalStyles>
+                                        <div class="search-wrapper" [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="search_field_container"
+                                            data-global_style_color="primary_color"
+                                            data-global_style_border_color="primary_color" appGlobalStyles>
+                                            <i class="fa fa-search search-icon"></i>
+                                            <input [(ngModel)]="search_param" (ngModelChange)="onSearchInputChange()"
+                                                class="attendee-search-input" type="search" name="attendee_search"
+                                                placeholder="Search">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="attendee-selection-container">
+                                <ng-container *ngFor="let record of attendeeRecords">
+                                    <ng-container *ngIf="!empty(record)">
+                                        <app-attendee-selection-card 
+                                        [selected_page_template_data]="selected_page_template_data"
+                                        [current_client_event_template]="current_client_event_template"
+                                        [currentTemplateGlobalStyles]="currentTemplateGlobalStyles"
+                                        [use_default_fonts]="use_default_fonts"
+                                        [selected_fields]="updated_attendee_fields"
+                                        [head_shot_field]="head_shot_field"
+                                        [head_shot_field_value]="head_shot_field_value"
+                                        [attendee_fields]="record" 
+                                        (attendeeSelectionChange)="onAttendeeSelectionChange($event)"
+                                        [selectedAgendaAndTemplateRecord]="selectedAgendaAndTemplateRecord"
+                                        ></app-attendee-selection-card>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                       <ng-container *ngIf="!empty(attendeeRecords) && attendeeRecords.length < attendeeDataRecords.total_count">
+                         <div class="show-more-button-holder">
+                            <div class="show-more-button-container" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="show_more_button_container" appGlobalStyles>
+                                <button class="show-more-button paragraph-16"
+                                    (click)="loadMoreAttendees()"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="show_more_button" appGlobalStyles
+                                    data-global_style_background="secondary_color"
+                                    data-global_style_border_color="primary_color"
+                                    data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')">
+                                    Show More
+                                </button>
+                            </div>
+                        </div>
+                       </ng-container>
+
+                        <div class="registration_section_container">
+
+                            <div class="required-guide-wrapper">
+                                <div class="bse-tb-content-wrapper required_text_wrapper paragraph-16"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="required_text_wrapper" appGlobalStyles>
+                                    <div class="text-editor inline-editor" data-output_input_element="required_text"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="required_text"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>
+                                        <div *ngIf="!empty(required_text); else default_required_text"
+                                            [innerHTML]="required_text">
+
+                                        </div>
+                                        <ng-template #default_required_text>
+                                            <p class="required-guide paragraph-16" style="text-align: center"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="label" appGlobalStyles>
+                                                Required fields<span class="required-star">*</span>
+                                            </p>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="continue-buttons">
+                                <ng-container *ngIf="isMainAttendee">
+                                    <div class="bse-tb-content-wrapper back_button_container paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="back_button_container" appGlobalStyles
+                                        data-visibility_toggle_type='inline'>
+                                        <button type="button" class="back button edit-element-link paragraph-16"
+                                            (click)="addSelectedAttendeesToSession(FormSubmissionActionType.back)"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="back_button" appGlobalStyles
+                                            data-global_style_background="secondary_color"
+                                            data-global_style_border_color="secondary_color"
+                                            data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')">
+                                            <i class="fa fa-angle-double-left"></i> Back
+                                        </button>
+                                    </div>
+                                     <div class="save_and_complete_later_button_wrapper"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="save_and_complete_later_button_wrapper" appGlobalStyles *ngIf="save_and_complete_enabled">
+                                    <button (click)="addSelectedAttendeesToSession(availableMappedAgendaRecords.length > 0 ? FormSubmissionActionType.save: FormSubmissionActionType.saveAndCompleteLater)" type="button" class="save button paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="save_button" appGlobalStyles
+                                        data-global_style_background="secondary_color"
+                                        data-global_style_border_color="accent_color_2"
+                                        data-global_style_color="accent_color_2">
+                                        {{availableMappedAgendaRecords.length > 1 ? 'Save' : 'Save and Complete Later'}}
+                                    </button>
+                                </div>
+                                </ng-container>
+                                <div class="continue_button_wrapper paragraph-16"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="continue_button_wrapper" appGlobalStyles
+                                    data-visibility_toggle_type='inline'>
+                                    <button type="button" (click)="openConfirmationModal()"
+                                        class="continue button selected paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="continue_button"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles>Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                        </ng-container>
+
+                        <ng-template #no_attendees_template>
+                        <div class="no-attendees-container" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="no_attendees_container" appGlobalStyles>
+                            <div class="no-attendees-text" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="no_attendees_text"
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                appGlobalStyles>
+                                    <div style="text-align: center;" class="paragraph-16">There are no attendees available for this category.</div>
+                            </div>
+                        </div>
+
+                    </ng-template>
+                    </div>
+                    </ng-template>
+                       
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <app-scroll-progress-button referenceSelector="#attendee-selection-reference-container" style="display: block; position: fixed; bottom: 20px;
+    right: 20px;"></app-scroll-progress-button>

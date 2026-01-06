@@ -1,0 +1,47 @@
+<div class="attendee-selection-group">
+    <input type="checkbox" class="attendee-selection-checkbox" [checked]="isSelected" (change)="onAttendeeSelectionChange($event)" />
+    <div class="width-100" style="width: 100%;">
+        <div class="attendee-card-image-wrapper">
+        <div class="attendee-selection-card" [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="attendee_selection_card" appGlobalStyles
+                data-global_style_background="secondary_color">
+                <ng-container *ngIf="show_head_shot">
+                    <div class="attendee-top-field-item">
+                        <div class="attendee-fields-head-shot-container">
+                            <div class="attendee-field-item attendee-headshot" 
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="attendee_headshot_box" appGlobalStyles
+                            >
+                            <img [src]="attendee_fields[head_shot_field_value] || default_attendee_image" alt="Attendee headshot" class="default-attendee-headshot-preview">
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <div class="attendee-information-container">
+                   <ng-container *ngIf="!empty(selected_fields)">
+                     <ng-container *ngFor="let field of selected_fields | keyvalue : disableSorting">
+                        <ng-container *ngIf="!empty(attendee_fields[field.key])">
+                            <div class="attendee-top-field-item">
+                                <div class="attendee-field-item" [class]="field.key | attendeeSelectionCardStyle:'containerClass'" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            [content_style_key]="field.key | attendeeSelectionCardStyle:'labelClass'"
+                                        data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                            <!-- {{field.key}}: {{attendee_fields[field.key]}} -->
+                            {{attendee_fields[field.key]}}
+                                </div>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                   </ng-container>
+                </div>
+        </div>
+    </div>
+    </div>
+</div>

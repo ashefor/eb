@@ -1,0 +1,295 @@
+<ng-template #defaultContentSwitchImage>
+	<div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+		[innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+	</div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+	<img style="width: 100%;"
+		src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+		alt="default video thumbnail">
+</ng-template>
+
+<div class="">
+	<app-inline-spinner *ngIf="isLoadingForm; else showForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+
+	<ng-template #showForm>
+		
+
+		<ng-container *ngIf="!empty(mappedAgendaRecords) && mappedAgendaRecords.length > 0">
+              <app-agendat-template-tab 
+              [selected_page_template_data]="selected_page_template_data"
+                [current_client_event_template]="current_client_event_template"
+                [currentTemplateGlobalStyles]="currentTemplateGlobalStyles"
+                [use_default_fonts]="use_default_fonts"
+			  [agendaCategoryAndTemplateRecords]="mappedAgendaRecords" 
+			  [selectedAgendaAndTemplateRecord]="selectedAgendaAndTemplateRecord" 
+			  [selectedIndex]="selectedTabIndex" 
+			  (agendaTabChanged)="changeAgendaTab($event)"></app-agendat-template-tab>
+        </ng-container>
+		<div class="registration_main_content reg" id="time-slots-reference-container">
+			 <app-inline-spinner *ngIf="isLoadingForm; else showPage" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+			<ng-template #showPage>
+				<ng-container *ngIf="!empty(timeSlotsArray) && timeSlotsArray.length > 0; else showNoAvailableTimeSlotsDates">
+					<div class="time-slots-registration registration_section_container">
+				<ng-container
+					*ngIf="!empty(select_a_date_to_add_text_media_group_type_field) && select_a_date_to_add_text_media_group_type_field && strtolower(select_a_date_to_add_text_media_group_type_field) == 'text'">
+					<div class="heading-title" [global_styles]="currentTemplateGlobalStyles"
+						[content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+						[current_template_last_updated]="currentTemplateLastUpdated"
+						content_style_key="select_a_date_to_add_text" appGlobalStyles>
+						<div *ngIf="!empty(select_a_date_to_add_text); else default_select_a_date_to_add_text"
+							[innerHTML]="select_a_date_to_add_text">
+						</div>
+						<ng-template #default_select_a_date_to_add_text>
+							<div>
+								SELECT A DATE TO ADD TIME SLOTS
+							</div>
+						</ng-template>
+					</div>
+				</ng-container>
+
+				<ng-container
+					*ngIf="!empty(select_a_date_to_add_text_media_group_type_field) && select_a_date_to_add_text_media_group_type_field && strtolower(select_a_date_to_add_text_media_group_type_field) == 'image'">
+					<div class="select_a_date_to_add_image_main_container">
+						<div class="fullscreen-image-preview" [global_styles]="currentTemplateGlobalStyles"
+							[content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="select_a_date_to_add_text_image_content_container" appGlobalStyles>
+							<div *ngIf="!empty(select_a_date_to_add_text_content_switch_image); else default_select_a_date_to_add_text_content_switch_image"
+								[innerHTML]="select_a_date_to_add_text_content_switch_image">
+							</div>
+							<ng-template #default_select_a_date_to_add_text_content_switch_image>
+								<div>
+									<img src="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/default_hotel_image.png"
+										alt="" srcset="">
+								</div>
+							</ng-template>
+						</div>
+					</div>
+				</ng-container>
+
+				<ng-container
+					*ngIf="!empty(select_a_date_to_add_text_media_group_type_field) && select_a_date_to_add_text_media_group_type_field && strtolower(select_a_date_to_add_text_media_group_type_field) == 'video'">
+					<div class="select_a_date_to_add_text_content_video_main_container">
+						<div class="fullscreen-video-preview" [global_styles]="currentTemplateGlobalStyles"
+							[content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="select_a_date_to_add_text_content_video" appGlobalStyles>
+							<ng-container
+								*ngIf="!empty(select_a_date_to_add_text_content_switch_video); else default_select_a_date_to_add_text_content_switch_video">
+								<iframe class="fullscreen-iframe select_a_date_to_add_text_content_video_preview"
+									[src]="select_a_date_to_add_text_content_switch_video" frameborder="0"
+									allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+									allowfullscreen></iframe>
+							</ng-container>
+							<ng-template #default_select_a_date_to_add_text_content_switch_video>
+								<img src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+									alt="" srcset="">
+							</ng-template>
+						</div>
+					</div>
+				</ng-container>
+
+				<ng-container
+					*ngIf="!empty(select_a_date_to_add_text_media_group_type_field) && select_a_date_to_add_text_media_group_type_field && strtolower(select_a_date_to_add_text_media_group_type_field) == 'carousel'">
+					<div
+						class="content_container_general_carousel_wrapper select_a_date_to_add_text_content_carousel_main_container">
+						<div class="" [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="select_a_date_to_add_text_main_video_container_wrapper" appGlobalStyles>
+							<swiper-container swiperElement [config]="selectADateToAddCarouselOptions" init="false">
+								<swiper-slide
+									*ngFor="let slide of select_a_date_to_add_text_content_carousel_items; let index = index">
+									<div class="slide_item edit-element-link">
+										<ng-container *ngIf="slide.type == 'image'">
+											<img [src]="slide.link | useCloudfrontUrl" class="w-100"
+												[alt]="'Slide ' + index" srcset="">
+										</ng-container>
+										<ng-container *ngIf="slide.type == 'video'">
+											<iframe class="fullscreen-iframe" [src]="slide.link | safeUrl"
+												frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen
+												mozallowfullscreen allowfullscreen></iframe>
+										</ng-container>
+									</div>
+								</swiper-slide>
+							</swiper-container>
+							<ng-container *ngIf="count(select_a_date_to_add_text_content_carousel_items) > 1">
+								<div class="carousel-nav-control select_a_date_to_add_text_content_carousel_prev prev slick-arrow paragraph-16"
+									aria-label="Prev" role="button">
+									<img [src]="slide_previous_icon" alt="Prev" />
+								</div>
+								<div class="carousel-nav-control select_a_date_to_add_text_content_carousel_next next slick-arrow paragraph-16"
+									aria-label="Next" role="button">
+									<img [src]="slide_next_icon" alt="Next" />
+								</div>
+							</ng-container>
+						</div>
+					</div>
+				</ng-container>
+
+
+				<ng-container>
+					<div class="time-slots-dates-container">
+					<ng-container *ngFor="let item of timeSlotsArray; let i = index">
+						<ng-container *ngIf="{isSelected: item.key | isTimeSlotSelected: selectedDates} as selectedState">
+								<div class="time-slot-date-check-group">
+							<input type="checkbox" name="selected_time_slot_dates[{{ item.key }}]"
+								class="time-slot-checkbox" [checked]="selectedState.isSelected" [attr.data-date]="item.key"
+								 (change)="toggleSelectedDate(item.key)"/>
+							<div class="time-slot-date-tab" [class]="selectedState.isSelected ? 'active' : 'no_active_tab'"
+								[global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+								[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+								[current_template_last_updated]="currentTemplateLastUpdated"
+								[data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+								[content_style_key]="selectedState.isSelected ? 'active_time_slot_date_tab' : 'time_slot_date_tab'"
+								appGlobalStyles>
+								{{item.key | dateFormatter}}
+							</div>
+						</div>
+						</ng-container>
+					</ng-container>
+				</div>
+				<ng-container *ngFor="let item of timeSlotsArray; let i = index">
+					<ng-container *ngIf="item.key | isTimeSlotSelected : selectedDates" >
+						<app-time-slot-accordion 
+					[selected_page_template_data]="selected_page_template_data"
+					[current_client_event_template]="current_client_event_template"
+					[currentTemplateGlobalStyles]="currentTemplateGlobalStyles"
+					[use_default_fonts]="use_default_fonts"
+					[selectedAgendaTemplateRecord]="selectedAgendaAndTemplateRecord" 
+					[existingPreviewSlots]="item.value" 
+					[tab_date]="item.key" 
+					[date_slug]="item.key" 
+					(dirtyChange)="onAccordionDirtyChange(i, $event)"
+					(submitSingleTimeSlotEmitter)="submitSingleAccordionTimeSlotsSelection(i)"
+					></app-time-slot-accordion>
+					</ng-container>
+				</ng-container>
+				</ng-container>
+			</div>
+
+			<div class="registration_section_container">
+				<div class="required-guide-wrapper">
+					<div class="required_text_wrapper"
+						data-style_output_field_name="content_styles[required_text_wrapper]"
+						[global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+						[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+						[current_template_last_updated]="currentTemplateLastUpdated"
+						content_style_key="required_text_wrapper" appGlobalStyles>
+						<div *ngIf="!empty(required_text); else default_required_text" [innerHTML]="required_text">
+						</div>
+						<ng-template #default_required_text>
+							<div>
+								<p class="required-guide paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+									[content_styles]="$content_styles"
+									[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+									[current_template_last_updated]="currentTemplateLastUpdated"
+									content_style_key="label"
+									[data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+									appGlobalStyles>
+									Required fields<span class="required-star">*</span>
+								</p>
+							</div>
+						</ng-template>
+					</div>
+				</div>
+
+				<div class="continue-buttons">
+
+					<div class="back_button_container"
+						data-style_output_field_name="content_styles[back_button_container]"
+						[global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+						[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+						[current_template_last_updated]="currentTemplateLastUpdated"
+						content_style_key="back_button_container" appGlobalStyles>
+						<button type="button" (click)="submitTimeSlotsSelection(FormSubmissionActionType.back)" class="back button paragraph-16"
+							data-style_output_field_name="content_styles[back_button]"
+							data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+							data-background="" data-border="" data-color="" data-font-size="" data-font-family=""
+							data-font-weight="" data-text-align="" [global_styles]="currentTemplateGlobalStyles"
+							[content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated" content_style_key="back_button"
+							data-global_style_background="secondary_color"
+							data-global_style_border_color="secondary_color" data-global_style_color="primary_color"
+							[data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+							appGlobalStyles>
+							<i class="fa fa-angle-double-left"></i> Back
+						</button>
+					</div>
+
+					<ng-container *ngIf="save_and_complete_enabled">
+						<div class="save_and_complete_later_button_wrapper"
+							data-style_output_field_name="content_styles[save_and_complete_later_button_wrapper]"
+							[global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="save_and_complete_later_button_wrapper" appGlobalStyles>
+							<button (click)="submitTimeSlotsSelection(mappedAgendaRecords.length > 0 ? FormSubmissionActionType.save: FormSubmissionActionType.saveAndCompleteLater)" type="button" class="save button paragraph-16"
+								data-style_output_field_name="content_styles[save_button]"
+								data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+								data-background="" data-border="" data-color="" data-font-size="" data-font-family=""
+								data-font-weight="" data-text-align="" [global_styles]="currentTemplateGlobalStyles"
+								[content_styles]="$content_styles"
+								[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+								[current_template_last_updated]="currentTemplateLastUpdated"
+								content_style_key="save_button" data-global_style_background="secondary_color"
+								data-global_style_border_color="accent_color_2" data-global_style_color="accent_color_2"
+								[data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+								appGlobalStyles>
+                                        {{mappedAgendaRecords.length > 1 ? 'Save Time Slots' : 'Save and Complete Later'}}
+							</button>
+						</div>
+					</ng-container>
+
+					<div class="continue_button_wrapper"
+						[global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+						[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+						[current_template_last_updated]="currentTemplateLastUpdated"
+						content_style_key="continue_button_wrapper" appGlobalStyles>
+						<button type="button" (click)="openConfirmationModal()" class="continue button selected paragraph-16"
+							 [global_styles]="currentTemplateGlobalStyles"
+							[content_styles]="$content_styles"
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="continue_button" data-global_style_background="accent_color_2"
+							data-global_style_border_color="accent_color_2" data-global_style_color="secondary_color"
+							[data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+							appGlobalStyles>
+							Continue
+						</button>
+					</div>
+				</div>
+			</div>
+				</ng-container>
+			<ng-template #showNoAvailableTimeSlotsDates>
+				 <div class="no-time-slots-container" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="no_time_slots_container" appGlobalStyles>
+                            <div class="no-time-slots-text" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="no_time_slots_text"
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                appGlobalStyles>
+                                    <div style="text-align: center;" class="paragraph-16">
+										No available time slots dates to display.
+									</div>
+                            </div>
+                        </div>
+			</ng-template>
+			</ng-template>
+
+		</div>
+	</ng-template>
+</div>
+ <app-scroll-progress-button referenceSelector="#time-slots-reference-container" style="display: block; position: fixed; bottom: 20px;
+    right: 20px;"></app-scroll-progress-button>

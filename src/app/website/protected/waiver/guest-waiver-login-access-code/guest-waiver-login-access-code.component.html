@@ -1,0 +1,380 @@
+<ng-template #defaultContentSwitchImage>
+    <div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+        [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+        src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+        alt="default video thumbnail">
+</ng-template>
+
+
+<div class="elliptical_blast_template guest_waiver_login_page">
+    <div class="guest-waiver-login-main-container">
+        <div>
+            <div class="bse-tb-content-wrapper guest-waiver-login_main_container_wrapper"
+                appAutoAdjustBackground
+                [style]="!empty($body_styles) ? $body_styles : ''"
+                [data-uploaded_image_width]="!empty($body_background_uploaded_image_width) ? $body_background_uploaded_image_width : 0"
+                [data-uploaded_image_height]="!empty($body_background_uploaded_image_height) ? $body_background_uploaded_image_height : 0"
+                [data-background_type]="!empty($body_background_type) ? $body_background_type : ''"
+                data-image_background_selector=".guest-waiver-login_main_container_wrapper"
+            >
+                <div class="guest-waiver-login-main-container-inner">
+                    <app-event-name-and-logo></app-event-name-and-logo>
+                    <div><br /> <br /></div>
+                    <div class="form-container-wrapper">
+                        <div style="width:100%;">
+                            <div class="guest-waiver-login-form-container form_container_body custom-tags"
+                            [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="form_container_body"
+                                        data-global_style_background="secondary_color"
+                                        data-global_style_color="primary_color"
+                                        appGlobalStyles>
+                                <div class="sso-form-body">
+                                    <div class="login_text_wrapper">
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_title_group_content_type) && guest_waiver_code_title_group_content_type && strtolower(guest_waiver_code_title_group_content_type) == 'text'">
+                                            <div class="guest_waiver_code_title_text_main_container">
+                                                <div class="login_text_container text-editor inline-editor bse-tb-content-wrapper ltw_title"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="login_text_container"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                        appGlobalStyles>
+                                                    <div *ngIf="!empty(form_title_text); else default_form_title_text"
+                                                        [innerHTML]="form_title_text">
+
+                                                    </div>
+                                                    <ng-template #default_form_title_text>
+                                                        <div>Waiver Login</div>
+                                                    </ng-template>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_title_group_content_type) && guest_waiver_code_title_group_content_type && strtolower(guest_waiver_code_title_group_content_type) == 'image'">
+                                            <div
+                                                class="guest_waiver_code_title_image_main_container content_switch_container">
+                                                <div>
+                                                    <div class="guest_waiver_code_title_image_content_container"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="guest_waiver_code_title_image_content_container"
+                                        appGlobalStyles>
+                                                        <div class="fullscreen-image-preview">
+                                                            <div *ngIf="!empty(guest_waiver_code_title_content_switch_image) ; else defaultContentSwitchImage"
+                                                                [innerHTML]="guest_waiver_code_title_content_switch_image">
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_title_group_content_type) && guest_waiver_code_title_group_content_type && strtolower(guest_waiver_code_title_group_content_type) == 'video'">
+                                            <div
+                                                class="guest_waiver_code_title_main_video_container content_switch_container">
+                                                <div class="">
+                                                    <div class="guest_waiver_code_title_main_video_container_wrapper"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="guest_waiver_code_title_main_video_container_wrapper"
+                                                    appGlobalStyles>
+                                                        <div
+                                                            class="video_iframe_container guest_waiver_code_title_video_preview fullscreen-video-preview">
+                                                            <ng-container
+                                                                *ngIf="!empty(guest_waiver_code_title_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                <iframe class="fullscreen-iframe"
+                                                                    [src]="guest_waiver_code_title_content_switch_video"
+                                                                    frameborder="0" allow="autoplay; fullscreen;"
+                                                                    webkitallowfullscreen mozallowfullscreen
+                                                                    allowfullscreen></iframe>
+                                                            </ng-container>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                    </div>
+
+                                    <div class="login_text_wrapper">
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_subtitle_group_content_type) && guest_waiver_code_subtitle_group_content_type && strtolower(guest_waiver_code_subtitle_group_content_type) == 'text'">
+                                            <div class="guest_waiver_code_subtitle_text_main_container">
+                                                <div class="form_sub_text_container text-editor inline-editor bse-tb-content-wrapper ltw_subtitle"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="form_sub_text_container"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                appGlobalStyles>
+                                                    <div *ngIf="!empty(form_sub_text); else default_form_sub_text"
+                                                        [innerHTML]="form_sub_text">
+
+                                                    </div>
+                                                    <ng-template #default_form_sub_text>
+                                                        <div>Please enter the single-use <br /> access code sent to your
+                                                            email
+                                                            below </div>
+                                                    </ng-template>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_subtitle_group_content_type) && guest_waiver_code_subtitle_group_content_type && strtolower(guest_waiver_code_subtitle_group_content_type) == 'image'">
+                                            <div
+                                                class="guest_waiver_code_subtitle_image_main_container content_switch_container">
+                                                <div>
+                                                    <div class="guest_waiver_code_subtitle_image_content_container"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="guest_waiver_code_subtitle_image_content_container"
+                                                appGlobalStyles>
+                                                        <div class="fullscreen-image-preview">
+                                                            <div *ngIf="!empty(guest_waiver_code_subtitle_content_switch_image) ; else defaultContentSwitchImage"
+                                                                [innerHTML]="guest_waiver_code_subtitle_content_switch_image">
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                        <ng-container
+                                            *ngIf="!empty(guest_waiver_code_subtitle_group_content_type) && guest_waiver_code_subtitle_group_content_type && strtolower(guest_waiver_code_subtitle_group_content_type) == 'video'">
+                                            <div
+                                                class="guest_waiver_code_subtitle_main_video_container content_switch_container">
+                                                <div class="">
+                                                    <div class="guest_waiver_code_subtitle_main_video_container_wrapper"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="guest_waiver_code_subtitle_main_video_container_wrapper"
+                                                appGlobalStyles>
+                                                        <div
+                                                            class="video_iframe_container guest_waiver_code_subtitle_video_preview fullscreen-video-preview">
+                                                            <ng-container
+                                                                *ngIf="!empty(guest_waiver_code_subtitle_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                                <iframe class="fullscreen-iframe"
+                                                                    [src]="guest_waiver_code_subtitle_content_switch_video"
+                                                                    frameborder="0" allow="autoplay; fullscreen;"
+                                                                    webkitallowfullscreen mozallowfullscreen
+                                                                    allowfullscreen></iframe>
+                                                            </ng-container>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+
+                                    </div>
+
+                                    <div [formGroup]="waiverAccessCodeForm" class="access_code_login_wrapper"
+                                        (keydown.enter)="onSubmit()">
+
+                                        <div class="input_field_container">
+                                            <div class="label_container">
+                                                <div class="email_address_field_container bse-tb-content-wrapper"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="email_address_field_container"
+                                                appGlobalStyles>
+                                                    <label class="field_label edit-element-link paragraph-16" for="email"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="field_label"
+                                                    data-global_style_color="primary_color"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles>Email
+                                                        Address*</label>
+                                                </div>
+                                            </div>
+                                            <div class="form_input_field_container">
+                                                <input type="email" name="email" id="email" formControlName="email"
+                                                    placeholder="Email address"
+                                                    class="edit-element-link login-input-fields"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="input_field"
+                                                    data-global_style_color="primary_color"
+                                                    data-global_style_border_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                <small
+                                                    *ngIf="(formControls['email'].dirty || formControls['email'].touched) && formControls['email'].errors"
+                                                    class="error-message">
+                                                    Email is required and must be a valid email address.
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                        <div class="input_field_container">
+                                            <div class="label_container">
+                                                <div class="access_code_field_container bse-tb-content-wrapper"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="access_code_field_container"
+                                                    appGlobalStyles>
+                                                    <label class="field_label edit-element-link paragraph-16"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="field_label"
+                                                    data-global_style_color="primary_color"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                    appGlobalStyles
+                                                        for="access_code">Access Code*</label>
+                                                </div>
+                                            </div>
+                                            <div class="form_input_field_container access_code_input_field">
+                                                <input type="text" name="access_code" id="access_code" value=""
+                                                    placeholder="Access Code*" formControlName="access_code"
+                                                    class="login-input-fields"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="input_field"
+                                                    data-global_style_color="primary_color"
+                                                    data-global_style_border_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                <small
+                                                    *ngIf="(formControls['access_code'].dirty || formControls['access_code'].touched) && formControls['access_code'].errors"
+                                                    class="error-message paragraph-16">
+                                                    Access Code is required.
+                                                </small>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="w-p100" style="margin-top:4px;">
+                                            <div class="bse-tb-content-wrapper resend_code_text_container"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="resend_code_text_container"
+                                                    appGlobalStyles>
+                                                <div class="resend-label-text"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="resend_code_text"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                    <div class="paragraph-16"> Didn't receive access code? <a (click)="resendAccessCode()"
+                                                            class="send_link edit-element-link"
+                                                            [style]="!empty($accent_color_2) ? 'color:'+$accent_color_2 : ''">Send
+                                                            Code</a> </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="button_container" (click)="loginCodeButtonClick($event)">
+                                            <div class="login_button_wrapper login_button_container  bse-tb-content-wrapper text-editor paragraph-16 inline-editor"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="login_button_wrapper"
+                                                    appGlobalStyles>
+                                                <div *ngIf="!empty(login_button); else default_login_button"
+                                                    [innerHTML]="login_button">
+
+                                                </div>
+                                                <ng-template #default_login_button>
+                                                    <div style="text-align:center;">
+                                                        <button type="button"
+                                                            class="sso-item-btn edit-element-link sso_login_btn paragraph-16"
+                                                            [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="login_button"
+                                                    data-global_style_background="accent_color_2"
+                                                    data-global_style_border_color="accent_color_2"
+                                                    data-global_style_color="secondary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                    appGlobalStyles>
+                                                            Continue
+                                                        </button>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-p100" style="margin-top:4px;">
+                                        <div class="bse-tb-content-wrapper login_label_use_two_factor_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="required_text_wrapper"
+                                                    appGlobalStyles>
+                                            <div class="sso-label-text text-editor inline-editor"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                <div *ngIf="!empty(required_text); else default_required_text"
+                                                    [innerHTML]="required_text">
+
+                                                </div>
+                                                <ng-template #default_required_text>
+                                                    <div class="paragraph-16"
+                                                        [style]="!empty(required_text_default_styles) ? createObjectStyles(required_text_default_styles) : ''">
+                                                        *Required Fields</div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

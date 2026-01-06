@@ -1,0 +1,83 @@
+:host {
+  /* This host selector ensures the button stays on top of other content */
+  z-index: 1000;
+}
+
+.scroll-progress-button {
+  /* FIXED POSITIONING: Fixed to the viewport (bottom-right) */
+  position: fixed;
+  bottom: 20px; /* Adjust as needed */
+  right: 20px; /* Adjust as needed */
+
+  /* Initial state: faded out and hidden */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+
+  /* Button visual style */
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background-color: white; /* Button background */
+  cursor: pointer;
+  padding: 0;
+
+  /* Box Shadow */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  /* Center content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* For positioning the SVG and content */
+}
+
+/* FADE IN EFFECT: When the reference element is no longer visible */
+.scroll-progress-button.fade-in {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* SVG STYLING for Progress */
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start the circle at the top */
+}
+
+.progress-ring__track {
+  stroke-width: 5;
+  stroke: #e0e0e0; /* Light gray for the track */
+}
+
+.progress-ring__progress {
+  stroke-width: 5;
+  stroke: #007bff; /* Blue for the progress fill */
+  /* This is the key for the circle animation! */
+  stroke-dasharray: 282.74; /* Circumference of a circle with r=45 */
+  stroke-dashoffset: 282.74; /* Initial offset (hides the progress) */
+  transition: stroke-dashoffset 0.15s ease-out; /* Smooth progress update */
+  stroke-linecap: round;
+}
+
+/* Arrow Icon Styling (Content inside the circle) */
+.button-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.up-arrow {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 15px solid #007bff; /* Blue arrow color */
+}

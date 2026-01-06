@@ -1,0 +1,45 @@
+
+<div class="elliptical_blast_template rsvp_no_page">
+    <div class="rsvp_no_main_container">
+        <div style="display: block;">
+            <div class="rsvp_no_container_wrapper"
+                appAutoAdjustBackground
+                [style]="!empty($body_styles) ? $body_styles : ''"
+                [data-uploaded_image_width]="!empty($body_background_uploaded_image_width) ? $body_background_uploaded_image_width : 0"
+                [data-uploaded_image_height]="!empty($body_background_uploaded_image_height) ? $body_background_uploaded_image_height : 0"
+                [data-background_type]="!empty($body_background_type) ? $body_background_type : ''"
+                data-image_background_selector=".rsvp_no_container_wrapper"
+            >
+                <div class="rsvp_no_container_inner">
+                    <app-event-name-and-logo></app-event-name-and-logo>
+                    <div><br /> <br /></div>
+                    <div class="rsvp_no_wrapper">
+                        <div>
+                            <div class="thank_you_response_text_container rsvp_no_page_header heading-24"
+                                [style]="!empty($content_styles) && !empty($content_styles['response_text_container']) ? createObjectStyles($content_styles['response_text_container']) : (!empty(default_response_text_container_styles) ? createObjectStyles(default_response_text_container_styles) : '')"
+                            >
+                                <div *ngIf="!empty(response_text); else default_response_text" [innerHTML]="response_text">
+                                </div>
+                                <ng-template #default_response_text>
+                                    <div>Thank you for <br/>your response.</div>
+                                </ng-template>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="sorry_text_container rsvp_no_body_text paragraph-16"
+                                [style]="!empty($content_styles) && !empty($content_styles['sorry_text_container']) ? createObjectStyles($content_styles['sorry_text_container']) : (!empty(default_sorry_text_container_styles) ? createObjectStyles(default_sorry_text_container_styles) : '')"
+                            >
+                                <div *ngIf="!empty(response_text); else default_response_text_2" [innerHTML]="response_text_2">
+                                </div>
+                                <ng-template #default_response_text_2>
+                                    <div>We are sorry you won’t be with us this year.</div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

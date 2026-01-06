@@ -1,0 +1,96 @@
+<div class="meeting_overview_inner_content" style="min-height: 200px;">
+    <ng-container *ngIf="!empty(meeting_overview_agendas) && isObject(meeting_overview_agendas); else showNoAgenda">
+        <div class="slick-container meeting_overview_slide">
+            <span *ngIf="shouldDisplayMeetinOverviewSwiperArrows"
+                class="carousel-nav-control prev slick-arrow meeting-overview-prev"
+                [ngClass]="meetingSwiperBeginning ? 'slick-disabled' : ''"><img [src]="slide_previous_icon"
+                    alt="Prev"></span>
+            <ng-container *ngIf="shouldDisplayMeetinOverviewSwiperLength > 2">
+                <swiper-container class="" #meetingSwiperRef swiperElement [config]="meetingConfig" init="false">
+                    <ng-container *ngFor="let $agenda_item of meeting_overview_agendas | keyvalue; trackBy:trackByFn">
+                        <ng-container *ngIf="(!empty($agenda_item) && isObject($agenda_item))">
+                            <swiper-slide style="height: auto !important;">
+                                <app-meeting-overview-daily-item class="w-100" 
+                                [$current_template_data]="$current_template_data"
+                                [display_heading]="$agenda_item.key"
+                                    [agendas]="$agenda_item.value"></app-meeting-overview-daily-item>
+                            </swiper-slide>
+                        </ng-container>
+                    </ng-container>
+                </swiper-container>
+            </ng-container>
+            <ng-container *ngIf="shouldDisplayMeetinOverviewSwiperLength < 3">
+                <div class="meeting-overview-inner-slides">
+                    <ng-container *ngFor="let $agenda_item of meeting_overview_agendas | keyvalue">
+                        <ng-container *ngIf="(!empty($agenda_item) && isObject($agenda_item))">
+                            <div class="meeting-overview-inner-slide">
+                                <app-meeting-overview-daily-item class="w-100" 
+                                [$current_template_data]="$current_template_data"
+                                [display_heading]="$agenda_item.key"
+                                    [agendas]="$agenda_item.value"></app-meeting-overview-daily-item>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <span *ngIf="shouldDisplayMeetinOverviewSwiperArrows"
+                class="carousel-nav-control next slick-arrow meeting-overview-next"
+                [ngClass]="meetingSwiperEnd ? 'slick-disabled' : ''" aria-disabled="false"><img [src]="slide_next_icon"
+                    alt="Next"></span>
+        </div>
+
+          <div class="meeting_overview_slide meeting_overview_mobile_container">
+        <div ngbAccordion class="panel-group slide_item w-100">
+                <ng-container *ngFor="let $agenda_item of meeting_overview_agendas | keyvalue; let i = index">
+                    <div ngbAccordionItem class="panel panel-default slide_item_content slide_item_content"
+                    [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['slide_item_content'])) ? createObjectStyles($current_template_data['content_styles']['slide_item_content']) : ''"
+                    style="padding: 0 !important;"
+                        [collapsed]="i !== 0">
+                        <div ngbAccordionHeader class="panel-heading">
+                            <h4 ngbAccordionToggle class="panel-title custom-tags" style="border:0px; margin: 0;">
+                                <div role="button" class="agenda_title">
+                                    <app-meeting-overview-agenda-header style="flex: 1"
+                                    [$current_template_data]="$current_template_data"
+                                        [display_heading]="$agenda_item.key"></app-meeting-overview-agenda-header>
+                                    <span class="toggle_icon"
+                                        data-style_output_field_name="content_styles[agenda_accordion_header_icon_container]"
+                                        data-background="" data-border="" data-color="" data-text-align=""
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="agenda_accordion_header_icon_container"
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color" appGlobalStyles
+                                        data-preselected_background="" data-preselected_border=""
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color"><i
+                                            class="button-icon fa-solid fa-angle-up"
+                                            id="agenda_accordion_icon_{{$agenda_item.key}}"></i></span>
+                                </div>
+                            </h4>
+                        </div>
+                        <div ngbAccordionCollapse>
+                            <div ngbAccordionBody class="panel-body faq_panel_body bse-tb-content-wrapper">
+                                <ng-template>
+                                    <ng-container *ngFor="let agenda of $agenda_item.value; trackBy: trackByAgenda">
+                                        <app-meeting-overview-agenda-item [$current_template_data]="$current_template_data"
+                                            [agenda_item]="$any(agenda)"></app-meeting-overview-agenda-item>
+                                    </ng-container>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+    </div>
+    </ng-container>
+
+</div>
+
+<ng-template #showNoAgenda>
+    <div style="text-align: center; padding: 20px; color: white; font-size: 20px;">
+        NO AGENDA
+    </div>
+</ng-template>

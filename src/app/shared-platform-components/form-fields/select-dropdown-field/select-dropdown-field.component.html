@@ -1,0 +1,78 @@
+<ng-container *ngIf="formField && isObject(formField) && !empty(formField.machine_name)">
+
+  <ng-container *ngIf="
+      (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+      && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+    ">
+    <ng-container *ngIf="!empty(formField['type']) && formField['type']==='select'">
+      <app-hidden-input-field
+        [fieldName]="(isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']"
+        [fieldValue]="(!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']] : (!empty(formField['default_value']) ? formField['default_value'] : '')"
+        [attendeeFormGroupRef]="attendeeFormGroupRef"></app-hidden-input-field>
+    </ng-container>
+    <ng-container *ngIf="!empty(formField['type']) && formField['type']==='multi_select'">
+      <ng-container
+        *ngIf="(!empty(attendeeData) && !empty(attendeeData[formField['machine_name']]) && isArray(attendeeData[formField['machine_name']])); else defaultValueRef">
+        <ng-container *ngFor="let saved_option_item of attendeeData[formField['machine_name']]; let item_index = index">
+          <app-hidden-input-field
+            [fieldName]="((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])+'[]'"
+            [fieldValue]="saved_option_item" [attendeeFormGroupRef]="attendeeFormGroupRef"></app-hidden-input-field>
+        </ng-container>
+      </ng-container>
+
+      <ng-template #defaultValueRef>
+        <ng-container *ngIf="!empty(formField['default_value'])">
+          <app-hidden-input-field
+            [fieldName]="((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])+'[0]'"
+            [fieldValue]="formField['default_value']"
+            [attendeeFormGroupRef]="attendeeFormGroupRef"></app-hidden-input-field>
+        </ng-container>
+      </ng-template>
+    </ng-container>
+  </ng-container>
+  <ng-container>
+
+    <!-- todo: remove the belo unnecessary hidden field -->
+    <app-hidden-input-field *ngIf="(
+    (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+     && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+    )"
+      [fieldName]="((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])+((formField['type'] === 'multi_select') ? '[]' : '')"
+      [fieldValue]="
+    (
+    isBoolean(formField['is_teams_field']) && formField['is_teams_field']
+    )?
+    ((!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']]:'')
+    : ''
+    " [dataAttributes]="{
+      'data-guest_control':(!empty(formField['guest_number_control']) && formField['guest_number_control'] === 'Yes') ? 'Yes' : '',
+      'data-value':currentIndex,
+      'data-selected':( (
+        isBoolean(formField['is_teams_field']) && formField['is_teams_field']
+        )?
+        ((!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']]:'')
+        : '')
+      }" [attendeeFormGroupRef]="attendeeFormGroupRef"></app-hidden-input-field>
+    <select2 [data]="dropdownData" [value]="(!empty(formField['type']) && formField['type']==='multi_select') ? multiSelectDropdownSelectedValue: dropdownSelectedValue"
+      [placeholder]="(isBoolean(formField['is_teams_field']) && formField['is_teams_field']) ? 'Choose an option' : 'Choose an option'"
+      [multiple]="(!empty(formField['type']) && formField['type']==='multi_select')"
+      [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="$content_styles" 
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        data-global_style_color="primary_color"
+        data-global_style_font_family="headline_font"
+        appGlobalStyles
+      (update)="handleSelectChanges($event, formField)"
+      (open)="handleSelectOpens($event, formField)"
+      (close)="handleSelectCloses($event, formField)"
+             [id]="formField['machine_name'] + currentIndex"
+      [formControl]="attendeeFormGroupRef.get(formField['machine_name'])" [disabled]="
+        (
+          (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+          && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+        )
+      " [displaySearchStatus]="'always'">
+    </select2>
+  </ng-container>
+</ng-container>

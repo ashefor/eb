@@ -1,0 +1,231 @@
+<div class="elliptical_blast_template agenda_page" data-bse-template-body="">
+  <div class="template-header">
+
+    <div class="header-info-container header_2_main_wrapper bse-general-style " style="display: block;">
+      <div class="header_2_container  " id="header_2_container"
+        data-background-image="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/internal_header_background.png"
+        style="background: #ffffff" data-visibility_toggle_type="inline">
+        <div class="header-info-inner-container">
+          <div class="event_name_container" 
+          [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" 
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            data-global_style_font_family="headline_font" 
+            data-global_style_color="primary_color"
+            appGlobalStyles>
+            <div class=" ">
+              <div class="header_2_event_name_wrapper heading-24" 
+              [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" 
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" 
+                data-global_style_font_family="headline_font" 
+                appGlobalStyles
+                data-global_style_color="primary_color"
+                data-visibility_toggle_type="inline" >
+                <div>{{event_title}}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="template-main-container bse-regular-style" data-bse-in-page-template-container="">
+    <div class="template-main-container-inner agenda">
+
+      <section class="  body_container_section" data-use_bse_toolbar="true"
+        data-bse_toolbar_actions="secondary-background|visibility-toggle"
+        data-bse_toolbar_target_options="visibility-toggle:.body_container|secondary-background:.body_container"
+        data-bse_toolbar_container_class="floating_toolbar" data-bse_toolbar_label="Content Container 1"
+        style="display:block;">
+
+        <div class="body_container bse-tb-content-wrapper 1708893705517-05095921499275706"
+        [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" 
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')" 
+                appGlobalStyles
+                data-global_style_background="secondary_color"
+          data-global_style_color="primary_color"
+          data-use_bse_button_self_config="yes" data-background="#ffffff" data-auto-update-data-attributes="background"
+          data-style_output_field_name="content_styles[body_container]" data-visibility_toggle_type="inline"
+          style="background: #ffffff;color: #313136;"  id="1708893705517-05095921499275706">
+
+          <div class="registration_content_section">
+            <div class="">
+
+              <div class="registration_main_content reg">
+
+                <div class="page_section_container">
+
+                  <div class="information registration_form_fields_container printable">
+
+                    <div *ngIf="agendaItems">
+
+                      <div class="activities_wrapper">
+                        <!-- Loop through each grouped activity for each day -->
+                        <div *ngFor="let date of agendaItems | keyvalue">
+
+                          <div ngbAccordion class="accordion">
+                            <div ngbAccordionItem class="accordion-item" [collapsed]="false" [disabled]="true">
+                              <h2 ngbAccordionHeader class="accordion-header heading-18">
+                                <button ngbAccordionToggle [global_styles]="currentTemplateGlobalStyles"
+                                  [content_styles]="$content_styles"
+                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                  content_style_key="accordion_button" data-global_style_color="primary_color"
+                                  data-global_style_border_color="primary_color"
+                                  data-global_style_background="secondary_color"
+                                  appGlobalStyles>{{getAgendaHeading(date.key)}}</button>
+                              </h2>
+                              <div ngbAccordionCollapse class="accordion-collapse">
+                                <div ngbAccordionBody class="accordion-body" *ngIf="date.value">
+                                  <ng-template>
+                                    <div class="daily_contanier" *ngFor="let item of date.value">
+                                      <div class="activity-item-row-wrapper"
+                                        [class]="item['featured'] && isString(item['featured']) && trim(strtolower(item['featured'])) === 'yes' ? 'featured' : 'regular'">
+                                        <div class="item-schedule activity-item-row custom-radio"
+                                          [class]="item['featured'] && isString(item['featured']) && trim(strtolower(item['featured'])) === 'yes' ? 'featured-agenda' : ''"
+                                          [global_styles]="currentTemplateGlobalStyles"
+                                          [content_styles]="$content_styles"
+                                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                          [current_template_last_updated]="currentTemplateLastUpdated"
+                                          [content_style_key]="item['featured'] && isString(item['featured']) && trim(strtolower(item['featured'])) === 'yes' ? 'featured_agenda' : 'agenda_item'"
+                                          appGlobalStyles>
+                                          <div class="agenda_title_sub_title_time_container">
+                                            <div class="activty_title_wrapper">
+                                              <div class=" ">
+                                                <div class="agenda_title paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                                                  [content_styles]="$content_styles"
+                                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                                  content_style_key="agenda_title"
+                                                  data-global_style_color="primary_color"
+                                                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                                  appGlobalStyles [innerHTML]="item.name"></div>
+                                              </div>
+                                            </div>
+
+                                            <div class="agenda_sub_title_wrapper">
+                                              <div class=" ">
+                                                <div class="agenda_sub_title paragraph-16"
+                                                  [global_styles]="currentTemplateGlobalStyles"
+                                                  [content_styles]="$content_styles"
+                                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                                  content_style_key="agenda_sub_title"
+                                                  data-global_style_color="primary_color"
+                                                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                  appGlobalStyles [innerHTML]="item.sub_title">
+                                                </div>
+                                              </div>
+                                            </div>
+
+                                          </div>
+                                          <div class="agenda_flex_container d-flex">
+                                            <div class="agenda_image_container" *ngIf="!empty(item.image)"
+                                              [class]="toggleDisplay(element)">
+                                              <div class="agenda_image" #element
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="agenda_image" appGlobalStyles>
+                                                <img [src]="item.image" alt="Agenda logo">
+                                              </div>
+                                            </div>
+                                            <div class="agenda_content_container">
+                                              <div class="agenda_time_wrapper"
+                                                *ngIf="!empty(item.start_time) && empty(item.display_time); else displayTime">
+                                                <div class=" ">
+
+                                                  <div class="agenda_time paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="agenda_time"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles>
+                                                    {{item.start_time}} <span *ngIf="!empty(item.end_time)"> -
+                                                      {{item.end_time}}</span></div>
+                                                </div>
+                                              </div>
+
+                                              <ng-template #displayTime>
+                                                <div class="agenda_time_wrapper" *ngIf="!empty(item.display_time)">
+                                                  <div class=" ">
+                                                    <div class="agenda_time paragraph-16">
+                                                      {{item.display_time}}
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </ng-template>
+
+
+                                              <div class="agenda_location_wrapper">
+                                                <div class=" ">
+                                                  <div class="agenda_location paragraph-16"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="agenda_location"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles [innerHTML]="item.location">
+                                                  </div>
+                                                </div>
+                                              </div>
+
+
+                                              <div class="agenda_description_wrapper">
+                                                <div class=" ">
+                                                  <div class="agenda_description paragraph-16"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="agenda_description"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                    appGlobalStyles
+                                                    [innerHTML]="getDescriptionWithoutPTags(item.description)">
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </ng-template>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

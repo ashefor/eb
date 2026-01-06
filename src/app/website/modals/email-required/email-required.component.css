@@ -1,0 +1,5 @@
+.email-required-container { width: 100%; max-width: 720px; background-color: #fff; padding: 23px 24px;}
+.email-required-sub-container { padding: 0 165px 72px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 16px; line-height: 24px; text-align: center;}
+.close-button-container { margin-bottom: 25px; width: 100%; display: flex; justify-content: flex-end;}
+.close-button { padding: 5px; background-color: #313136; color: #fff; border-radius: 50%; width: 24px;}
+.modal-content { width: 720px;}

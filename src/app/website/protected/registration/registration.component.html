@@ -1,0 +1,285 @@
+<div class="elliptical_blast_template">
+  <div class="selected-template-body">
+    <div>
+      <app-event-details-heading></app-event-details-heading>
+      <div class="template-main-container bse-regular-style" data-bse-in-page-template-container="">
+        <div class="template-main-container-inner page_container" [class]="page_container_class">
+          <ng-container *ngIf="isLoggedIn && !empty(attendee)">
+            <section class="top_section">
+              <div class="registration_header_section_container bse-tb-content-wrapper"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="registration_header_section_container"
+              data-global_style_background="primary_color"
+              data-global_style_color="secondary_color"
+              [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+              appGlobalStyles>
+                <div class="registration_section_container">
+                  <div class="top_heading_text">
+                    <div
+                      class="registration_header_section_top_name_text_container bse-tb-content-wrapper"
+                      [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="registration_header_section_top_name_text_container"
+              appGlobalStyles
+                      [style]="!empty(default_header_name_styles) ? createObjectStyles(default_header_name_styles) : ''"
+                    >
+                      <span>{{attendee_first_name}}</span>&nbsp;<span>{{attendee_last_name}}</span>&nbsp;
+                    </div>
+                    <div
+                      class="email_label registration_header_section_top_email_text_container bse-tb-content-wrapper paragraph-16"
+                      [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="registration_header_section_top_email_text_container"
+              appGlobalStyles
+                      [style]="!empty(default_header_email_styles) ? createObjectStyles(default_header_email_styles) : ''"
+                    >
+                      <span>({{attendee_email}})</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </ng-container>
+
+          <section class=" body_container_section">
+            <div class="body_container bse-tb-content-wrapper"
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="body_container"
+            data-global_style_background="secondary_color"
+            data-global_style_color="primary_color"
+            appGlobalStyles>
+              <div class="tabs_section">
+              </div>
+              <div class="registration-section">
+                <nav class="registration-nav">
+                  <ng-container *ngIf="!empty(registration_navs['personal_information'])">
+                    <div class="personal_info_tab paragraph-16"
+                    [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="personal_info_tab"
+            appGlobalStyles>
+                      <div class="registration-nav-link " [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'personal_information',
+                      'pointer-cursor': !empty(completed_personal_info),
+                      'not-allowed-cursor': empty(completed_personal_info)
+                    }" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'personal_information') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'personal_information') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('personal_information')">
+                        Personal Info
+                      </div>
+                    </div>
+                  </ng-container>
+                   <ng-container *ngIf="!empty(registration_navs['time_slots']) && !empty(assigned_time_slot_page_constraint)">
+                    <div class="time_slots_tab paragraph-16"
+                    [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="time_slots_tab"
+            appGlobalStyles>
+                      <div class="registration-nav-link " [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'time_slots',
+                      'pointer-cursor': !empty(completed_personal_info),
+                      'not-allowed-cursor': empty(completed_personal_info)
+                    }" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'time_slots') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'time_slots') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('time_slots')">
+                        Time Slots
+                      </div>
+                    </div>
+                  </ng-container>
+                   <ng-container *ngIf="!empty(registration_navs['attendee_selection']) && !empty(assigned_attendee_selection_page_constraint)">
+                    <div class="attendee_selection_tab paragraph-16"
+                    [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="attendee_selection_tab"
+            appGlobalStyles>
+                      <div class="registration-nav-link " [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'attendee_selection',
+                      'pointer-cursor': !empty(completed_personal_info),
+                      'not-allowed-cursor': empty(completed_personal_info)
+                    }" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'attendee_selection') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'attendee_selection') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('attendee_selection')">
+                        Attendee Selection
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="!empty(registration_navs['travel'])">
+                    <div class="travel_tab paragraph-16"
+                      [style]="(!empty(content_styles) && !empty(content_styles['travel_tab'])) ? createObjectStyles(content_styles['travel_tab']): ''">
+                      <div class="registration-nav-link" [ngClass]="{
+                        'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'travel_information',
+                        'pointer-cursor': !empty(completed_travel_info),
+                        'not-allowed-cursor': empty(completed_travel_info)
+                      }"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'travel_information') ? 'active_registration_tab' : 'registration_tab'"
+                      [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'travel_information') ? 'accent_color_1' : 'secondary_color'"
+                      data-global_style_color="primary_color"
+                      data-global_style_border_color="primary_color"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                      appGlobalStyles
+                        (click)="navigateToRegistrationPage('travel')">
+                        Travel
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="!empty(registration_navs['guest']) && !empty(guestRegistrationEnabled)">
+                    <div class="guest_tab paragraph-16"
+                      [style]="(!empty(content_styles) && !empty(content_styles['guest_tab'])) ? createObjectStyles(content_styles['guest_tab']): ''">
+                      <div class="registration-nav-link" [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'guest_information',
+                      'pointer-cursor': !empty(completed_guest_info),
+                      'not-allowed-cursor': empty(completed_guest_info)
+                    }" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'guest_information') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'guest_information') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('guest')">
+                        Guests
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="!empty(registration_navs['hotel']) && !empty(eligibleForHotelRegistration)">
+                    <div class="hotel_tab paragraph-16"
+                      [style]="(!empty(content_styles) && !empty(content_styles['hotel_tab'])) ? createObjectStyles(content_styles['hotel_tab']): ''">
+                      <div class="registration-nav-link" [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'hotel_information',
+                      'pointer-cursor': !empty(completed_hotel_info),
+                      'not-allowed-cursor': empty(completed_hotel_info)
+                    }"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'hotel_information') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'hotel_information') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('hotel')">
+                        Hotel
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(registration_navs['activities']) && !empty(eligibleForActivityRegistration)">
+                    <div class="activity_tab paragraph-16"
+                      [style]="(!empty(content_styles) && !empty(content_styles['activity_tab'])) ? createObjectStyles(content_styles['activity_tab']): ''">
+                      <div class="registration-nav-link" [ngClass]="{
+                      'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'activities',
+                      'pointer-cursor': !empty(completed_activities_info),
+                      'not-allowed-cursor': empty(completed_activities_info)
+                    }" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'activities') ? 'active_registration_tab' : 'registration_tab'"
+                    [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'activities') ? 'accent_color_1' : 'secondary_color'"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                        (click)="navigateToRegistrationPage('activities')">
+                        Activities/Meeting
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="!empty(registration_navs['schedule']) && !empty(assigned_attendee_selection_page_constraint)">
+                    <div
+                      class="schedule_tab paragraph-16"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="schedule_tab"
+                      appGlobalStyles
+                    >
+                      <div
+                        class="registration-nav-link " [ngClass]="{
+                          'active-reg-tab': !empty(page_container_class) && strtolower(page_container_class) === 'schedule',
+                          'pointer-cursor': !empty(completed_personal_info),
+                          'not-allowed-cursor': empty(completed_personal_info)
+                        }" 
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        [content_style_key]="(!empty(page_container_class) && strtolower(page_container_class) === 'schedule') ? 'active_registration_tab' : 'registration_tab'"
+                        [data-global_style_background]="(!empty(page_container_class) && strtolower(page_container_class) === 'schedule') ? 'accent_color_1' : 'secondary_color'"
+                        data-global_style_color="primary_color"
+                        data-global_style_border_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                        appGlobalStyles
+                        (click)="navigateToRegistrationPage('schedule')"
+                      >
+                        Schedule
+                      </div>
+                    </div>
+                  </ng-container>
+                </nav>
+              </div>
+              <div class="registration_content_section">
+                <router-outlet (activate)="activate()"></router-outlet>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+  <div class="modal-content-x \" id="bse_unable_to_attend" data-use_bse_toolbar="true" style="display: block;"
+    [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+    <div class="modal-content-body"
+      [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_body']) : (!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''"
+      data-global_style_background="secondary_color">
+      <div class="close_modal_hide_container">
+        <span role="button" (click)="dismiss()" class="close-modal edit-element-link "
+          [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+      </div>
+      <div class="modal-body-main">
+        <!-- Unable to attend form -->
+        <div class="unable-to-attend-form-body">
+          <div class="login_text_wrapper">
+            <div class="uta_title title_container  text-editor inline-editor paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_header_title'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_header_title']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')">
+              <div *ngIf="!empty(unable_to_attend_modal_title); else default_unable_to_attend_modal_title"
+                [innerHTML]="unable_to_attend_modal_title"
+              >
+              </div>
+              <ng-template #default_unable_to_attend_modal_title>
+                <div>UNABLE TO ATTEND?</div>
+              </ng-template>
+
+            </div>
+          </div>
+
+          <div class="login_text_wrapper">
+            <div class="uta_subtitle sub_title_wrapper  text-editor inline-editor paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_header_subtitle'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_header_subtitle']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+            >
+              <div *ngIf="!empty(unable_to_attend_modal_sub_text); else default_unable_to_attend_modal_sub_text"
+                [innerHTML]="unable_to_attend_modal_sub_text"
+              >
+              </div>
+              <ng-template #default_unable_to_attend_modal_sub_text>
+                <div *ngIf="show_access_code_input"> Please enter the single-use <br /> access code sent to your email below. </div>
+                <div *ngIf="!show_access_code_input"> Enter your email address to update your information. </div>
+                <div style="line-height: 20px;">&nbsp;</div>
+              </ng-template>
+            </div>
+          </div>
+          <!-- Unable to attend form email and access code fields -->
+
+          <form [formGroup]="formGroup">
+            <div class="access_code_login_wrapper">
+              <div class="input_field_container">
+                <div class="label_container">
+                  <label
+                    class="login_address_field_container edit-element-link  uta_label unable_to_attend_modal_input_labels paragraph-16"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_email_label'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_email_label']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')"
+                    for="email">Email Address*</label>
+                </div>
+  
+                <div class="form_input_field_container" style="margin-bottom:20px;">
+                  <input formControlName="email" type="email" name="email" id="email" placeholder="Email address"
+                    class="edit-element-link uta_input unable_to_attend_modal_popup_input_fields"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_input_fields'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_input_fields']) : (!empty(primary_color) && !empty(secondary_color))? 'border: 1px solid ' +primary_color+ ';' + 'background:' +secondary_color+ ';' + 'color: '+primary_color+ '': ''">
+                </div>
+              </div>
+  
+              <ng-container *ngIf="show_access_code_input">
+                <div class="input_field_container">
+                  <div class="label_container bse-tb-custom-tag">
+                    <label
+                      class="login_access_code_field_container edit-element-link  uta_label unable_to_attend_modal_input_labels paragraph-16"
+                      [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_access_code_label'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_access_code_label']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')"
+                      for="access_code">Access Code*</label>
+                  </div>
+    
+                  <div class="form_input_field_container access_code_input_field">
+                    <input formControlName="access_code" type="text" name="access_code" id="access_code" placeholder="Access Code*"
+                      class="edit-element-link uta_input unable_to_attend_modal_popup_input_fields"
+                      [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_input_fields'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_input_fields']) : (!empty(primary_color) && !empty(secondary_color))? 'border: 1px solid ' +primary_color+ ';' + 'background:' +secondary_color+ ';' + 'color: '+primary_color+ '': ''">
+                  </div>
+                </div>
+                <!-- Unable to attend form email and access code fields ends -->
+                <div style="margin-top:4px;">
+                  <div class="resend_code_wrapper " data-use_bse_button_self_config="yes"
+                    data-visibility_toggle_type='inline'>
+                    <div class="resend-label-text edit-element-link paragraph-16"
+                      [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_info_text'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_info_text']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')">
+                      <div> Didn't receive access code? <a (click)="requestAccessCode()" class="send_link">Send Code</a> </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+  
+            <div class="button_container">
+              <button (click)="cancel()" type="button" class="uta_cancel_button cancel_button_wrapper   edit-element-link paragraph-16"
+                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_cancel_button'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_cancel_button']) : (!empty(primary_color) && !empty(secondary_color)) ? 'border: 1px solid ' +primary_color+ ';' + 'background:' +secondary_color+ ';' + 'color: '+primary_color+ ';' : '' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                Cancel
+              </button>
+              <button type="button" (click)="handleSubmit()" type="button" class="uta_button unable_to_attend_button_wrapper  edit-element-link paragraph-16"
+                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['unable_to_attend_modal_popup_button'])) ? createObjectStyles(modal_popups['content_styles']['unable_to_attend_modal_popup_button']) : (!empty(accent_color_2) && !empty(secondary_color))? 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';': '' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                Unable to attend
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

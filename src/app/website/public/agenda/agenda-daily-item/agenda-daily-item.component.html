@@ -1,0 +1,136 @@
+<div class="">
+    <div class="activity-item-row-wrapper" [class]="featured_class">
+        <div class="item-schedule activity-item-row custom-radio" [class]="is_featured_agenda? 'featured-agenda' : ''"
+        [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="$content_styles" 
+        [mobile_content_styles]="$content_mobile_styles" 
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        [content_style_key]="is_featured_agenda ? 'featured_agenda' : 'agenda_item'"
+        appGlobalStyles>
+            <div class="agenda_title_sub_title_time_container">
+                <div class="activty_title_wrapper" *ngIf="!empty(agenda_item_name)">
+                    <div class=" ">
+                        <div class="agenda_title paragraph-16"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="agenda_title"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                        appGlobalStyles 
+                        [innerHTML]="agenda_item_name">
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="agenda_sub_title_wrapper" *ngIf="!empty(agenda_item_sub_title)">
+                    <div class=" ">
+                        <div class="agenda_sub_title paragraph-16"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="agenda_sub_title"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                        appGlobalStyles 
+                        [innerHTML]="agenda_item_sub_title">
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="agenda_flex_container d-flex">
+                <div class="agenda_image_container" *ngIf="!empty(agenda_item_image)" [class]="toggleDisplay(element)">
+                    <div class="agenda_image"
+                    #element
+                    [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="agenda_image"
+                        appGlobalStyles 
+                    >
+                    <img [src]="agenda_item_image" alt="Agenda logo">
+                    </div>
+                </div>
+                <div class="agenda_content_container">
+                    <div class="agenda_time_wrapper" *ngIf="!empty(agenda_item_display_time)">
+                        <div class=" ">
+                            <div class="agenda_time paragraph-16"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_time"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                            {{agenda_item_display_time}}
+                            </div>
+                        </div>
+                    </div>
+                  
+    
+                    <div class="agenda_location_wrapper">
+                        <div class=" ">
+                            <div class="agenda_location paragraph-16" 
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_location"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles
+                            [innerHTML]="agenda_item_location">
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="agenda_host_wrapper" *ngIf="!empty(agenda_item_hosts)">
+                        <div class="">
+                            <div class="agenda_host paragraph-16"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_host"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                                <span class="host_label paragraph-16">Host: </span>
+                                {{agenda_item_hosts}}
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="agenda_description_wrapper" *ngIf="!empty(agenda_item_description)">
+                        <div class=" ">
+                            <div class="agenda_description paragraph-16"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_description"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles
+                            [innerHTML]="agenda_item_description">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

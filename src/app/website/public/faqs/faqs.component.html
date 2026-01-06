@@ -1,0 +1,43 @@
+<!-- <app-components-loader [showLoader]="isFetching" [spinnerMessage]="'Fetching FAQs...'">
+  <ng-container>
+    <div class="faq-section">
+      <div class="inner-container">
+        <div class="row">
+          <div class="col-md-4">
+            <h2 class="large-heading large-heading-colored faq-heading text-start text-center text-md-start">
+              FREQUENTLY <br class="d-none d-md-inline"> ASKED <br class="d-none d-md-inline"> QUESTIONS
+            </h2>
+            <img class="faq-art d-none d-md-block" src="/assets/images/faq-art.svg" alt="" srcset="">
+          </div>
+          <div class="col-md-7 ms-auto">
+            <ng-container *ngIf="faqs && faqs.length; else showNoFaq">
+              <accordion [collapsing]="true">
+                <accordion-item *ngFor="let faq of faqs">
+                  <ng-template accordionTitle>
+                    <div>
+                      <p class="accordion-title">
+                        {{faq['title']}}
+                      </p>
+                    </div>
+                  </ng-template>
+                  <ng-template accordionContent>
+                    <div class="accordion-content" [innerHTML]="faq['description']">
+
+                    </div>
+                  </ng-template>
+                </accordion-item>
+              </accordion>
+            </ng-container>
+            <ng-template #showNoFaq>
+              <p style="line-height: 1;
+            color: white;
+            font-size: 32px;">
+                No FAQ found
+              </p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</app-components-loader> -->

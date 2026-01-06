@@ -1,0 +1,30 @@
+:host.ng-invalid.ng-touched .custom-form-input,
+:host.ng-invalid.ng-dirty .custom-form-input
+{
+  border-color: red !important;
+}
+
+/* :host { border-color: red !important;} */
+/* .ng-invalid.ng-touched .custom-form-input,
+.ng-invalid.ng-dirty .custom-form-input
+{
+  border-color: red !important;
+} */
+
+.pr-40 {
+  padding-right: 40px;
+}
+
+.input-container {
+  position: relative;
+}
+
+.social-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}

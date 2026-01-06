@@ -1,0 +1,223 @@
+<ng-container *ngIf="!empty(navItems) && isArray(navItems) && navItems.length">
+  <header class="topnav-container"
+    [style]="!empty(navbar_styles) ? createObjectStyles(navbar_styles) : ''"
+    [global_styles]="currentTemplateGlobalStyles"
+    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+    [current_template_last_updated]="currentTemplateLastUpdated"
+    [clear_existing_styles]="false"
+    data-global_style_background="secondary_color"
+    data-global_style_color="primary_color"
+    appGlobalStyles
+  >
+  <div class="nav-inner-container">
+    <nav class="topnav">
+      <div class="topnav-list d-none d-lg-flex">
+        <div
+          [ngClass]="{'has-subnav': nav.slug == 'homepage'}" *ngFor="let nav of navItems"
+          class="topnav-link-wrapper"
+        >
+          <ng-container *ngIf="nav.slug == 'external_link'">
+            <a class="topnav-link"  [href]="nav['url']" target="_blank" rel="noopener noreferrer" [innerHTML]="nav.text ? nav.text : nav.name">
+            </a>
+          </ng-container>
+          <ng-container *ngIf="nav.slug == 'homepage'">
+            <a
+              class="topnav-link"
+              [class.active-class]="isActive('/')"
+              routerLink="/"
+              [innerHTML]="nav.text ? nav.text : nav.name"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              [content_style_key]="isActive(nav.slug) ? 'active_link': ''"
+              [attr.data-global_style_background]="isActive(nav.slug) ? 'primary_color' : ''"
+              [attr.data-global_style_color]="isActive(nav.slug) ? 'secondary_color' : ''"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+            </a>
+          </ng-container>
+          <ng-container *ngIf="nav.slug != 'external_link' && nav.slug != 'homepage'">
+            <a
+              class="topnav-link"
+              [class.active-class]="isActive(nav.slug)"
+              [routerLink]="nav.slug"
+              [innerHTML]="nav.text ? nav.text : nav.name"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              [content_style_key]="isActive(nav.slug) ? 'active_link': ''"
+              [attr.data-global_style_background]="isActive(nav.slug) ? 'primary_color' : ''"
+              [attr.data-global_style_color]="isActive(nav.slug) ? 'secondary_color' : ''"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+            </a>
+          </ng-container>
+          <ng-container *ngIf="!empty(subNavItems)">
+            <div
+              *ngIf="nav.slug == 'homepage'"
+              class="subnav template-nav-link-dropdown"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="dropdown_menu"
+              data-global_style_background="primary_color"
+              data-global_style_color="secondary_color"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+              <a *ngFor="let subNav of subNavItems" class="subnav-link" [appScrollAnchor]="subNav.slug"  [innerHTML]="subNav.text ? subNav.text : subNav.name">
+              </a>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      <button (click)="showMobileMenus = !showMobileMenus" class="hamburger-lines d-lg-none" [class.open]="showMobileMenus">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+      <div class="auth-actions">
+        <div
+          class="nav_login_button_container"
+          [global_styles]="currentTemplateGlobalStyles"
+          [content_styles]="general_content_styles"
+          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated"
+          content_style_key="nav_login_button_container"
+          appGlobalStyles
+        >
+          <ng-container *ngIf="isLoggedIn; else default_login_button">
+            <button class="auth-btn button button-dark-outline" *ngIf="show_login_button"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="navbar_login_button"
+              data-global_style_background="secondary_color"
+              data-global_style_border_color="primary_color"
+              data-global_style_color="primary_color"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+              appGlobalStyles
+              (click)="handleLogoutButtonClick()"
+            >
+              Logout
+            </button>
+          </ng-container>
+          <ng-template #default_login_button>
+            <button class="auth-btn button button-dark-outline" *ngIf="show_login_button"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="navbar_login_button"
+              data-global_style_background="secondary_color"
+              data-global_style_border_color="primary_color"
+              data-global_style_color="primary_color"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+              appGlobalStyles
+              (click)="handleLoginButtonClick()"
+            >
+              Login
+            </button>
+          </ng-template>
+        </div>
+        <div
+          class="nav_register_button_container"
+          [global_styles]="currentTemplateGlobalStyles"
+          [content_styles]="general_content_styles"
+          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated"
+          content_style_key="nav_register_button_container"
+          appGlobalStyles
+        >
+          <ng-container *ngIf="!isLoggedIn;">
+            <button class="auth-btn button button-primary d-none d-sm-block" *ngIf="show_register_now_button"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="navbar_register_button"
+              data-global_style_background="accent_color_2"
+              data-global_style_border_color="accent_color_2"
+              data-global_style_color="secondary_color"
+              [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+              appGlobalStyles
+              (click)="handleLoginButtonClick()"
+            >
+              Register Now
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </nav>
+  </div>
+  </header>
+  <aside class="mobile-nav-container d-lg-none" [style]="!empty(navbar_styles) ? createObjectStyles(navbar_styles) : ''" [class.open]="showMobileMenus">
+  <div>
+    <button class="close-nav" (click)="showMobileMenus = false">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="arrow">
+        <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+      </svg>
+    </button>
+    <div class="mobile-navs">
+      <div *ngFor="let nav of navItems">
+        <a (click)="showMobileMenus = false" *ngIf="nav.slug != 'homepage'" [routerLink]="nav.slug" [class.active-class]="isActive(nav.slug)" [innerHTML]="nav.text ? nav.text : nav.name" class="mobile-nav-link">
+
+        </a>
+       <ng-container *ngIf="nav.slug == 'homepage'">
+        <div #element class="mobile-nav-link" (click)="openMenu(element)" >
+          <div [innerHTML]="nav.text ? nav.text : nav.name">
+
+          </div>
+          <svg *ngIf="!empty(subNavItems)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="arrow">
+            <path fill-rule="evenodd" d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <ng-container *ngIf="!empty(subNavItems)">
+          <div
+          class="mobile-subnav"
+          [global_styles]="currentTemplateGlobalStyles"
+          [content_styles]="general_content_styles"
+          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated"
+          content_style_key="dropdown_menu"
+          data-global_style_background="primary_color"
+          data-global_style_color="secondary_color"
+          [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+          appGlobalStyles
+        >
+          <a (click)="showMobileMenus = false"  [appScrollAnchor]="subNav.slug"  *ngFor="let subNav of subNavItems" class="subnav-link" [innerHTML]="subNav.text ? subNav.text : subNav.name">
+          </a>
+        </div>
+        </ng-container>
+       </ng-container>
+      </div>
+    </div>
+   <ng-container *ngIf="enabledRegisterNowButton$ | async">
+     <div style="padding-left: 24px; padding-right: 24px;" 
+    [style]="(!empty(this.general_template_data['content_styles']) && !empty(this.general_template_data['content_styles']['nav_register_button_container'])) ? createObjectStyles(this.general_template_data['content_styles']['nav_register_button_container']) : ''"
+    >
+      <button type="button" (click)="navigateToRegisterNow()" class="auth-btn button button-primary"
+        [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="general_content_styles"
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        content_style_key="navbar_register_button"
+        data-global_style_background="accent_color_2"
+        data-global_style_border_color="accent_color_2"
+        data-global_style_color="secondary_color"
+        [attr.data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+        appGlobalStyles
+      >
+        Register Now
+      </button>
+    </div>
+   </ng-container>
+  </div>
+  </aside>
+</ng-container>

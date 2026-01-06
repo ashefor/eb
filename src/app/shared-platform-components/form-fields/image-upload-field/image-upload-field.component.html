@@ -1,0 +1,51 @@
+<ng-container *ngIf="formField && isObject(formField) && !empty(formField.machine_name)">
+
+  <ng-container *ngIf="
+      !((isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+      && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+      )
+    ">
+    <div class="custom-tags choose-headshot-holder">
+      <button type="button" class="file-btn file_btn registration-choose-file-button" data-value="{{currentIndex}}"
+        [style]="contentHeadshotButtonStyles" (click)="headshotFileInput.click()">Choose File</button>
+      <input type="file" (change)="fileChangeEvent($event)" accept="image/png,image/jpeg,image/jpg"
+        [ngStyle]="{'display':'none'}" #headshotFileInput />
+
+    </div>
+  </ng-container>
+
+  <ng-container>
+    <app-hidden-input-field
+      [fieldName]="(isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] +'_uploaded_image]') : formField['machine_name']+'_uploaded_image'"
+      [fieldValue]="(!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']+'_uploaded_image'])) ? attendeeData[formField['machine_name']+'_uploaded_image'] : ''"
+      [attendeeFormGroupRef]="attendeeFormGroupRef"></app-hidden-input-field>
+
+    <ng-container *ngIf="(isString(imageUrl) && !empty(trim(imageUrl)))">
+      <div class="image-cropper-holder">
+        <angular-cropper #angularCropper [cropperOptions]="cropperConfig" [imageUrl]="imageUrl"></angular-cropper>
+        <div class="rotation-btns-holder">
+          <span class="rotation-btns" (click)="rotateLeft()" [ngbTooltip]="'Rotate the image left'" placement="top"
+            class="pointer-cursor">
+            <fa-icon [icon]="faUndo"></fa-icon>
+          </span>
+          <span class="rotation-btns" (click)="rotateRight()" [ngbTooltip]="'Rotate the image right'" placement="top"
+            class="pointer-cursor">
+            <fa-icon [icon]="faRedo"></fa-icon>
+          </span>
+        </div>
+        <div class="input-range-slider-holder">
+          <span class="image-swipes-info">
+            Swipe with finger or drag with mouse to move image to desired position. <br />Pinch with 2 fingers or use
+            mouse
+            wheel to adjust zoom/resize image.
+          </span>
+          <mat-slider *ngIf="enableImageSliderZoomInput" class="input-range-slider" [min]="0" [max]="0.3" [step]="0.01"
+            [discrete]="false">
+            <input matSliderThumb (input)="handleCropperInputSlider($event)">
+          </mat-slider>
+
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-container>

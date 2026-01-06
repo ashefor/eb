@@ -1,0 +1,19 @@
+<ng-container *ngIf="pageLoading; else mfeTemplate">
+  <app-page-loader></app-page-loader>
+</ng-container>
+<ng-template #mfeTemplate>
+  <ng-container *ngIf="hasPageAccess; else comingSoonTemplate">
+    <div
+      class="font-imports-container"
+      [innerHTML]="templateFontsHtml"
+    ></div>
+    <section appScrollManager>
+      <app-header></app-header>
+      <router-outlet (activate)="onAppActivated()"></router-outlet>
+      <app-footer></app-footer>
+    </section>
+  </ng-container>
+  <ng-template #comingSoonTemplate>
+    <app-coming-soon></app-coming-soon>
+  </ng-template>
+</ng-template>

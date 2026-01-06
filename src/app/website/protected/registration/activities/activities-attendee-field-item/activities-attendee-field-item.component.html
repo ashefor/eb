@@ -1,0 +1,103 @@
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][name]" value="{{ agenda_name }}" />
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][id]" value="{{ agenda_id }}" />
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][capacity]" value="{{ capacity }}" />
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][capacity_spot_left]" value="{{ capacity_spot_left }}" />
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][waiting_list]" value="{{ waiting_list }}" />
+<input type="hidden" name="attendee_activities_data[{{ agenda_group_date }}][{{ agenda_id }}][waiting_list_spot_left]" value="{{ waiting_list_spot_left }}" />
+
+<ng-container *ngIf="!empty(main_attendee_field_input) && isObject(main_attendee_field_input)">
+    <ng-container *ngIf="(!empty(main_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(main_attendee_field_input['attendee_registered_for_this_agenda']) === 'yes') || !(!empty(capacity_full) && !empty(waiting_list_full))">
+        <div class="field_container">
+            <div class="field_item_container d-flex">
+                <div class="radio-label paragraph-16">Will {{ main_attendee_field_input['first_name'] }} {{ main_attendee_field_input['last_name'] }} attend?</div>
+                <div class="radio-action d-flex">
+                    <div class="radio-item">
+                        <input
+                            type="radio"
+                            name="attendee_activities_data[{{ agenda_group_date }}][responses][{{ attendee_id }}][{{ agenda_activity_category_slug }}]"
+                            value="{{ agenda_id }}"
+                            [id]="main_attendee_field_input['input_name_slug']+'_yes'"
+                            [attr.data-rsvp-response-field]="main_attendee_field_input['input_name_slug']+'_no'"
+                            [attr.data-attendee_id]="main_attendee_field_input['attendee_id']"
+                            [attr.data-agenda_id]="main_attendee_field_input['agenda_id']"
+                            [attr.checked]="!empty(main_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(main_attendee_field_input['attendee_registered_for_this_agenda']) === 'yes' ? 'checked' : null"
+                            [attr.disabled]="!empty(capacity_full) && !empty(waiting_list_full) ? 'disabled' : null"
+                            (click)="rsvpInputClick($event)"
+                        />
+                        <label class="field-label paragraph-16" [for]="main_attendee_field_input['input_name_slug']+'_yes'">Yes</label>
+                    </div>
+                    <div class="radio-item">
+                        <input
+                            type="radio"
+                            name="attendee_activities_data[{{ agenda_group_date }}][rsvp_no_responses][{{ attendee_id }}][{{ agenda_activity_category_slug }}][{{ agenda_id }}]"
+                            value="{{ agenda_id }}"
+                            [id]="main_attendee_field_input['input_name_slug']+'_no'"
+                            [attr.data-rsvp-response-field]="main_attendee_field_input['input_name_slug']+'_yes'"
+                            [attr.data-attendee_id]="main_attendee_field_input['attendee_id']"
+                            [attr.data-agenda_id]="main_attendee_field_input['agenda_id']"
+                            [attr.data-agenda_date]="main_attendee_field_input['agenda_date']"
+                            [attr.data-agenda_name]="main_attendee_field_input['agenda_name']"
+                            [attr.data-rsvp_no_field]="'Yes'"
+                            [attr.data-attendee_registered_for_this_agenda]="!empty(main_attendee_field_input['attendee_registered_for_this_agenda']) ? main_attendee_field_input['attendee_registered_for_this_agenda'] : 'No'"
+                            [attr.checked]="!empty(main_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(main_attendee_field_input['attendee_registered_for_this_agenda']) === 'no' ? 'checked' : null"
+                            (click)="rsvpInputClick($event)"
+                        />
+                        <label class="field-label paragraph-16" [for]="main_attendee_field_input['input_name_slug']+'_no'" >No</label>
+                    </div>
+                </div>
+            </div>
+    
+            <!--  -->
+        
+            <ng-container *ngIf="!empty(guest_attendee_field_inputs) && isArray(guest_attendee_field_inputs)">
+                <ng-container *ngFor="let guest_attendee_field_input of guest_attendee_field_inputs; let i = index">
+                    <ng-container *ngIf="!empty(guest_attendee_field_input) && isObject(guest_attendee_field_input)">
+                        <ng-container *ngIf="(!empty(guest_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(guest_attendee_field_input['attendee_registered_for_this_agenda']) === 'yes') || !(!empty(capacity_full) && !empty(waiting_list_full))">
+
+                        <div class="field_item_container d-flex">
+                            <input type="hidden" name="guest_attendee_ids[{{ i }}]" value="{{ guest_attendee_field_input['attendee_id'] }}" />
+                            <div class="radio-label paragraph-16">Will {{ guest_attendee_field_input['first_name'] }} {{ guest_attendee_field_input['last_name'] }} attend?</div>
+                            <div class="radio-action d-flex">
+                                <div class="radio-item">
+                                    <input
+                                        type="radio"
+                                        name="attendee_activities_data[{{ agenda_group_date }}][guest_attendees][{{ i }}][responses][{{ guest_attendee_field_input['attendee_id'] }}][{{ agenda_activity_category_slug }}]"
+                                        value="{{ agenda_id }}"
+                                        [id]="guest_attendee_field_input['input_name_slug']+'_yes'"
+                                        [attr.data-rsvp-response-field]="guest_attendee_field_input['input_name_slug']+'_no'"
+                                        [attr.data-attendee_id]="guest_attendee_field_input['attendee_id']"
+                                        [attr.data-agenda_id]="guest_attendee_field_input['agenda_id']"
+                                        [attr.checked]="!empty(guest_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(guest_attendee_field_input['attendee_registered_for_this_agenda']) === 'yes' ? 'checked' : null"
+                                        [attr.disabled]="!empty(capacity_full) && !empty(waiting_list_full) ? 'disabled' : null"
+                                        (click)="rsvpInputClick($event)"
+                                    />
+                                    <label class="field-label paragraph-16" [for]="guest_attendee_field_input['input_name_slug']+'_yes'">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input
+                                        type="radio"
+                                        name="attendee_activities_data[{{ agenda_group_date }}][guest_attendees][{{ i }}][rsvp_no_responses][{{ guest_attendee_field_input['attendee_id'] }}][{{ agenda_activity_category_slug }}][{{ agenda_id }}]"
+                                        value="{{ agenda_id }}"
+                                        [id]="guest_attendee_field_input['input_name_slug']+'_no'"
+                                        [attr.data-rsvp-response-field]="guest_attendee_field_input['input_name_slug']+'_yes'"
+                                        [value]="guest_attendee_field_input['agenda_id']"
+                                        [attr.data-attendee_id]="guest_attendee_field_input['attendee_id']"
+                                        [attr.data-agenda_id]="guest_attendee_field_input['agenda_id']"
+                                        [attr.data-agenda_date]="guest_attendee_field_input['agenda_date']"
+                                        [attr.data-agenda_name]="guest_attendee_field_input['agenda_name']"
+                                        [attr.data-rsvp_no_field]="'Yes'"
+                                        [attr.data-attendee_registered_for_this_agenda]="!empty(guest_attendee_field_input['attendee_registered_for_this_agenda']) ? guest_attendee_field_input['attendee_registered_for_this_agenda'] : 'No'"
+                                        [attr.checked]="!empty(guest_attendee_field_input['attendee_registered_for_this_agenda']) && strtolower(guest_attendee_field_input['attendee_registered_for_this_agenda']) === 'no' ? 'checked' : null"
+                                        (click)="rsvpInputClick($event)"
+                                    />
+                                    <label class="field-label paragraph-16" [for]="guest_attendee_field_input['input_name_slug']+'_no'" >No</label>
+                                </div>
+                            </div>
+                        </div>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+        </div>
+    </ng-container>
+</ng-container>

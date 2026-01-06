@@ -1,0 +1,19 @@
+.survey-verify-email-container { background-color: white; padding: 40px 100px; margin: auto; width: 100%; max-width: 950px; height: 405px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid #313136;}
+
+.survey-login-header { color: #313136; font-size: 48px; line-height: 64px; margin-bottom: 19px; font-family: 'Rammetto One', sans-serif; font-weight: bold;}
+.sub-header { font-size: 16px; line-height: 24px; font-family: 'Lexend', sans-serif; margin-bottom: 39px;}
+.sub-header .edit-survey-link { font-weight: bold; text-decoration: underline;}
+.email-input-container { text-align: left; margin-bottom: 28px; width: 100%; max-width: 480px; font-weight: bold;}
+.email-input-container .email-label { font-size: 16px; line-height: 24px; font-family: 'Lexend', sans-serif; margin-bottom: 8px;}
+.email-input-container .email-input { width: 100%; max-width: 480px; height: 48px; border: 1px solid #313136; padding: 14px 16px;}
+
+.continue { padding: 18px 56px; background-color: #4A73FC; color: #ffffff; margin-bottom: 20px; font-size: 16px; line-height: 24px; font-weight: 600; border: 1px solid #4A73FC;}
+.option { font-weight: 600; line-height: 40px; font-size: 23px;}
+.other-option { margin-bottom: 20px; font-size: 16px; line-height: 28px; font-weight: 600;}
+.login-button { background-color: #313136; font-weight: 600; font-size: 16px; line-height: 24px; margin-bottom: 54px; color: #ffffff; padding: 18px 52px;}
+
+@media only screen and (max-width: 1024px) {
+    .more-info { text-align: center;}
+    .survey-login-header { font-size: 18px; line-height: 25px;}
+    .survey-verify-email-container { max-width: 90%; padding: 40px;}
+}

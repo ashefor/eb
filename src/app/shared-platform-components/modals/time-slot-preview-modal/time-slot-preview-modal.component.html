@@ -1,0 +1,224 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x time_slot_preview_modal" id="time_slot_preview_modal_popup" style="display: block;"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_body']) :''">
+            <div class="close_modal_hide_container">
+                <span (click)="dismiss()" role="button" class="close-modal"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+            </div>
+            <div class="modal-body-main preview-body">
+                <h1 class="time-slot-preview-modal-title heading-24" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="select_a_date_to_add_text" appGlobalStyles>
+                    Time Slot Preview
+                </h1>
+
+                <ng-container *ngIf="previewSlots.length > 0; else no_slots">
+                    <div class="mobile-existing-time-slot-holder-wrapper">
+                    <div>
+                        <div>
+                            Start Date
+                        </div>
+                        <div>
+                            {{previewSlots[0].date}}
+                        </div>
+                    </div>
+                    <ng-container *ngFor="let slot of previewSlots; let i = index">
+                        <div class="mobile-existing-time-slot-holder" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="existing_time_slot_text_content"
+                        data-global_style_background="accent_color_1" data-global_style_border_color="primary_color"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+
+                        <div class="mobile-existing-time-slot-row mobile-existing-time-slot-header-row" (click)="toggleAccordion(i)">
+                            <div class="slot-item">
+                                <span class="slot-item-title">
+                                    Start Time
+                                </span>
+                                <span>
+                                    {{slot.date}}
+                                </span>
+                            </div>
+                
+                            <div class="slot-item">
+                                <div class="slot-item-header">
+                                    <span class="slot-item-title">
+                                        End Time
+                                    </span>
+                                    <div class="time-slot-accordion-icon" [class]="selectedAccordionIndex === i ? 'open' : 'closed'">
+                                        <span class="accordion-toggle-icon">
+                                            <i class="fa fa-angle-up"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <span>
+                                     {{slot.start_time}}
+                                </span>
+                            </div>
+                        </div>
+                        <div [@accordionState]="selectedAccordionIndex === i ? 'open' : 'closed'">
+                            <div class="mobile-existing-time-slot-body">
+                            <!-- <div class="slot-item">
+                                <div>
+                                    Time Intervals
+                                </div>
+                                <div>
+                                     {{slot.interval}}
+                                </div>
+                            </div> -->
+                            <div class="slot-item">
+                                <div>
+                                    Capacity
+                                </div>
+                                <div>
+                                    {{slot.capacity}}
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </ng-container>
+                </div>
+
+                <div class="existing-time-slot-table-holder">
+                    <table class="existing-time-slot-table">
+                        <tr>
+                            <th>
+                                <div class="label-text existing-time-slot-label"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                    Start Date
+                                </div>
+                            </th>
+                            <th>
+                                <div class="label-text existing-time-slot-label"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                    Start Time*
+                                </div>
+                            </th>
+                            <th>
+                                <div class="label-text existing-time-slot-label"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                    End Time*
+                                </div>
+                            </th>
+                            <th>
+                                <div class="label-text existing-time-slot-label"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                    Capacity*
+                                </div>
+                            </th>
+                        </tr>
+                        <ng-container *ngFor="let slot of previewSlots">
+                            <tr class="time-slots-table-row-item">
+                            <td>
+                                <div>
+                                    <div class="slot-text-content existing-time-slot-text-content"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="existing_time_slot_text_content"
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles>
+                                    {{slot.date || '09/15/2024'}}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="slot-text-content existing-time-slot-text-content"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="existing_time_slot_text_content"
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles>
+                                        {{slot.start_time}}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="slot-text-content existing-time-slot-text-content"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="existing_time_slot_text_content"
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles>
+                                        {{slot.end_time}}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="slot-text-content existing-time-slot-text-content"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="existing_time_slot_text_content"
+                                        data-global_style_background="accent_color_1"
+                                        data-global_style_border_color="primary_color"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles>
+                                        {{slot.capacity}}
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </ng-container>
+                    </table>
+                </div>
+                </ng-container>
+
+                <ng-template #no_slots>
+                    <div class="no-time-slots-text" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="no_time_slots_text"
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                appGlobalStyles>
+                                    <div style="text-align: center;" class="paragraph-16">
+										No Time Slots
+									</div>
+                            </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

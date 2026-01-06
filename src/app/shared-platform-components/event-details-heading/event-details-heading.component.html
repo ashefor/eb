@@ -1,0 +1,383 @@
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+<ng-template #defaultContentSwitchImage>
+  <ng-container *ngIf="!empty(general_template_event_logo)">
+    <div [innerHTML]="general_template_event_logo">
+    </div>
+  </ng-container>
+</ng-template>
+
+<div class="template-header">
+  <div class="header-info-container header_2_main_wrapper" style="display: block;">
+    <div class="header_2_container"
+      [class]="!empty($header_2_display) && $header_2_display ==='none'? 'bt-vs-hidden':''" id="header_2_container"
+      [style]="$header_2_container_styles"
+      [data-uploaded_image_width]="!empty($header_2_uploaded_image_width) ? $header_2_uploaded_image_width : 0"
+      [data-uploaded_image_height]="!empty($header_2_uploaded_image_height) ? $header_2_uploaded_image_height : 0"
+      [data-background_type]="!empty($header_2_background_type) ? $header_2_background_type : ''"
+      data-image_background_selector=".header_2_container"
+      appAutoAdjustBackground
+    >
+      <div class="header-info-inner-container">
+
+        <div>
+          <ng-container
+            *ngIf="!empty(header_2_group_content_type) && header_2_group_content_type && strtolower(header_2_group_content_type) === 'image'">
+            <div class="event_header2_logo_container">
+              <div class="event_logo_container">
+                <div class="">
+                  <div class="header_2_event_logo_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [fallback_content_styles]="$general_content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="header_2_event_logo_container"
+                    appGlobalStyles
+                  >
+                    <div class="">
+                      <div *ngIf="(!empty(event_details_logo)); else defaultContentSwitchImage"
+                        [innerHTML]="event_details_logo"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(header_2_group_content_type) && header_2_group_content_type && strtolower(header_2_group_content_type) === 'text'">
+            <div class="header2_text_main_container event_name_main_container">
+              <div class="event_name_container">
+                <div class="header_text_wrapper heading-20"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_text_wrapper"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="!empty(use_default_fonts) ? 'headline_font' : ''"
+                  appGlobalStyles
+                >
+                  <div *ngIf="!empty(header_text); else default_header_text" [innerHTML]="header_text">
+
+                  </div>
+                  <ng-template #default_header_text>
+                    <div>Header Content Text</div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(header_2_group_content_type) && header_2_group_content_type && strtolower(header_2_group_content_type) === 'video'">
+            <div class="header2_video_container">
+              <div class="header_2_event_logo_video_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header_2_event_logo_video_container"
+                appGlobalStyles
+              >
+                <div class="video_iframe_container event_name_logo_video_preview fullscreen-video-preview">
+                  <ng-container *ngIf="!empty(event_logo_video); else defaultContentSwitchVideoThumbnail">
+                      <iframe class="fullscreen-iframe" [src]="event_logo_video" frameborder="0"
+                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                  </ng-container>
+              </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(header_2_group_content_type) && header_2_group_content_type && strtolower(header_2_group_content_type) === 'carousel'">
+            <div class="header2_carousel_container content_switch_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [fallback_content_styles]="$general_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="header2_carousel_container"
+              appGlobalStyles
+            >
+              <div class="content_container_general_carousel_wrapper">
+                <swiper-container swiperElement [config]="header2CarouselConfig" init="false">
+                  <swiper-slide *ngFor="let slide of header2_carousel_items; let index = index">
+                    <div class="slide_item edit-element-link">
+                      <ng-container *ngIf="slide.type == 'image'">
+                        <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                      </ng-container>
+                      <ng-container *ngIf="slide.type == 'video'">
+                        <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                      </ng-container>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+                <ng-container *ngIf="count(header2_carousel_items) > 1">
+                  <div class="carousel-nav-control header_2_carousel_prev prev slick-arrow" aria-label="Next"
+                    role="button">
+                    <img [src]="slide_previous_icon" alt="Prev" />
+                  </div>
+                  <div class="carousel-nav-control header_2_carousel_next next slick-arrow" aria-label="Next"
+                    role="button">
+                    <img [src]="slide_next_icon" alt="Prev" />
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+
+
+        </div>
+        <div class="event_name_container">
+          <div class="">
+            <ng-container
+              *ngIf="!empty(header_2_title_group_content_type) && header_2_title_group_content_type && strtolower(header_2_title_group_content_type) === 'text'">
+              <div class="header_2_event_name_text_main_container">
+                <div class="header_2_event_name_wrapper heading-20"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_event_name_wrapper"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="!empty(use_default_fonts) ? 'headline_font' : ''"
+                  appGlobalStyles
+                >
+                  <div *ngIf="!empty(event_name); else default_event_name" [innerHTML]="event_name">
+
+                  </div>
+                  <ng-template #default_event_name>
+                    <div>
+                      {{current_event_title}}
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(header_2_title_group_content_type) && header_2_title_group_content_type && strtolower(header_2_title_group_content_type) === 'image'">
+              <div class="header_2_event_name_image_main_container">
+                <div class="header_2_title_group_image_content_container"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_title_group_image_content_container"
+                  appGlobalStyles
+                >
+                  <div *ngIf="!empty(event_name_image_content_html); else defaultContentSwitchImage"
+                    [innerHTML]="event_name_image_content_html">
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(header_2_title_group_content_type) && header_2_title_group_content_type && strtolower(header_2_title_group_content_type) === 'video'">
+              <div class="header_2_event_name_main_video_container content_switch_container">
+                <div class="header_2_title_main_video_container_wrapper"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_title_main_video_container_wrapper"
+                  appGlobalStyles
+                >
+                  <div class="video_iframe_container event_name_logo_video_preview fullscreen-video-preview">
+                    <ng-container
+                      *ngIf="!empty(event_name_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                      <iframe class="fullscreen-iframe" [src]="event_name_content_switch_video" frameborder="0"
+                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(header_2_title_group_content_type) && header_2_title_group_content_type && strtolower(header_2_title_group_content_type) === 'carousel'">
+              <div class="header2_carousel_container content_switch_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header2_carousel_container"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="!empty(use_default_fonts) ? 'headline_font' : ''"
+                appGlobalStyles
+              >
+                <div class="content_container_general_carousel_wrapper">
+                  <swiper-container swiperElement [config]="header2TitleCarouselConfig" init="false">
+                    <swiper-slide *ngFor="let slide of header_2_title_carousel_items; let index = index">
+                      <div class="slide_item edit-element-link">
+                        <ng-container *ngIf="slide.type == 'image'">
+                          <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                        </ng-container>
+                        <ng-container *ngIf="slide.type == 'video'">
+                          <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </swiper-slide>
+                  </swiper-container>
+                  <ng-container *ngIf="count(header_2_title_carousel_items) > 1">
+                    <div class="carousel-nav-control header_2_title_carousel_prev prev slick-arrow" aria-label="Next"
+                      role="button">
+                      <img [src]="slide_previous_icon" alt="Prev" />
+                    </div>
+                    <div class="carousel-nav-control header_2_title_carousel_next next slick-arrow" aria-label="Next"
+                      role="button">
+                      <img [src]="slide_next_icon" alt="Prev" />
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+
+          </div>
+        </div>
+
+        <div class="event_date_container">
+          <div class="">
+
+            <ng-container
+              *ngIf="!empty(header_2_event_date_group_content_type) && header_2_event_date_group_content_type && strtolower(header_2_event_date_group_content_type) === 'text'">
+              <div class="header_2_event_date_text_main_container event_name_main_container">
+                <div class="header_2_event_date_container w-100 heading-18"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_event_date_container"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="!empty(use_default_fonts) ? 'body_font' : ''"
+                  appGlobalStyles
+                >
+                  <div class="w-100" *ngIf="!empty(event_date_location); else default_event_date_location"
+                    [innerHTML]="event_date_location">
+
+                  </div>
+                  <ng-template #default_event_date_location>
+                    <span>
+                      {{current_event_start ? startDate : ''}}
+                    </span>
+                    <ng-container *ngIf="showEventCityAndState">
+                      <span class="dash">-</span>
+                      <span class="city_text">
+                        {{current_event_city ? current_event_city : ''}}
+                        {{current_event_city && current_event_state ? ',' : ''}}
+                        {{current_event_state ? current_event_state : ''}}
+                      </span>
+                    </ng-container>
+                  </ng-template>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(header_2_event_date_group_content_type) && header_2_event_date_group_content_type && strtolower(header_2_event_date_group_content_type) === 'image'">
+              <div class="header_2_event_date_image_main_container">
+                <div class="header_2_event_date_group_image_content_container"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_event_date_group_image_content_container"
+                  appGlobalStyles
+                >
+                  <div *ngIf="!empty(event_date_location_switch_image); else defaultContentSwitchImage"
+                    [innerHTML]="event_date_location_switch_image">
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(header_2_event_date_group_content_type) && header_2_event_date_group_content_type && strtolower(header_2_event_date_group_content_type) === 'video'">
+              <div class="header_2_event_date_main_video_container content_switch_container">
+                <div class="header_2_event_date_video_container_wrapper"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [fallback_content_styles]="$general_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="header_2_event_date_video_container_wrapper"
+                  appGlobalStyles
+                >
+                  <div class="video_iframe_container fullscreen-video-preview">
+                    <ng-container
+                      *ngIf="!empty(event_date_location_switch_video); else defaultContentSwitchVideoThumbnail">
+                      <iframe class="fullscreen-iframe" [src]="event_date_location_switch_video" frameborder="0"
+                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+
+            <ng-container
+              *ngIf="!empty(header_2_event_date_group_content_type) && header_2_event_date_group_content_type && strtolower(header_2_event_date_group_content_type) === 'carousel'">
+              <div class="header_2_event_date_carousel_container content_switch_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header_2_event_date_carousel_container"
+                appGlobalStyles
+              >
+                <div class="content_container_general_carousel_wrapper">
+                  <swiper-container swiperElement [config]="header2EventDateCarouselConfig" init="false">
+                    <swiper-slide *ngFor="let slide of header_2_event_date_carousel_items; let index = index">
+                      <div class="slide_item edit-element-link">
+                        <ng-container *ngIf="slide.type == 'image'">
+                          <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                        </ng-container>
+                        <ng-container *ngIf="slide.type == 'video'">
+                          <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </swiper-slide>
+                  </swiper-container>
+                  <ng-container *ngIf="count(header_2_event_date_carousel_items) > 1">
+                    <div class="carousel-nav-control header_2_event_date_carousel_prev prev slick-arrow"
+                      aria-label="Prev" role="button">
+                      <img [src]="slide_previous_icon" alt="Prev" />
+                    </div>
+                    <div class="carousel-nav-control header_2_event_date_carousel_next next slick-arrow"
+                      aria-label="Next" role="button">
+                      <img [src]="slide_next_icon" alt="Next" />
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

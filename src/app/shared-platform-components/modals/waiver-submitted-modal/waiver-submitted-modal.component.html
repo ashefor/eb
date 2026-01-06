@@ -1,0 +1,40 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x" id="bse_waiver_submitted_popup" style="display: block;"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body bse-tb-content-wrapper"
+            [style]="(!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''">
+            <div class="close_modal_hide_container">
+                <span role="button" (click)="dismiss()" class="close-modal edit-element-link bse-tb-content-wrapper"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['waiver_submitted_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['waiver_submitted_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''"
+                    >X</span>
+            </div>
+            <div class="modal-body-main">
+                <div class="waiver-submitted-popup-inner">
+                    <div class="waiver_text_wrapper">
+                        <div class="uta_subtitle waiver_submitted_popup_body_content_container edit-element-link bse-tb-content-wrapper paragraph-16"
+                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['waiver_submitted_modal_popup_body'])) ? createObjectStyles(modal_popups['content_styles']['waiver_submitted_modal_popup_body']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                        >
+                            <div *ngIf="!empty(waiver_submitted_modal_popup_body); else default_waiver_submitted_modal_popup_body"
+                                [innerHTML]="waiver_submitted_modal_popup_body">
+                            </div>
+                            <ng-template #default_waiver_submitted_modal_popup_body>
+                                <div>
+                                    Your response has been received <br /> Thank You!
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="button_container">
+                        <button
+                            (click)="dismiss()"
+                            class="waiver_submited_popup_confirm_button_container bse-tb-content-wrapper edit-element-link uta_button paragraph-16"
+                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['waiver_submitted_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['waiver_submitted_modal_popup_modal_close_icon']) : ((!empty(accent_color_2) && !empty(secondary_color)) ? 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';': '') + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')"
+                        >
+                            OK
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

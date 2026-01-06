@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g id="speaker_image" transform="translate(-916.843 82.541)">
+    <g id="Rectangle_1732" data-name="Rectangle 1732" transform="translate(916.843 -82.541)" fill="#313136" stroke="#707070" stroke-width="1">
+      <rect width="240" height="240" rx="120" stroke="none"/>
+      <rect x="0.5" y="0.5" width="239" height="239" rx="119.5" fill="none"/>
+    </g>
+    <g id="Group_61886" data-name="Group 61886" transform="translate(0 0)">
+      <path id="Path_103146" data-name="Path 103146" d="M5.223,45.978,24.1,11.368a4.374,4.374,0,0,1,7.681,0L45.642,36.781l4.748-8.308a4.374,4.374,0,0,1,7.6,0L67.946,45.9a4.375,4.375,0,0,1-3.8,6.545H9.064A4.375,4.375,0,0,1,5.223,45.978Z" transform="translate(1000.238 13.444)" fill="#fff"/>
+      <path id="Path_103147" data-name="Path 103147" d="M31.5,14.749A8.749,8.749,0,1,1,22.749,6,8.749,8.749,0,0,1,31.5,14.749Z" transform="translate(1031.678 3.024)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

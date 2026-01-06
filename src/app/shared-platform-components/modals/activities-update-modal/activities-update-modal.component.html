@@ -1,0 +1,58 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x" id="bse_activities_update_popup" 
+        style="display: block;"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''"
+    >
+        <div class="modal-content-body"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_update_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['activities_update_modal_popup_modal_body']) : (!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''"
+        >
+            <div class="close_modal_hide_container">
+                <span (click)="dismiss()" class="close-modal edit-element-link"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_update_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['activities_update_modal_popup_modal_close_icon']) : (!empty(accent_color_2) && !empty(secondary_color))? 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ '': ''"
+                >X</span>
+            </div>
+            <div class="modal-body-main">
+                <!-- Activities update form -->
+                <div class="activities-update-inner">
+                    <div class="login_text_wrapper">
+                        <div class="uta_title activities_popup_title_wrapper text-editor inline-editor heading-18"
+                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_modal_popup_title'])) ? createObjectStyles(modal_popups['content_styles']['activities_modal_popup_title']) : 'color:' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')"
+                            data-visibility_toggle_type='inline' data-global_style_color="primary_color"
+                        >
+                            <div *ngIf="!empty(activities_popup_title); else default_activities_popup_title"
+                                [innerHTML]="activities_popup_title">
+                            </div>
+                            <ng-template #default_activities_popup_title>
+                                <div>YOU ARE UPDATING YOUR ACTIVITY</div>
+                            </ng-template>
+                        </div>
+                    </div>
+
+                    <div class="login_text_wrapper">
+                        <div class="uta_subtitle content_body_wrapper edit-element-link paragraph-16"
+                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_updated_modal_popup_body_text'])) ? createObjectStyles(modal_popups['content_styles']['activities_updated_modal_popup_body_text']) : 'color:' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                        >
+                            <div>
+                                Are you sure you want to update your activity for “{{activity_day}}: {{activity_name}}”?
+                            </div>
+                        </div>
+                    </div>
+
+                    <button (click)="handleRsvpInput()" type="button"
+                        class="confirmation_button_wrapper login_button_container  edit-element-link uta_button paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_update_modal_popup_modal_button'])) ? createObjectStyles(modal_popups['content_styles']['activities_update_modal_popup_modal_button']) : (!empty(accent_color_2) && !empty(secondary_color)) ? 'border: 1px solid ' + accent_color_2 + ';' + 'background:' + accent_color_2 + ';' + 'color: ' + secondary_color + ';' : '' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')"
+                    >
+                        Yes, Update
+                    </button><br><br>
+
+                    <button (click)="dismiss()" type="button"
+                        class="activities_cancel_button_wrapper  edit-element-link upa_cancel_button paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['activities_update_modal_popup_modal_cancel_button'])) ? createObjectStyles(modal_popups['content_styles']['activities_update_modal_popup_modal_cancel_button']) : (!empty(primary_color) && !empty(secondary_color)) ? 'background: ' + secondary_color + ';' + 'color: ' + primary_color : '' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')"
+                    >
+                        No, Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

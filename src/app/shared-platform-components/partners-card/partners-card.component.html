@@ -1,0 +1,65 @@
+<ng-container *ngIf="partner">
+    <div class="speakers-item-wrapper">
+        <div>
+            <div class="partners_img_box bse-tb-content-wrapper" data-edit-panel="edit-speaker-panel"
+                data-use_bse_button_self_config="yes" data-multiple_element_selector=".partners_img_box"
+                data-style_output_field_name="content_styles[partners_img_box]" data-visibility_toggle_type='inline'
+                [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="partners_img_box"
+                appGlobalStyles>
+                <img [src]="partner_avatar" [class]="partner_avatar? 'default-speaker-headshot-preview': ''"
+                    [alt]="partner_first_name">
+            </div>
+        </div>
+        <ng-container *ngIf="partner_bio">
+            <div>
+                <div class="speakers-title-container">
+                    <div class="speakers_item_title paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" c
+                        ontent_style_key="speakers_item_title" data-global_style_color="primary_color" appGlobalStyles>
+
+                        <div>
+                            {{showReadMore ? partner_bio : partner_bio.substring(0, 294) + '...'}}
+                            <div class="read_more_container paragraph-16" style="display:inline-block;">
+                                <div (click)="alterBioText()" *ngIf="partner_bio.length > 294" class="read_more_content"
+                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated" 
+                                    content_style_key="read_more_content" data-global_style_color="accent_color_2"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                    {{ showReadMore ? 'Read less' : 'Read more' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="partner_company_url_link">
+            <div class="partners_link_container">
+                <div class="partners-link-container">
+                    <div class="partners_link_container paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" 
+                        content_style_key="partners_link_container" data-global_style_color="accent_color_2"
+                        appGlobalStyles>
+                        <a [href]="partner_company_url_link" target="_blank" rel="noopener noreferrer"
+                            class="partner_site_link" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated" 
+                            content_style_key="partner_site_link" data-global_style_background="accent_color_2"
+                            data-global_style_color="secondary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                            appGlobalStyles>Visit
+                            our site</a>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <!-- end of speaker image item wrapper -->
+    </div>
+</ng-container>

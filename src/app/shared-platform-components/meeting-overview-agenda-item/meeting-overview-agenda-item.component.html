@@ -1,0 +1,99 @@
+<div class="agenda_item_container" [class]="featured_class"
+                        [style]="(!empty(content_styles) && isFeatured && !empty(content_styles['featured_agenda'])) ? createObjectStyles(content_styles['featured_agenda']) : ''"
+
+>
+    <ul class="agenda_item">
+        <li>
+            <ng-container *ngIf="agenda_item_name">
+                <div class="agenda_title_container"
+                    style="width: 100%;"
+                >
+                    <div class="agenda_title paragraph-16" 
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_title_style_key])) ? createObjectStyles(content_styles[agenda_title_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_title'])) ? createObjectStyles(content_styles['agenda_title']) : ''"
+                    >
+                        <div [innerHTML]="agenda_item_name">
+    
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_sub_title">
+                <div class="agenda_sub_title_container"
+                    style="width: 100%;"
+                >
+                    <div class="agenda_sub_title paragraph-16"
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_sub_title_style_key])) ? createObjectStyles(content_styles[agenda_sub_title_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_sub_title'])) ? createObjectStyles(content_styles['agenda_sub_title']) : ''"
+                    >
+                        <div [innerHTML]="agenda_item_sub_title">
+    
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_display_time">
+                <div class="agenda_agenda_time_container"
+                    style="width: 100%;"
+                >
+                    <div class="agenda_time paragraph-16"
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_time_style_key])) ? createObjectStyles(content_styles[agenda_time_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_time'])) ? createObjectStyles(content_styles['agenda_time']) : ''"
+                    >
+                        {{agenda_item_display_time}}
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_image">
+                <div class="agenda_image_container"
+                    style="width: 100%;"
+                >
+                    <div class="agenda_image"
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_image_style_key])) ? createObjectStyles(content_styles[agenda_image_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_image'])) ? createObjectStyles(content_styles['agenda_image']) : ''"
+                    >
+                        <img [src]="agenda_item_image" [alt]="agenda_item_name">
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_description">
+                <div class="description"
+                >
+                    <div class="agenda_description paragraph-16"
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_description_style_key])) ? createObjectStyles(content_styles[agenda_description_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_description'])) ? createObjectStyles(content_styles['agenda_description']) : ''"
+                    >
+                    <div [innerHTML]="agenda_item_description">
+    
+                    </div>
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_location">
+                <div class="agenda_location_container"
+                style="width: 100%;"
+            >
+                <div class="agenda_location paragraph-16"
+                    [style]="(!empty(content_styles) && !empty(content_styles[agenda_location_style_key])) ? createObjectStyles(content_styles[agenda_location_style_key]) : (!empty(content_styles) && !empty(content_styles['agenda_location'])) ? createObjectStyles(content_styles['agenda_location']) : ''"
+                >
+                    <div [innerHTML]="agenda_item_location">
+    
+                    </div>
+                </div>
+            </div>
+            </ng-container>
+    
+            <ng-container *ngIf="agenda_item_hosts.length">
+                <div class="agenda_location_container"
+                    style="width: 100%;"
+                >
+                    <div class="agenda_host paragraph-16"
+                        [style]="(!empty(content_styles) && !empty(content_styles[agenda_host_style_key])) ? (content_styles[agenda_host_style_key] | objectStyles) : (!empty(content_styles) && !empty(content_styles['agenda_host'])) ? (content_styles['agenda_host'] | objectStyles) : ''"
+                    >
+                        Hosts: {{agenda_item_hosts_to_string}}
+                    </div>
+                </div>
+            </ng-container>
+        </li>
+    </ul>
+</div>

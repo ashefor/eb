@@ -1,0 +1,29 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x next_page_modal" id="next_page_modal_popup" style="display: block;"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_body']) :''">
+            <div class="close_modal_hide_container">
+                <span (click)="dismiss('cancel')" role="button" class="close-modal"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['success_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['success_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+            </div>
+            <div class="modal-body-main preview-body">
+                <div class="modal-content-body paragraph-16" [style]="use_default_fonts ? 'font-family: ' + body_font + ';' : ''">
+                    <div> To proceed to the next registration page, click “OK”. <br /> <br />
+                        To move to the next tab on this page, click “Cancel” and use the tabs above.
+                    </div>
+                </div>
+                <div class="button_container">
+                    <button (click)="dismiss('submit')" type="button" class="submit_button paragraph-16"
+                        [style]="'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                        Ok
+                    </button>
+                    <button (click)="dismiss('cancel')" type="button" class="cancel_button paragraph-16"
+                        [style]="'border: none;' + 'background: transparent;' + 'color: '+primary_color+ ''">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

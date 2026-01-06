@@ -1,0 +1,46 @@
+.image-cropper-holder {
+  width: 640px;
+  max-width: 100%;
+}
+
+.image-cropper-holder *{
+  max-width: 100% !important;
+}
+
+mat-slider {
+  width: 80%;
+  max-width: 640px;
+}
+
+.choose-headshot-holder {
+  display: inline-block;
+  width: 100%;
+}
+
+.rotation-btns-holder {
+  display: inline-block;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.rotation-btns-holder span {
+  display: inline-block;
+  padding: 0px 10px 0px 5px;
+  font-size: 20px;
+}
+
+.input-range-slider-holder {
+  display: inline-block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+mat-mdc-slider.mdc-slider {
+  position: relative;
+  top: -8px
+}
+
+.image-swipes-info {
+  display: inline-block;
+  width: 100%;
+}

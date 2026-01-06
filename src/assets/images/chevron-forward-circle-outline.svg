@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65.864" height="65.864" viewBox="0 0 65.864 65.864">
+  <defs>
+    <filter id="Path_54320" x="0" y="0" width="65.864" height="65.864" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#215d66" flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="chevron-forward-circle-outline" transform="translate(9 6)">
+    <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#Path_54320)">
+      <path id="Path_54320-2" data-name="Path 54320" d="M111.864,87.932A23.932,23.932,0,1,1,87.932,64,23.938,23.938,0,0,1,111.864,87.932Z" transform="translate(-55 -58)" fill="#fff"/>
+    </g>
+    <path id="Path_54321" data-name="Path 54321" d="M225.594,179.188,216,169.594,225.594,160" transform="translate(-198.475 -146.302)" fill="none" stroke="#020202" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+  <div class="modal-content-x" id="bse_error_modal_popup" style="display: block;"
+  [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+  <div class="modal-content-body bse-tb-content-wrapper"
+    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['error_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['error_modal_popup_modal_body']) :''">
+    <div class="close_modal_hide_container">
+      <span (click)="closeModal()" role="button" class="close-modal edit-element-link bse-tb-content-wrapper"
+        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['error_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['error_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+    </div>
+    <div class="modal-body-main">
+      <div class="error_popup_inner ">
+        <div class="modal_txt_title_error paragraph-16">
+          <ng-container *ngIf="errors && errors.length>0">
+            <ng-container *ngFor="let error of errors">
+              <ng-container *ngIf="!empty(error)">
+                <div
+                  class="error-item"
+                  [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['error_modal_popup_text'])) ? createObjectStyles(modal_popups['content_styles']['error_modal_popup_text']) : 'color: ' + neutral_color_1 + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                  [innerHTML]="error">
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,44 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x" id="bse_saved_registration_popup"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body bse-tb-content-wrapper"
+            [style]="(!empty(secondary_color)) ? 'background:' + secondary_color + ';' : 'background: #ffffff;'">
+            <div class="close_modal_hide_container">
+                <span role="button" (click)="dismiss()" class="close-modal edit-element-link bse-tb-content-wrapper"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['saved_registration_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['saved_registration_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+            </div>
+            <div class="modal-body-main">
+                <div class="saved_registration_inner">
+                    <div class="edit-element-link registration_saved_wrapper modal_title_header bse-tb-content-wrapper paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['saved_registration_modal_popup_header_title'])) ? createObjectStyles(modal_popups['content_styles']['saved_registration_modal_popup_header_title']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')">
+                        <div *ngIf="!empty(saved_registration_modal_popup_header_title); else default_saved_registration_modal_popup_header_title"
+                            [innerHTML]="saved_registration_modal_popup_header_title"
+                        >
+                        </div>
+                        <ng-template #default_saved_registration_modal_popup_header_title>
+                            <div class="">
+                                REGISTRATION SAVED
+                            </div>
+                        </ng-template>
+                    </div>
+                    <div
+                        class="registration_content_wrapper text-editor inline-editor modal_txt_title bse-tb-content-wrapper paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['saved_registration_modal_popup_content_body'])) ? createObjectStyles(modal_popups['content_styles']['saved_registration_modal_popup_content_body']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                    >
+                        <div *ngIf="!empty(saved_registration_popup_content_body_text); else default_saved_registration_popup_content_body_text"
+                            [innerHTML]="saved_registration_popup_content_body_text">
+                        </div>
+                        <ng-template #default_saved_registration_popup_content_body_text>
+                            <div>
+                                THANK YOU <br />
+                                <strong>{{first_name}} {{last_name}}</strong> <br />
+                                We have saved your registration information <br /> <br />
+                                <a href="#" (click)="dismiss()"> Click here </a> to complete your registration.
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

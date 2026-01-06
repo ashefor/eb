@@ -1,0 +1,593 @@
+<ng-template #defaultContentSwitchImage>
+    <div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+        [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+        src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+        alt="default video thumbnail">
+</ng-template>
+
+<div class="elliptical_blast_template event_app_page">
+    <app-event-details-heading></app-event-details-heading>
+    <div class="template-main-container bse-regular-style" data-bse-in-page-template-container="">
+        <div class="template-main-container-inner personal_information">
+            <section class="top_section">
+                <div class="" style="display:block;">
+                    <div class="event-app page_title_text_container" 
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="page_title_text_container" data-global_style_color="secondary_color"
+                        data-global_style_background="primary_color" appGlobalStyles>
+
+                        <ng-container
+                            *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'text'">
+                            <div class="event_header_text_main_container">
+                                <div class="top_heading_text">
+                                    <div class="event-header-title page_title_text_wrapper heading-24"
+                                        [global_styles]="currentTemplateGlobalStyles" 
+                                        [content_styles]="$content_styles" 
+                                        [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="page_title_text_wrapper"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                        appGlobalStyles>
+                                        <div *ngIf="!empty(page_title_text); else default_page_title_text"
+                                            [innerHTML]="page_title_text">
+
+                                        </div>
+                                        <ng-template #default_page_title_text>
+                                            <div>EVENT APP</div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <ng-container
+                            *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'image'">
+                            <div class="event_header_image_main_container content_switch_container">
+                                <div class="event_header_group_image_content_container"
+                                    [global_styles]="currentTemplateGlobalStyles" 
+                                    [content_styles]="$content_styles" 
+                                    [mobile_content_styles]="$content_mobile_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="event_header_group_image_content_container" appGlobalStyles>
+                                    <div class="fullscreen-image-preview">
+                                        <div *ngIf="!empty(page_header_content_switch_image) ; else defaultContentSwitchImage"
+                                            [innerHTML]="page_header_content_switch_image">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <ng-container
+                            *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'video'">
+                            <div class="event_header_main_video_container content_switch_container">
+                                <div class="event_header_main_video_container_wrapper"
+                                    [global_styles]="currentTemplateGlobalStyles" 
+                                    [content_styles]="$content_styles" 
+                                    [mobile_content_styles]="$content_mobile_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="event_header_main_video_container_wrapper" appGlobalStyles>
+                                    <div
+                                        class="video_iframe_container page_header_video_preview fullscreen-video-preview">
+                                        <ng-container
+                                            *ngIf="!empty(page_header_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                            <iframe class="fullscreen-iframe" [src]="page_header_content_switch_video"
+                                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                mozallowfullscreen allowfullscreen></iframe>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <ng-container
+                            *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'carousel'">
+                            <div class="event_header_info_carousel_container content_switch_container"
+                                [global_styles]="currentTemplateGlobalStyles" 
+                                [content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="event_header_info_carousel_container" appGlobalStyles>
+                                <div class="content_container_general_carousel_wrapper">
+                                    <swiper-container swiperElement [config]="eventHeaderContentCarouselOptions"
+                                        init="false">
+                                        <swiper-slide
+                                            *ngFor="let slide of event_header_carousel_items; let index = index">
+                                            <div class="slide_item edit-element-link">
+                                                <ng-container *ngIf="slide.type == 'image'">
+                                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index"
+                                                        srcset="">
+                                                </ng-container>
+                                                <ng-container *ngIf="slide.type == 'video'">
+                                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl"
+                                                        frameborder="0" allow="autoplay; fullscreen;"
+                                                        webkitallowfullscreen mozallowfullscreen
+                                                        allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </swiper-slide>
+                                    </swiper-container>
+                                    <ng-container *ngIf="count(event_header_carousel_items) > 1">
+                                        <div class="carousel-nav-control event-header-carousel-next prev slick-arrow"
+                                            aria-label="Prev" role="button">
+                                            <img [src]="slide_previous_icon" alt="Prev" />
+                                        </div>
+                                        <div class="carousel-nav-control event-header-carousel-next next slick-arrow"
+                                            aria-label="Next" role="button">
+                                            <img [src]="slide_next_icon" alt="Next" />
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </section>
+
+            <section class="body_container_section" style="display:block;">
+                <div class="body_container " 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles" 
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="body_container"
+                    data-global_style_background="secondary_color" data-global_style_color="primary_color"
+                    appGlobalStyles>
+                    <div class="event-app-main-container">
+                        <!-- Event download title -->
+                        <div>
+                            <ng-container
+                                *ngIf="!empty(event_app_description_group_content_type) && event_app_description_group_content_type && strtolower(event_app_description_group_content_type) == 'text'">
+                                <div class="event_description_text_main_container">
+                                    <div class="event_info_text event-download-text top_download_inscription_container paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles" 
+                                        [content_styles]="$content_styles" 
+                                        [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="top_download_inscription_container"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        data-global_style_color="primary_color" appGlobalStyles>
+
+                                        <div *ngIf="!empty(top_download_inscription); else default_top_download_inscription"
+                                            [innerHTML]="top_download_inscription">
+
+                                        </div>
+                                        <ng-template #default_top_download_inscription>
+                                            <div>
+                                                Download the {{'{{app_name}}'}} App for your {{current_event_name}}
+                                                Event
+                                                information.
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(event_app_description_group_content_type) && event_app_description_group_content_type && strtolower(event_app_description_group_content_type) == 'image'">
+                                <div class="event_description_image_main_container">
+                                    <div class="event_description_image_content_container"
+                                        [global_styles]="currentTemplateGlobalStyles" 
+                                        [content_styles]="$content_styles" 
+                                        [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="event_description_image_content_container" appGlobalStyles>
+                                        <div class="fullscreen-image-preview">
+                                            <div *ngIf="!empty(event_description_image_content_html) ; else defaultContentSwitchImage"
+                                                [innerHTML]="event_description_image_content_html">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(event_app_description_group_content_type) && event_app_description_group_content_type && strtolower(event_app_description_group_content_type) == 'video'">
+                                <div class="event_description_main_video_container content_switch_container">
+                                    <div class="event_description_main_video_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles" 
+                                        [content_styles]="$content_styles" 
+                                        [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="event_description_main_video_container_wrapper"
+                                        appGlobalStyles>
+                                        <div
+                                            class="video_iframe_container event_app_description_video_preview fullscreen-video-preview">
+                                            <ng-container
+                                                *ngIf="!empty(event_header_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                <iframe class="fullscreen-iframe" [src]="event_header_switch_video"
+                                                    frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                    mozallowfullscreen allowfullscreen></iframe>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(event_app_description_group_content_type) && event_app_description_group_content_type && strtolower(event_app_description_group_content_type) == 'carousel'">
+                                <div class="event_description_carousel_main_container">
+                                    <div class="content_container_general_carousel_wrapper">
+                                        <div class="event_description_info_carousel_container general_carousel_container"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="event_description_info_carousel_container"
+                                            appGlobalStyles>
+                                            <swiper-container swiperElement
+                                                [config]="eventDescriptionContentCarouselOptions" init="false">
+                                                <swiper-slide
+                                                    *ngFor="let slide of event_app_description_carousel_items; let index = index">
+                                                    <div class="slide_item edit-element-link">
+                                                        <ng-container *ngIf="slide.type == 'image'">
+                                                            <img [src]="slide.link | useCloudfrontUrl" class="w-100"
+                                                                [alt]="'Slide ' + index" srcset="">
+                                                        </ng-container>
+                                                        <ng-container *ngIf="slide.type == 'video'">
+                                                            <iframe class="fullscreen-iframe"
+                                                                [src]="slide.link | safeUrl" frameborder="0"
+                                                                allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                                mozallowfullscreen allowfullscreen></iframe>
+                                                        </ng-container>
+                                                    </div>
+                                                </swiper-slide>
+                                            </swiper-container>
+                                            <ng-container *ngIf="count(event_app_description_carousel_items) > 1">
+                                                <div class="carousel-nav-control event-instructions-text-carousel-prev prev slick-arrow"
+                                                    aria-label="Prev" role="button">
+                                                    <img [src]="slide_previous_icon" alt="Prev" />
+                                                </div>
+                                                <div class="carousel-nav-control event-instructions-text-carousel-next next slick-arrow"
+                                                    aria-label="Next" role="button">
+                                                    <img [src]="slide_next_icon" alt="Next" />
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <!-- End of download title -->
+
+                            <!-- image placeholder -->
+                            <div>
+                                <ng-container
+                                    *ngIf="!empty(event_app_description_logo_group_content_type) && event_app_description_logo_group_content_type && strtolower(event_app_description_logo_group_content_type) == 'image'">
+                                    <div class="event_description_logo_image_main_container">
+                                        <div class="placeholder-image-box">
+                                            <div class="placeholder_image "
+                                                [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles'])) ? createObjectStyles($current_template_data['content_styles']['placeholder_image']) : ''">
+                                                <div *ngIf="!empty(event_app_logo); else default_event_app_logo"
+                                                    [innerHTML]="event_app_logo"></div>
+                                                <ng-template #default_event_app_logo>
+                                                    <div><img [src]="event_app_logo_url" alt="Event App"></div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_description_logo_group_content_type) && event_app_description_logo_group_content_type && strtolower(event_app_description_logo_group_content_type) == 'text'">
+                                    <div class="event_description_logo_text_main_container">
+                                        <div class="event_app_logo_text_container paragraph-16"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="event_app_logo_text_container" appGlobalStyles>
+                                            <div class="fullscreen-image-preview">
+                                                <div *ngIf="!empty(event_app_logo_text_html) ; else defaultContentSwitchImage"
+                                                    [innerHTML]="event_app_logo_text_html">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_description_logo_group_content_type) && event_app_description_logo_group_content_type && strtolower(event_app_description_logo_group_content_type) == 'video'">
+                                    <div class="event_description_logo_main_video_container content_switch_container">
+                                        <div class="event_description_logo_main_video_container_wrapper"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="event_description_logo_main_video_container_wrapper"
+                                            appGlobalStyles>
+                                            <div
+                                                class="video_iframe_container event_app_description_video_preview fullscreen-video-preview">
+                                                <ng-container
+                                                    *ngIf="!empty(event_header_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                    <iframe class="fullscreen-iframe" [src]="event_header_switch_video"
+                                                        frameborder="0" allow="autoplay; fullscreen;"
+                                                        webkitallowfullscreen mozallowfullscreen
+                                                        allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_description_logo_group_content_type) && event_app_description_logo_group_content_type && strtolower(event_app_description_logo_group_content_type) == 'carousel'">
+                                    <div class="event_description_logo_carousel_main_container mb-20">
+                                        <div class="content_container_general_carousel_wrapper">
+                                            <div class="event_description_logo_info_carousel_container general_carousel_container"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" 
+                                                [mobile_content_styles]="$content_mobile_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="event_description_logo_info_carousel_container"
+                                                appGlobalStyles>
+                                                <swiper-container swiperElement
+                                                    [config]="eventDescriptionLogoContentCarouselOptions" init="false">
+                                                    <swiper-slide
+                                                        *ngFor="let slide of event_app_description_logo_carousel_items; let index = index">
+                                                        <div class="slide_item edit-element-link">
+                                                            <ng-container *ngIf="slide.type == 'image'">
+                                                                <img [src]="slide.link | useCloudfrontUrl" class="w-100"
+                                                                    [alt]="'Slide ' + index" srcset="">
+                                                            </ng-container>
+                                                            <ng-container *ngIf="slide.type == 'video'">
+                                                                <iframe class="fullscreen-iframe"
+                                                                    [src]="slide.link | safeUrl" frameborder="0"
+                                                                    allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                                    mozallowfullscreen allowfullscreen></iframe>
+                                                            </ng-container>
+                                                        </div>
+                                                    </swiper-slide>
+                                                </swiper-container>
+                                                <ng-container
+                                                    *ngIf="count(event_app_description_logo_carousel_items) > 1">
+                                                    <div class="carousel-nav-control event-description-logo-carousel-prev prev slick-arrow"
+                                                        aria-label="Prev" role="button">
+                                                        <img [src]="slide_previous_icon" alt="Prev" />
+                                                    </div>
+                                                    <div class="carousel-nav-control event-description-logo-carousel-next next slick-arrow"
+                                                        aria-label="Next" role="button">
+                                                        <img [src]="slide_next_icon" alt="Next" />
+                                                    </div>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <!-- end of image placeholder -->
+
+                                <!-- app download buttons -->
+                                <div class="app-download-button-box">
+                                    <div class="app-download-button-container">
+                                        <div>
+                                            <div class="app-download-button event_app_store paragraph-16"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" 
+                                                [mobile_content_styles]="$content_mobile_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="event_app_store" appGlobalStyles>
+
+                                                <div *ngIf="!empty(event_app_store_logo); else default_event_app_store_logo"
+                                                    [innerHTML]="event_app_store_logo">
+
+                                                </div>
+                                                <ng-template #default_event_app_store_logo>
+                                                    <a href=""><img [src]="event_app_store_logo_url" alt=""></a>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="app-download-button event_play_store paragraph-16"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" 
+                                                [mobile_content_styles]="$content_mobile_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="event_play_store" appGlobalStyles>
+                                                <div *ngIf="!empty(event_play_store_logo); else default_event_play_store_logo"
+                                                    [innerHTML]="event_play_store_logo">
+
+                                                </div>
+                                                <ng-template #default_event_play_store_logo>
+                                                    <a href=""><img [src]="event_play_store_logo_url" alt=""></a>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end of app download buttons -->
+                            </div>
+
+                            <!-- instructions -->
+                            <div>
+                                <ng-container
+                                    *ngIf="!empty(event_app_info_group_content_type) && event_app_info_group_content_type && strtolower(event_app_info_group_content_type) == 'text'">
+                                    <div class="event_app_info_text_main_container">
+                                        <div class="event-app-info-text-container">
+                                            <div class="download_instructions_container paragraph-16"
+                                                [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" 
+                                                [mobile_content_styles]="$content_mobile_styles"
+                                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                                content_style_key="download_instructions_container"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                appGlobalStyles>
+                                                <div class="app-download-instructions">
+                                                    <div *ngIf="!empty(download_instructions); else default_download_instructions"
+                                                        [innerHTML]="download_instructions">
+
+                                                    </div>
+                                                    <ng-template #default_download_instructions>
+                                                        <p>
+                                                            <span>1. Click the link above to download the app on your
+                                                                mobile
+                                                                device</span><br>
+                                                            <span>2. Install and Open the {{'{{app_name}}'}}</span><br>
+                                                            <span>3. Enter your email address and click
+                                                                “continue”</span><br>
+                                                            <span>4. If you are in at least one active
+                                                                {{'{{app_name}}'}}
+                                                                you will be asked to sign in using your single-use
+                                                                access
+                                                                code for verification at this time.</span><br>
+                                                            <span>5. Once your login is authenticated click on the
+                                                                {{current_event_name}} event displayed in your active
+                                                                events. You will be directed to the homepage of the
+                                                                app.</span><br><br>
+                                                            <span>By opting out below you're choosing not to allow your
+                                                                teammates to recognize you.</span>
+                                                        </p>
+                                                    </ng-template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_info_group_content_type) && event_app_info_group_content_type && strtolower(event_app_info_group_content_type) == 'image'">
+                                    <div class="event_app_info_image_main_container content_switch_container">
+                                        <div class="event_app_body_group_image_content_container"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="event_app_body_group_image_content_container"
+                                            appGlobalStyles
+                                            [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['event_app_body_group_image_content_container'])) ? createObjectStyles($current_template_data['content_styles']['event_app_body_group_image_content_container']) : ''">
+                                            <div class="fullscreen-image-preview">
+                                                <div *ngIf="!empty(event_app_info_content_switch_image) ; else defaultContentSwitchImage"
+                                                    [innerHTML]="event_app_info_content_switch_image">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_info_group_content_type) && event_app_info_group_content_type && strtolower(event_app_info_group_content_type) == 'video'">
+                                    <div class="event_app_info_main_video_container content_switch_container">
+                                        <div class="event_app_info_main_video_container_wrapper"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="event_app_info_main_video_container_wrapper"
+                                            appGlobalStyles>
+                                            <div
+                                                class="video_iframe_container error_404_text_video_preview fullscreen-video-preview">
+                                                <ng-container
+                                                    *ngIf="!empty(event_app_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                    <iframe class="fullscreen-iframe"
+                                                        [src]="event_app_info_content_switch_video" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(event_app_info_group_content_type) && event_app_info_group_content_type && strtolower(event_app_info_group_content_type) == 'carousel'">
+                                    <div class="event_app_body_info_carousel_container content_switch_container"
+                                        [global_styles]="currentTemplateGlobalStyles" 
+                                        [content_styles]="$content_styles" 
+                                        [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="event_app_body_info_carousel_container" appGlobalStyles>
+                                        <div class="content_container_general_carousel_wrapper">
+                                            <swiper-container swiperElement [config]="eventBodyContentCarouselOptions"
+                                                init="false">
+                                                <swiper-slide
+                                                    *ngFor="let slide of event_app_body_carousel_items; let index = index">
+                                                    <div class="slide_item edit-element-link">
+                                                        <ng-container *ngIf="slide.type == 'image'">
+                                                            <img [src]="slide.link | useCloudfrontUrl" class="w-100"
+                                                                [alt]="'Slide ' + index" srcset="">
+                                                        </ng-container>
+                                                        <ng-container *ngIf="slide.type == 'video'">
+                                                            <iframe class="fullscreen-iframe"
+                                                                [src]="slide.link | safeUrl" frameborder="0"
+                                                                allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                                mozallowfullscreen allowfullscreen></iframe>
+                                                        </ng-container>
+                                                    </div>
+                                                </swiper-slide>
+                                            </swiper-container>
+                                            <ng-container *ngIf="count(event_app_body_carousel_items) > 1">
+                                                <div class="carousel-nav-control event-body-carousel-prev prev slick-arrow"
+                                                    aria-label="Prev" role="button">
+                                                    <img [src]="slide_previous_icon" alt="Prev" />
+                                                </div>
+                                                <div class="carousel-nav-control event-body-carousel-next next slick-arrow"
+                                                    aria-label="Next" role="button">
+                                                    <img [src]="slide_next_icon" alt="Next" />
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+
+                            </div>
+                            <!-- end of instructions -->
+
+                            <!-- opt-out button -->
+                            <div class="app-opt-out-button-container">
+                                <div class=" event_opt_out_button "
+                                    [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles'])) ? createObjectStyles($current_template_data['content_styles']['event_opt_out_button']) : ''">
+                                    <div>
+                                        <button class="app-opt-out-button edit-element-link paragraph-16" type="button"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [mobile_content_styles]="$content_mobile_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="cta_button" data-global_style_color="secondary_color"
+                                            data-global_style_background="accent_color_2"
+                                            data-global_style_border_color="accent_color_2"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                            appGlobalStyles>OPT-OUT</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end of opt-out button -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

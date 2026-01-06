@@ -1,0 +1,36 @@
+.registration_section_container .accordion-content {
+   padding-top: 48px;
+   padding-bottom: 48px;
+}
+
+.registration_section_container .accordion .accordion__item .accordion__header {
+    background: #313136;
+    height: 48px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    cursor: pointer !important;
+}
+
+.guest-name {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.remove-control {
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.remove-control svg {
+    width: 21px;
+}
+
+.plus-minus-icon {
+    margin-right: 24px;
+}

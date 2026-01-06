@@ -1,0 +1,31 @@
+<div id="bse_set_up_two_factor_step_one_popup">
+    <div class="new-for-tags access_code">
+
+        <button type="button" class="close-modal close close-button" (click)="activeModal.dismiss('Cross click')">X</button>
+
+        <form id="two_factor_user_form" class="two_factor_user_form">
+            <div class="modal-form-entry">
+                <label class="access-label">Access Code*</label>
+                <input class="top" type="text" placeholder="Access Code">
+            </div>
+            <div class="modal-form-entry">
+                <label class="phone-label">Phone Number</label>
+                <p class="label-sub">(This will be used to reset your access on your authenticator app if you ever lose it)</p>
+                <input class="phone-input" type="text" placeholder="">
+            </div>
+
+            <p>
+                <a href="#" class="request_new_access_code_link">Request a new access code</a>
+            </p>
+
+            <div class="modal_submit">
+                <p>Required fields*</p>
+
+                <button type="button" class="access_code_submit_button_wrapper">
+                    SUBMIT
+                </button>
+            </div>
+        </form>
+        <br/>
+    </div>
+</div>

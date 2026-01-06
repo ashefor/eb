@@ -1,0 +1,157 @@
+<ng-container *ngIf="speaker">
+    <ng-container *ngIf="display_place == 'speakers'; else showHomeDisplayType">
+        <div class="speakers-item-wrapper">
+            <div class="speakers_img_box" 
+            [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" 
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" 
+                content_style_key="speakers_img_box"
+                appGlobalStyles>
+                <img [src]="speaker_avatar" [alt]="speaker_first_name" srcset="">
+            </div>
+            <ng-container *ngIf="speaker_first_name || speaker_last_name ">
+                <div class="speakers-item-name">
+                    <ng-container *ngIf="speaker_first_name">
+                        <div class="speaker-first-name-wrapper">
+                            <div class="speaker_name_wrapper paragraph-16">
+                                <div class="speakers_name" [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="speakers_name" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                    appGlobalStyles>
+                                    {{speaker_first_name}}
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="speaker_last_name">
+                        <div class="speaker-last-name-wrapper">
+                            <div class="speaker_name_wrapper paragraph-16">
+                                <div class="speakers_name" [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="speakers_name" data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                    appGlobalStyles>
+                                    {{speaker_last_name}}
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="speaker_title">
+                <div class="speakers-title-container">
+                    <div class="speakers_item_title paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="speakers_item_title" data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                        <div>
+                            {{speaker_title}}
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="speaker_company">
+                <div class="speakers-title-container">
+                    <div class="speakers_item_company paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="speakers_item_company" data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                        <div>{{speaker_company}}</div>
+                    </div>
+                </div>
+            </ng-container>
+            <div class="speaker-bio-container" *ngIf="(speaker && speaker.bio && !empty(speaker.bio))">
+                <div class="read_bio_container paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="read_bio_container"
+                    data-global_style_color="accent_color_2" appGlobalStyles>
+                    <a (click)="readBio(speaker)" class="read_bio_link edit-element-link"
+                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="read_bio_link"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                        appGlobalStyles>Read
+                        Bio</a>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-template #showHomeDisplayType>
+        <div class="speaker_avatar_wrapper">
+            <div class="speaker_avatar_container" [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="speaker_avatar_container" appGlobalStyles>
+                <img [src]="speaker_avatar" [alt]="speaker_first_name" srcset="">
+            </div>
+        </div>
+        <ng-container *ngIf="speaker_first_name || speaker_last_name ">
+            <div class="name_fields_container">
+                <ng-container *ngIf="speaker_first_name">
+                    <div class="speaker_first_name_wrapper paragraph-16">
+                        <div class="speakers_name speaker_first_name_container"
+                            [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="speakers_name" data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                            appGlobalStyles>
+                            {{speaker_first_name}}
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-container>
+                    <div class="speaker_last_name_wrapper paragraph-16">
+                        <div class="speakers_name speaker_last_name_container"
+                            [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="speakers_name" data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                            appGlobalStyles>
+                            {{speaker_last_name}}
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="speaker_title">
+            <div class="speaker_title_wrapper paragraph-16">
+                <div class="speaker_title_container" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="speaker_title"
+                    data-global_style_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                    {{speaker_title}}
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="speaker_company">
+            <div class="speaker_company_wrapper paragraph-16">
+                <div class="speaker_company_container edit-element-link" [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="speaker_company"
+                    data-global_style_color="primary_color" appGlobalStyles>
+                    {{speaker_company}}
+                </div>
+            </div>
+        </ng-container>
+        <div class="speaker_bio_link_wrapper">
+            <div class="speaker_bio_link_container paragraph-16" [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="speaker_bio_link"
+                appGlobalStyles>
+                <div (click)="readBio(speaker)" class="edit-element-link">Read Bio</div>
+            </div>
+        </div>
+    </ng-template>
+</ng-container>

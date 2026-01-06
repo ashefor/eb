@@ -1,0 +1,31 @@
+<ng-container *ngIf="scrollState$ | async as state">
+  <button
+    [class.fade-in]="state.isVisible"
+    class="scroll-progress-button"
+    (click)="onButtonClick()"
+    aria-label="Scroll to top"
+    [title]="'Scroll Progress: ' + state.progress + '%'"
+  >
+    <svg viewBox="0 0 100 100" class="progress-ring">
+      <circle
+        class="progress-ring__track"
+        cx="50"
+        cy="50"
+        r="45"
+        fill="transparent"
+      ></circle>
+      <circle
+        class="progress-ring__progress"
+        cx="50"
+        cy="50"
+        r="45"
+        fill="transparent"
+        [style.strokeDashoffset]="getStrokeDashoffset(state.progress)"
+      ></circle>
+    </svg>
+
+    <span class="button-content">
+      <div class="up-arrow"></div>
+    </span>
+  </button>
+</ng-container>

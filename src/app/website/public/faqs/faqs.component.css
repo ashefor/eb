@@ -1,0 +1,33 @@
+.faq-section {
+  padding: 72px 0;
+  background-color: #313136;
+}
+.faq-section .faq-heading {
+  text-align: start;
+  text-align: left;
+}
+.faq-section .faq-art {
+  width: 100%;
+  max-width: 245px;
+  margin-top: 50px;
+}
+.faq-section .accordion-title {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: calc(24px - 1rem);
+  padding-right: calc(24px - 1rem);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+.faq-section .accordion-content {
+  padding: 20px 24px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 300;
+  color: #fff;
+  margin: 0;
+  min-height: 200px;
+}

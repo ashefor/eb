@@ -1,0 +1,294 @@
+<ng-template #defaultContentSwitchImage>
+    <div *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+        [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+        src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+        alt="default video thumbnail">
+</ng-template>
+
+<div class="elliptical_blast_template error_404_page" data-bse-template-body="">
+    <div class="error_404_main_container">
+        <div style="display: block;">
+            <div class="error_404_container_wrapper"
+                appAutoAdjustBackground
+                [style]="!empty($body_styles) ? $body_styles : ''"
+                [data-uploaded_image_width]="!empty($body_background_uploaded_image_width) ? $body_background_uploaded_image_width : 0"
+                [data-uploaded_image_height]="!empty($body_background_uploaded_image_height) ? $body_background_uploaded_image_height : 0"
+                [data-background_type]="!empty($body_background_type) ? $body_background_type : ''"
+                data-image_background_selector=".error_404_container_wrapper"
+            >
+                <div class="error_404_container_inner">
+                    <app-event-name-and-logo></app-event-name-and-logo>
+                    <div><br /> <br /></div>
+                    <div class="error_404_wrapper">
+                        <div class="error_header_wrapper "
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="error_header_wrapper"
+                        data-global_style_color="primary_color"
+                        appGlobalStyles>
+                            <ng-container
+                                *ngIf="!empty(error_404_heading_group_content_type) && error_404_heading_group_content_type && strtolower(error_404_heading_group_content_type) == 'text'">
+                                <div class="error_404_heading_text_main_container heading-24" style="text-align:center;">
+                                    <div class="error_404_page_header"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles" 
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="error_header_text"
+                                    data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                                    appGlobalStyles>
+
+                                    <div *ngIf="!empty(error_header_text); else default_error_header_text"
+                                        [innerHTML]="error_header_text">
+                                    </div>
+                                    <ng-template #default_error_header_text>
+                                        <div>Oops</div>
+                                    </ng-template>
+                                </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(error_404_heading_group_content_type) && error_404_heading_group_content_type && strtolower(error_404_heading_group_content_type) == 'image'">
+                                <div class="error_404_heading_image_main_container content_switch_container">
+                                    <div>
+                                        <div class="error_404_heading_image_content_container"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="error_404_heading_image_content_container"
+                                            appGlobalStyles>
+                                            <div class="fullscreen-image-preview">
+                                                <div *ngIf="!empty(error_404_heading_content_switch_image) ; else defaultContentSwitchImage"
+                                                    [innerHTML]="error_404_heading_content_switch_image">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(error_404_heading_group_content_type) && error_404_heading_group_content_type && strtolower(error_404_heading_group_content_type) == 'video'">
+                                <div class="error_404_heading_main_video_container content_switch_container">
+                                    <div class="error_404_heading_content_switch_video"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles" 
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="error_404_heading_content_switch_video"
+                                            appGlobalStyles>
+                                            <div
+                                                class="video_iframe_container error_404_heading_content_video_preview fullscreen-video-preview">
+                                                <ng-container
+                                                    *ngIf="!empty(error_404_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                    <iframe class="fullscreen-iframe"
+                                                        [src]="error_404_heading_content_switch_video" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(error_404_heading_group_content_type) && error_404_heading_group_content_type == 'carousel'">
+                                <div class="error_404_heading_carousel_main_container">
+                                    <div class="content_container_general_carousel_wrapper">
+                                        <div class="error_404_heading_main_carouse_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" 
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="error_404_heading_main_carouse_container_wrapper"
+                                        appGlobalStyles>
+                                        <div class="">
+                                            <swiper-container swiperElement [config]="headingCarouselConfig"
+                                            init="false">
+                                            <swiper-slide
+                                                *ngFor="let slide of error_404_heading_content_switch_carousel_items | keyvalue; let index = index">
+                                                <div class="slide_item edit-element-link">
+                                                    <ng-container *ngIf="slide.value.type == 'image'">
+                                                        <img [src]="slide.value.link | useCloudfrontUrl" class="w-100"
+                                                        [alt]="'Slide ' + index" srcset="">
+                                                    </ng-container>
+                                                    <ng-container *ngIf="slide.value.type == 'video'">
+                                                        <iframe class="fullscreen-iframe"
+                                                        [src]="slide.value.link | safeUrl" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                    </ng-container>
+                                                </div>
+                                            </swiper-slide>
+                                        </swiper-container>
+                                        <ng-container
+                                            *ngIf="count(error_404_heading_content_switch_carousel_items) > 1">
+                                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next"
+                                                role="button">
+                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                            </div>
+                                            <div class="carousel-nav-control next slick-arrow" aria-label="Next"
+                                                role="button">
+                                                <img [src]="slide_next_icon" alt="Prev" />
+                                            </div>
+                                        </ng-container>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+
+                        <div class="error_response_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" 
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="error_response_wrapper"
+                        appGlobalStyles>
+                            <ng-container
+                                *ngIf="!empty(error_404_text_group_content_type) && error_404_text_group_content_type && strtolower(error_404_text_group_content_type) == 'text'">
+                                <div class="error_404_text_text_main_container" style="text-align:center;">
+                                    <div class="error_response_text"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles" 
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="error_response_text"
+                                    appGlobalStyles>
+                                        <div class="error_404_body_text paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" 
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="error_404_body_text"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>
+                                            <div *ngIf="!empty(error_response_text); else default_error_response_text"
+                                                [innerHTML]="error_response_text">
+                                            </div>
+                                            <ng-template #default_error_response_text>
+                                                <div>
+                                                    We could not find the page you were looking for.
+                                                    <br />
+                                                    <br />
+                                                    Go to <a class="error_404_link" href="/">Homepage</a>.
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(error_404_text_group_content_type) && error_404_text_group_content_type && strtolower(error_404_text_group_content_type) == 'image'">
+                                <div class="error_404_text_image_main_container content_switch_container">
+                                    <div>
+                                        <div class="error_404_text_image_content_container"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" 
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="error_404_text_image_content_container"
+                                        appGlobalStyles>
+                                            <div class="fullscreen-image-preview">
+                                                <div *ngIf="!empty(error_404_text_content_switch_image) ; else defaultContentSwitchImage"
+                                                    [innerHTML]="error_404_text_content_switch_image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="!empty(error_404_text_group_content_type) && error_404_text_group_content_type && strtolower(error_404_text_group_content_type) == 'video'">
+                                <div class="error_404_text_main_video_container content_switch_container">
+                                    <div class="">
+                                        <div class="error_404_text_main_video_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" 
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="error_404_text_main_video_container_wrapper"
+                                        appGlobalStyles>
+                                            <div
+                                                class="video_iframe_container error_404_text_video_preview fullscreen-video-preview">
+                                                <ng-container
+                                                    *ngIf="!empty(error_404_text_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                    <iframe class="fullscreen-iframe"
+                                                        [src]="error_404_text_content_switch_video" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <ng-container
+                            *ngIf="!empty(error_404_text_group_content_type) && error_404_text_group_content_type && strtolower(error_404_text_group_content_type) == 'carousel'">
+                                <div class="error_404_text_carousel_main_container">
+                                    <div class="content_container_general_carousel_wrapper">
+                                        <div class="error_404_text_main_carouse_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" 
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="error_404_text_main_carouse_container_wrapper"
+                                        appGlobalStyles>
+                                        <div class="">
+                                            <swiper-container swiperElement [config]="textContentCarouselConfig"
+                                            init="false">
+                                            <swiper-slide
+                                                *ngFor="let slide of error_404_text_content_switch_carousel_items | keyvalue; let index = index">
+                                                <div class="slide_item edit-element-link">
+                                                    <ng-container *ngIf="slide.value.type == 'image'">
+                                                        <img [src]="slide.value.link | useCloudfrontUrl" class="w-100"
+                                                        [alt]="'Slide ' + index" srcset="">
+                                                    </ng-container>
+                                                    <ng-container *ngIf="slide.value.type == 'video'">
+                                                        <iframe class="fullscreen-iframe"
+                                                        [src]="slide.value.link | safeUrl" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                    </ng-container>
+                                                </div>
+                                            </swiper-slide>
+                                        </swiper-container>
+                                        <ng-container
+                                            *ngIf="count(error_404_text_content_switch_carousel_items) > 1">
+                                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next"
+                                                role="button">
+                                                <img [src]="slide_previous_icon" alt="Prev" />
+                                            </div>
+                                            <div class="carousel-nav-control next slick-arrow" aria-label="Next"
+                                                role="button">
+                                                <img [src]="slide_next_icon" alt="Prev" />
+                                            </div>
+                                        </ng-container>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

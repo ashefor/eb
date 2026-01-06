@@ -1,0 +1,363 @@
+<ng-template #defaultContentSwitchImage>
+  <div
+    *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+    [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+  </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+<div class="">
+  <app-inline-spinner *ngIf="isLoadingForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+  <div class="registration_main_content reg">
+    <form id="activitiesForm" #activitiesForm>
+      <input type="hidden" name="main_attendee_id" value="{{ main_attendee_id }}" />
+      <div class="personal-information registration_section_container">
+        <div class="activities_text_container" [global_styles]="currentTemplateGlobalStyles"
+          [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="activities_text_container"
+          appGlobalStyles>
+          <ng-container
+            *ngIf="!empty(activities_group_content_type) && activities_group_content_type && strtolower(activities_group_content_type) == 'text'">
+            <div class="activities_text_main_container">
+              <div class="heading-title" data-output_input_element="activities_heading_text"
+                [global_styles]="currentTemplateGlobalStyles" 
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" 
+                content_style_key="activities_heading_text"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')" 
+                appGlobalStyles>
+                <div *ngIf="!empty(activities_heading_text); else default_activities_heading_text"
+                  [innerHTML]="activities_heading_text">
+                </div>
+                <ng-template #default_activities_heading_text>
+                  <div class="heading-20"
+                    [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                    ACTIVITIES/MEETINGS</div>
+                </ng-template>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(activities_group_content_type) && activities_group_content_type && strtolower(activities_group_content_type) == 'image'">
+            <div class="activities_image_main_container content_switch_container">
+              <div class="activities_image_content_container" [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="activities_image_content_container" appGlobalStyles>
+                <div class="fullscreen-image-preview">
+                  <div *ngIf="!empty(activities_content_switch_image); else defaultContentSwitchImage"
+                    [innerHTML]="activities_content_switch_image">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(activities_group_content_type) && activities_group_content_type && strtolower(activities_group_content_type) == 'video'">
+            <div class="activities_main_video_container content_switch_container">
+              <div class="activities_main_video_container_wrapper" 
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" 
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="activities_main_video_container_wrapper" 
+                appGlobalStyles>
+                <div class="video_iframe_container accommodation_text_video_preview fullscreen-video-preview">
+                  <ng-container
+                    *ngIf="!empty(activities_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                    <iframe class="fullscreen-iframe" [src]="activities_content_switch_video" frameborder="0"
+                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="!empty(activities_group_content_type) && activities_group_content_type && strtolower(activities_group_content_type) == 'carousel'">
+            <div class="activities_carousel_main_container content_switch_container">
+              <div class="content_container_general_carousel_wrapper">
+                <swiper-container swiperElement [config]="activitiesInfoHeaderCarouselOptions" init="false">
+                  <swiper-slide *ngFor="let slide of activities_info_header_carousel_items; let index = index">
+                    <div class="slide_item edit-element-link">
+                      <ng-container *ngIf="slide.type == 'image'">
+                        <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                      </ng-container>
+                      <ng-container *ngIf="slide.type == 'video'">
+                        <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                      </ng-container>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+                <ng-container *ngIf="count(activities_info_header_carousel_items) > 1">
+                  <div class="carousel-nav-control activities_info_header_carousel_prev prev slick-arrow paragraph-16"
+                    aria-label="Prev" role="button">
+                    <img [src]="slide_previous_icon" alt="Prev" />
+                  </div>
+                  <div class="carousel-nav-control activities_info_header_carousel_next next slick-arrow paragraph-16"
+                    aria-label="Next" role="button">
+                    <img [src]="slide_next_icon" alt="Next" />
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="activities_sub_text_wrapper">
+          <div class="activities_sub_text_container" 
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" 
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="activities_sub_text_container" 
+            appGlobalStyles>
+            <ng-container
+              *ngIf="!empty(activities_top_sub_content_media_group_type_field) && activities_top_sub_content_media_group_type_field && strtolower(activities_top_sub_content_media_group_type_field) == 'text'">
+              <div class="paragraph-16"
+                [global_styles]="currentTemplateGlobalStyles" 
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" 
+                content_style_key="activities_sub_text"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                <div *ngIf="!empty(activities_sub_text); else default_activities_sub_text"
+                  [innerHTML]="activities_sub_text">
+                </div>
+                <ng-template #default_activities_sub_text>
+                  <div>Please build your personalized meetings agenda by registering for activities below.
+                  </div>
+                </ng-template>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="!empty(activities_top_sub_content_media_group_type_field) && activities_top_sub_content_media_group_type_field && strtolower(activities_top_sub_content_media_group_type_field) == 'image'">
+              <div class="content_switch_container">
+                <div class="fullscreen-image-preview">
+                  <div *ngIf="!empty(activities_top_sub_content_switch_image); else defaultContentSwitchImage"
+                    [innerHTML]="activities_top_sub_content_switch_image">
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="!empty(activities_top_sub_content_media_group_type_field) && activities_top_sub_content_media_group_type_field && strtolower(activities_top_sub_content_media_group_type_field) == 'video'">
+              <div class="content_switch_container">
+                <div class="video_iframe_container fullscreen-video-preview">
+                  <ng-container
+                    *ngIf="!empty(activities_top_sub_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                    <iframe class="fullscreen-iframe" [src]="activities_top_sub_content_switch_video" frameborder="0"
+                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="!empty(activities_top_sub_content_media_group_type_field) && activities_top_sub_content_media_group_type_field && strtolower(activities_top_sub_content_media_group_type_field) == 'carousel'">
+              <div class="content_switch_container">
+                <div class="content_container_general_carousel_wrapper">
+                  <swiper-container swiperElement [config]="activitiesTopSubCarouselOptions" init="false">
+                    <swiper-slide
+                      *ngFor="let slide of activities_top_sub_content_switch_carousel_items; let index = index">
+                      <div class="slide_item edit-element-link">
+                        <ng-container *ngIf="slide.type == 'image'">
+                          <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                        </ng-container>
+                        <ng-container *ngIf="slide.type == 'video'">
+                          <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </swiper-slide>
+                  </swiper-container>
+                  <ng-container *ngIf="count(activities_top_sub_content_switch_carousel_items) > 1">
+                    <div class="carousel-nav-control activities_top_sub_carousel_prev prev slick-arrow paragraph-16"
+                      aria-label="Prev" role="button">
+                      <img [src]="slide_previous_icon" alt="Prev" />
+                    </div>
+                    <div class="carousel-nav-control activities_top_sub_carousel_next next slick-arrow paragraph-16"
+                      aria-label="Next" role="button">
+                      <img [src]="slide_next_icon" alt="Next" />
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="information registration_form_fields_container paragraph-16">
+          <ng-container
+            *ngIf="!empty(agendas) && !empty(grouped_activities_by_date) && !empty(grouped_activities_by_date_and_categories)">
+            <div class="activities_heading_button_containers">
+              <div class="carousel-content-1 slick-carousel activity-date-carousel" style="display: flex;"
+                id="activity_date_carousel">
+                <app-activities-date-header
+                  *ngFor="let daily_grouped_activities of grouped_activities_by_date | keyvalue; let date_group_count = index; let isFirst = first"
+                  [dailyGroupedActivities]="daily_grouped_activities" [dateGroupCount]="date_group_count"
+                  [isFirst]="isFirst" style="width: fit-content; min-width: fit-content;">
+                </app-activities-date-header>
+              </div>
+              <div class="nav-container">
+                <div class="carousel-nav nav-left"
+                  data-style_output_field_name="content_styles[agenda_header_carousel_nav]" data-background=""
+                  data-border="" data-color="" data-text-align="" [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="agenda_header_carousel_nav" data-global_style_background="accent_color_1"
+                  data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles
+                  (click)="scrollDates('left')">
+                  <div class="ion-chevron-left carousel-arrow-icon-left">
+                    <i class="fa-solid fa-angle-left carousel-arrow-icon-left"></i>
+                  </div>
+                </div>
+                <div class="carousel-nav nav-right"
+                  data-style_output_field_name="content_styles[agenda_header_carousel_nav]" data-background=""
+                  data-border="" data-color="" data-text-align="" [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="agenda_header_carousel_nav" data-global_style_background="accent_color_1"
+                  data-global_style_border_color="primary_color" data-global_style_color="primary_color" appGlobalStyles
+                  (click)="scrollDates('right')">
+                  <div class="ion-chevron-right carousel-arrow-icon-right">
+                    <i class="fa-solid fa-angle-right carousel-arrow-icon-right"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="activities_wrapper">
+              <app-activities-date-category
+                *ngFor="let daily_grouped_activities of grouped_activities_by_date_and_categories | keyvalue; let isFirst = first"
+                [dailyGroupedActivities]="daily_grouped_activities" [attendeeData]="attendee_data" [isFirst]="isFirst"
+                style="width: 100%;">
+              </app-activities-date-category>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="registration_section_container">
+
+        <div class="required-guide-wrapper">
+          <div class="required_text_wrapper" data-style_output_field_name="content_styles[required_text_wrapper]"
+            [global_styles]="currentTemplateGlobalStyles" 
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated" 
+            content_style_key="required_text_wrapper"
+            appGlobalStyles>
+            <div *ngIf="!empty(required_text); else default_required_text" [innerHTML]="required_text">
+            </div>
+            <ng-template #default_required_text>
+              <div>
+                <p class="required-guide paragraph-16" 
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles" 
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated" 
+                  content_style_key="label"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')" appGlobalStyles>
+                  Required fields<span class="required-star">*</span>
+                </p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+
+        <div class="continue-buttons">
+
+          <div class="back_button_container" data-style_output_field_name="content_styles[back_button_container]"
+            [global_styles]="currentTemplateGlobalStyles" 
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated" 
+            content_style_key="back_button_container"
+            appGlobalStyles>
+            <button type="button" class="back button paragraph-16" data-style_output_field_name="content_styles[back_button]"
+              data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+              data-background="" data-border="" data-color="" data-font-size="" data-font-family="" data-font-weight=""
+              data-text-align="" 
+              [global_styles]="currentTemplateGlobalStyles" 
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated" 
+              content_style_key="back_button"
+              data-global_style_background="secondary_color" 
+              data-global_style_border_color="secondary_color"
+              data-global_style_color="primary_color"
+              [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles
+              (click)="handleActivitiesFormSubmission('back')"><i class="fa fa-angle-double-left"></i>
+              Back</button>
+          </div>
+
+          <ng-container *ngIf="save_and_complete_enabled">
+            <div class="save_and_complete_later_button_wrapper"
+              data-style_output_field_name="content_styles[save_and_complete_later_button_wrapper]"
+              [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="save_and_complete_later_button_wrapper" appGlobalStyles>
+              <button type="submit" class="save button paragraph-16" data-style_output_field_name="content_styles[save_button]"
+                data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                data-background="" data-border="" data-color="" data-font-size="" data-font-family=""
+                data-font-weight="" data-text-align="" 
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" 
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" 
+                content_style_key="save_button"
+                data-global_style_background="secondary_color" 
+                data-global_style_border_color="accent_color_2"
+                data-global_style_color="accent_color_2"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles
+                (click)="handleActivitiesFormSubmission('save_and_complete_later')">Save And Complete
+                Later</button>
+            </div>
+          </ng-container>
+
+          <div class="continue_button_wrapper" data-style_output_field_name="content_styles[continue_button_wrapper]"
+            [global_styles]="currentTemplateGlobalStyles" 
+            [content_styles]="$content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated" 
+            content_style_key="continue_button_wrapper"
+            appGlobalStyles>
+            <button type="submit" class="continue button selected paragraph-16"
+              data-style_output_field_name="content_styles[continue_button]"
+              data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+              data-background="" data-border="" data-color="" data-font-size="" data-font-family="" data-font-weight=""
+              data-text-align="" 
+              [global_styles]="currentTemplateGlobalStyles" 
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated" 
+              content_style_key="continue_button"
+              data-global_style_background="accent_color_2" 
+              data-global_style_border_color="accent_color_2"
+              data-global_style_color="secondary_color"
+              [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles
+              (click)="handleActivitiesFormSubmission('submit')">
+              {{has_next_page ? 'Continue': 'Submit'}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

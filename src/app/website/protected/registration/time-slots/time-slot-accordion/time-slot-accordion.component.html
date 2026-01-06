@@ -1,0 +1,462 @@
+<div class="time-slot-accordion-group" [class]="(empty(tab_date) ? '' : ('date-group-' + tab_date))">
+    <div class="time-slot-accordion-header" (click)="toggleAccordion()">
+        <div class="time_slot_accordion_title_wrapper" [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="time_slot_accordion_title_wrapper" appGlobalStyles>
+            <div class="time-slot-accordion-title-text accordion_title_text"
+                [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                content_style_key="accordion_title_text" data-global_style_color="primary_color" appGlobalStyles>
+                {{tab_date | date:'EEEE, MMMM dd'}}
+            </div>
+        </div>
+        <div class="time-slot-accordion-icon" [class]="open ? 'open' : 'closed'">
+            <span class="accordion-toggle-icon" [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="accordion-toggle-icon"
+                appGlobalStyles>
+                <!-- <img src="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/toggle-up-icon.png"
+								class="accordion-icon" /> -->
+                <i class="fa fa-angle-up"></i>
+            </span>
+        </div>
+    </div>
+
+    <div class="time-slot-accordion-body-wrapper" style="display: block;" [@accordionState]="open ? 'open' : 'closed'">
+        <div class="time-slot-accordion-body accordion_body" [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="accordion_body"
+            data-global_style_color="primary_color" data-global_style_background="secondary_color" appGlobalStyles>
+            <div class="time-slot-date-container">
+                <div class="form-group">
+                    <label class="form-label time_slot_label" [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="label"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                        Start Date
+                    </label>
+                    <span class="form-field time-slot-date-label disabled-date"
+                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="time_slot_date_label" data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                        {{tab_date}}
+                    </span>
+
+                </div>
+            </div>
+
+            <div>
+                <div class="time-slot-interval-fields-container">
+                     <ng-container *ngIf="existingPreviewSlots.length > 0">
+                        <div class="existing-time-slot-table-holder" style="width: 100%;">
+                            <table class="existing-time-slot-table">
+                                <tr>
+                                    <th class="item-col">
+                                        <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                            appGlobalStyles>
+                                            Start Time*
+                                        </div>
+                                    </th>
+                                    <th class="item-col">
+                                        <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                            appGlobalStyles>
+                                            End Time*
+                                        </div>
+                                    </th>
+                                    <th class="item-col">
+                                        <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                            appGlobalStyles>
+                                            Capacity*
+                                        </div>
+                                    </th>
+                                    <th>
+                
+                                    </th>
+                                </tr>
+                                <ng-container *ngFor="let slot of existingPreviewSlots; let i = index">
+                                    <tr class="time-slots-table-row-item">
+                                        <td>
+                                            <div class="item-col">
+                                                <div class="slot-text-content existing-time-slot-text-content"
+                                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content"
+                                                    data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                    appGlobalStyles>
+                                                    {{slot.start_time}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="item-col">
+                                                <div class="slot-text-content existing-time-slot-text-content"
+                                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content"
+                                                    data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                    appGlobalStyles>
+                                                    {{slot.end_time}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="item-col">
+                                                <div class="slot-text-content existing-time-slot-text-content"
+                                                    [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content"
+                                                    data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color"
+                                                    data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                                    appGlobalStyles>
+                                                    {{slot.capacity}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="item-col">
+                                                <div>
+                                                    <button (click)="removeTimeSlot(slot._id)" class="time-slot-delete-button"
+                                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                                        content_style_key="time_slot_delete_button"
+                                                        data-global_style_color="primary_color"
+                                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                                        appGlobalStyles type="button">
+                                                        <!-- <i class="fa fa-trash"></i> -->
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                            viewBox="0 0 18 18">
+                                                            <path id="Path_103798" data-name="Path 103798"
+                                                                d="M15.5,5.6H20V7.4H18.2V19.1a.9.9,0,0,1-.9.9H4.7a.9.9,0,0,1-.9-.9V7.4H2V5.6H6.5V2.9A.9.9,0,0,1,7.4,2h7.2a.9.9,0,0,1,.9.9Zm.9,1.8H5.6V18.2H16.4ZM8.3,10.1h1.8v5.4H8.3Zm3.6,0h1.8v5.4H11.9ZM8.3,3.8V5.6h5.4V3.8Z"
+                                                                transform="translate(-2 -2)" fill="currentColor" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                
+                                </ng-container>
+                            </table>
+                        </div>
+                        <!-- <div *ngFor="let slot of existingPreviewSlots; let i = index" class="existing-time-slot-field-group">
+                                        <div class="item-col">
+                                            <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="existing_time_slot_label"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                                                Start Time*
+                                            </div>
+                                            <div>
+                                                <div class="slot-text-content existing-time-slot-text-content" [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content" data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                                    {{slot.start_time}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="item-col">
+                                            <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="existing_time_slot_label"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                                                End Time*
+                                            </div>
+                                            <div>
+                                                <div class="slot-text-content existing-time-slot-text-content" [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content" data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                                    {{slot.end_time}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="item-col">
+                                            <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="existing_time_slot_label"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                                                Time Intervals*
+                                            </div>
+                                            <div>
+                                                <div class="slot-text-content existing-time-slot-text-content" [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content" data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                                    {{slot.interval}}m
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="item-col">
+                                            <div class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="existing_time_slot_label"
+                                                data-global_style_color="primary_color"
+                                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                                                Capacity*
+                                            </div>
+                                            <div>
+                                                <div class="slot-text-content existing-time-slot-text-content" [global_styles]="currentTemplateGlobalStyles"
+                                                    [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                                    content_style_key="existing_time_slot_text_content" data-global_style_background="accent_color_1"
+                                                    data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                                    {{slot.capacity}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                
+                        <ng-container *ngFor="let slot of existingPreviewSlots; let i = index">
+                            <div class="mobile-existing-time-slot-holder" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="existing_time_slot_text_content" data-global_style_background="accent_color_1"
+                                data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                
+                                <div class="mobile-existing-time-slot-row mobile-existing-time-slot-header-row"
+                                    (click)="toggleMobileSlotPreview(i)">
+                                    <div class="slot-item">
+                                        <span class="slot-item-title">
+                                            Start Time
+                                        </span>
+                                        <span>
+                                            {{slot.start_time}}
+                                        </span>
+                                    </div>
+                
+                                    <div class="slot-item">
+                                        <div class="slot-item-header">
+                                            <span class="slot-item-title">
+                                                End Time
+                                            </span>
+                                            <div class="time-slot-accordion-icon"
+                                                [class]="selectedAccordionIndex === i ? 'open' : 'closed'">
+                                                <span class="accordion-toggle-icon" style="border: 1px solid transparent">
+                                                    <i class="fa fa-angle-up"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <span>
+                                            {{slot.start_time}}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div [@accordionState]="selectedAccordionIndex === i ? 'open' : 'closed'">
+                                    <div class="mobile-existing-time-slot-body">
+                                        <div class="slot-item">
+                                            <div>
+                                                Capacity
+                                            </div>
+                                            <div>
+                                                {{slot.capacity}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                
+                    <div [formGroup]="timeSlotForm" style="width: 100%;">
+                        <div formArrayName="slots">
+                            <div *ngFor="let slot of slots.controls; let i = index" [formGroupName]="i" class="time-slot-field-group">
+                                <div class="form-group time-slot-field">
+                                    <label class="form-label time_slot_label" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="label"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>Start Time*</label>
+                
+                                    <input formControlName="start_time" class="form-field time_slot_field time-field start-time-field"
+                                        [name]="'time_slot_data[' + tab_date + '].start_time'" type="time"
+                                        data-use_bse_button_self_config="yes" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="form_field"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles />
+                                </div>
+                
+                                <div class="form-group time-slot-field">
+                                    <label class="form-label time_slot_label" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="label"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>End Time*</label>
+                                    <input formControlName="end_time" class="form-field time_slot_field time-field"
+                                        [name]="'time_slot_data[' + tab_date + '].end_time'" type="time"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="form_field"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles />
+                                </div>
+                
+                                <div class="form-group time-slot-field">
+                                    <label class="form-label time_slot_label" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="label"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>Time Intervals*</label>
+                                    <!-- <select2 [data]="intervalData" formControlName="interval"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="form_field"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles
+                                        [style]="$content_styles['form_field'] | convertStylesToSelect2Variables"
+                                        >
+                                    </select2> -->
+                                      <input formControlName="interval" class="form-field time_slot_field time-field"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="form_field"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles
+                                        [name]="'time_slot_data[' + tab_date + '].interval'" type="text" />
+                                </div>
+                
+                                <div class="form-group time-slot-field">
+                                    <label class="form-label time_slot_label" [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="label"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>Capacity*</label>
+                                    <input formControlName="capacity" class="form-field time_slot_field time-field"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated" content_style_key="form_field"
+                                        data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles
+                                        [name]="'time_slot_data[' + tab_date + '].capacity'" type="number" />
+                                </div>
+                
+                                <div class="time-slot-add-delete-button-group">
+                                    <button (click)="addSlot()" class="time-slot-control-button time-slot-add-button"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="time_slot_add_button" data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles
+                                        type="button">
+                                        <i class="fa fa-plus-circle"></i>
+                                    </button>
+                                    <button (click)="removeSlot(i)" *ngIf="slots.length > 1"
+                                        class="time-slot-control-button time-slot-delete-button"
+                                        [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="time_slot_delete_button" data-global_style_color="primary_color"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles
+                                        type="button">
+                                        <!-- <i class="fa fa-trash"></i> -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                                            <path id="Path_103798" data-name="Path 103798"
+                                                d="M15.5,5.6H20V7.4H18.2V19.1a.9.9,0,0,1-.9.9H4.7a.9.9,0,0,1-.9-.9V7.4H2V5.6H6.5V2.9A.9.9,0,0,1,7.4,2h7.2a.9.9,0,0,1,.9.9Zm.9,1.8H5.6V18.2H16.4ZM8.3,10.1h1.8v5.4H8.3Zm3.6,0h1.8v5.4H11.9ZM8.3,3.8V5.6h5.4V3.8Z"
+                                                transform="translate(-2 -2)" fill="currentColor" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="label-text existing-time-slot-label" [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="existing_time_slot_label" data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                            appGlobalStyles>
+                        Intervals should include either "m" for minutes or "h" for hour at the end. E.g. 30m, 2h
+                    </p>
+                
+                    <div class="preview_button_container">
+                        <div class="preview_button_wrapper" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="time_slot_preview_button_wrapper" appGlobalStyles type="button">
+                            <button (click)="openPreviewModal()" type="button" class="time-slot-preview-button paragraph-16"
+                                [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="time_slot_preview_button" data-global_style_background="secondary_color"
+                                data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                Preview Time Slots
+                            </button>
+                        </div>
+                        <div class="preview_button_wrapper" [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles" [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="time_slot_preview_button_wrapper" appGlobalStyles type="button">
+                            <button (click)="submitSingleTimeSlot()" type="button" class="time-slot-preview-button paragraph-16"
+                                [global_styles]="currentTemplateGlobalStyles" [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="time_slot_preview_button" data-global_style_background="secondary_color"
+                                data-global_style_border_color="primary_color" data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')" appGlobalStyles>
+                                Create Time Slot
+                            </button>
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

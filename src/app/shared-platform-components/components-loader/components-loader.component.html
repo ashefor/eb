@@ -1,0 +1,9 @@
+<div class="backdrop">
+  <div class="backdrop-nested" *ngIf="showLoader">
+    <div class="spinner">
+      <mat-spinner color="warn" diameter="60" color="primary"></mat-spinner>
+      <p *ngIf="spinnerMessage" class="text-white text-center spinner-text">{{spinnerMessage}}</p>
+    </div>
+  </div>
+  <ng-content></ng-content>
+</div>

@@ -1,0 +1,2108 @@
+<ng-template #defaultContentSwitchImage>
+  <div
+    *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+    [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+  </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+<div>
+  <div>
+    <app-inline-spinner *ngIf="isLoadingForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+    <div *ngIf="!isLoadingForm" class="registration_main_content reg">
+      <form [formGroup]="attendeeForm" id="attendeeForm" (ngSubmit)="handleRegistrationFormSubmission()">
+        <div class="form-wrap content registration_form_wrapper">
+          <ng-container
+            *ngIf="mainAttendeeFormFields && !empty(mainAttendeeFormFields) && groupedFields && !empty(groupedFields)">
+            <ng-container *ngIf="
+                (groupedFields['Current us visa yes'] && !empty(groupedFields['Current us visa yes']))
+                || (groupedFields['Current us visa no'] && !empty(groupedFields['Current us visa no']))
+                || (groupedFields['Current us visa'] && !empty(groupedFields['Current us visa']))
+              ">
+              <div class="personal-information registration_section_container">
+
+                <div class="travel_info_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="travel_info_text_container"
+      appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(travel_info_group_content_type) && travel_info_group_content_type && strtolower(travel_info_group_content_type) == 'text'">
+                    <div class="travel_info_text_main_container">
+                      <div class="heading-title heading-20"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="travel_info_text"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+      appGlobalStyles>
+                          <div [innerHTML]="travel_info_text"
+                            *ngIf="!empty(travel_info_text); else default_travel_info_text"></div>
+                          <ng-template #default_travel_info_text>
+                            <div class="personal-information-header heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              TRAVEL INFORMATION
+                            </div>
+                          </ng-template>
+                        </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(travel_info_group_content_type) && travel_info_group_content_type && strtolower(travel_info_group_content_type) == 'image'">
+                    <div class="travel_info_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(travel_info_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="travel_info_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(travel_info_group_content_type) && travel_info_group_content_type && strtolower(travel_info_group_content_type) == 'video'">
+                    <div class="travel_info_main_video_container content_switch_container">
+                      <div class="video_iframe_container travel_info_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(travel_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="travel_info_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(travel_info_group_content_type) && travel_info_group_content_type && strtolower(travel_info_group_content_type) == 'carousel'">
+                    <div class="content_switch_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="">
+                          <swiper-container swiperElement [config]="travelInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of travel_info_heading_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(travel_info_heading_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <ng-container *ngIf="
+                      !(
+                         activatedVisaDietaryAndSpecialRequestInfoGroups
+                         && activatedVisaDietaryAndSpecialRequestInfoGroups
+                         && isBoolean(activatedVisaDietaryAndSpecialRequestInfoGroups.visaTravelInfoGroup)
+                         && activatedVisaDietaryAndSpecialRequestInfoGroups.visaTravelInfoGroup
+                        )
+                        && !(
+                       !empty(form_fields_constraints)
+                       && isArray(form_fields_constraints)
+                     )
+                      && (groupedFields['Current us visa no'] && !empty(groupedFields['Current us visa no']))
+                    ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Current us visa no']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                          'col-xs-12 col-left form_field_col_holder form-item',
+                          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                        ]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                       (
+                         (
+                           activatedVisaDietaryAndSpecialRequestInfoGroups
+                           && activatedVisaDietaryAndSpecialRequestInfoGroups
+                           && isBoolean(activatedVisaDietaryAndSpecialRequestInfoGroups.visaTravelInfoGroup)
+                           && activatedVisaDietaryAndSpecialRequestInfoGroups.visaTravelInfoGroup
+                          )
+                          || (
+                              !empty(form_fields_constraints)
+                               && isArray(form_fields_constraints)
+                          )
+                       )
+                      && (groupedFields['Current us visa yes'] && !empty(groupedFields['Current us visa yes']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Current us visa yes']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                          'col-xs-12 col-left form_field_col_holder form-item',
+                          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                        ]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                       (
+                         (
+                            !empty(form_fields_constraints)
+                             && isArray(form_fields_constraints)
+                          )
+                       )
+                      && (groupedFields['Current us visa'] && !empty(groupedFields['Current us visa']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Current us visa']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                          'col-xs-12 col-left form_field_col_holder form-item',
+                          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                        ]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="(isArray(groupedFields['travel needs']) && !empty(groupedFields['travel needs'])) || (isArray(groupedFields['general travel information']) && !empty(groupedFields['general travel information']))">
+              <div class="bse-tb-content-wrapper travel_needs_divider_container" data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[travel_needs_divider_container]"
+                data-visibility_toggle_type='inline'
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="travel_needs_divider_container"
+      appGlobalStyles>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="line_divider"
+      data-global_style_background="primary_color"
+      appGlobalStyles />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="travel_needs_text_container" 
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="travel_needs_text_container"
+      appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(travel_needs_group_content_type) && travel_needs_group_content_type && strtolower(travel_needs_group_content_type) == 'text'">
+                    <div class="travel_needs_text_main_container">
+                      <div class="heading-title"
+                      data-output_input_element="travel_needs_text"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="travel_needs_text"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+      appGlobalStyles
+                      [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                      <div [innerHTML]="travel_needs_text"
+                        *ngIf="!empty(travel_needs_text); else default_travel_needs_text"></div>
+                      <ng-template #default_travel_needs_text>
+                        <div class="heading-20"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          TRAVEL NEEDS
+                        </div>
+                      </ng-template>
+                    </div>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(travel_needs_group_content_type) && travel_needs_group_content_type && strtolower(travel_needs_group_content_type) == 'image'">
+                    <div class="travel_needs_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(travel_needs_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="travel_needs_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(travel_needs_group_content_type) && travel_needs_group_content_type && strtolower(travel_needs_group_content_type) == 'video'">
+                    <div class="travel_needs_main_video_container content_switch_container">
+                      <div class="video_iframe_container travel_needs_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(travel_needs_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="travel_needs_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                  *ngIf="!empty(travel_needs_group_content_type) && travel_needs_group_content_type && strtolower(travel_needs_group_content_type) == 'carousel'">
+                  <div class="content_switch_container">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="travelNeedsCarouselOptions" init="false">
+                          <swiper-slide
+                            *ngFor="let slide of travel_info_needs_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(travel_info_needs_carousel_items) > 1">
+                          <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Prev" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                </div>
+
+                <div
+                  *ngIf="!empty(groupedFields['general travel information']) && isArray(groupedFields['general travel information'])"
+                  class="information registration_form_fields_container has_full_width_label">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <ng-container *ngFor="let mainAttendeeFormField of groupedFields['general travel information']">
+                      <app-form-field-item
+                        *ngIf="!(isBoolean(mainAttendeeFormField.hide_travel_need_field) && mainAttendeeFormField.hide_travel_need_field)"
+                        [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                        [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                        [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                      ]"></app-form-field-item>
+                    </ng-container>
+                  </div>
+                </div>
+                <div *ngIf="!empty(groupedFields['travel needs']) && isArray(groupedFields['travel needs'])"
+                  class="information registration_form_fields_container has_full_width_label">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <ng-container *ngFor="let mainAttendeeFormField of groupedFields['travel needs']">
+                      <app-form-field-item
+                        *ngIf="!(isBoolean(mainAttendeeFormField.hide_travel_need_field) && mainAttendeeFormField.hide_travel_need_field)"
+                        [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                        [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                        [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                      ]"></app-form-field-item>
+                    </ng-container>
+
+                  </div>
+                </div>
+                <div class="travel_needs_bottom_text_container">
+                  <div class="bse-tb-content-wrapper ground_transport_text_container"
+                  [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="ground_transport_text_container"
+      appGlobalStyles>
+                    <div class="text-editor inline-editor"
+                    [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="ground_transport_text"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+      appGlobalStyles
+                      [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                      <div *ngIf="!empty(ground_transport_text); else default_ground_transport_text"
+                        [innerHTML]="ground_transport_text">
+
+                      </div>
+                      <ng-template #default_ground_transport_text>
+                        <div>{{'{{Company}}'}} will provide you with ground transportation to/from TBD and the TBD
+                          within program dates. <br />The event begins on TBD and ends on TBD.</div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="(
+                (
+                  (
+                   activatedTravelInfoGroups
+                   && isBoolean(activatedTravelInfoGroups.airTravelInfoGroup)
+                   && activatedTravelInfoGroups.airTravelInfoGroup
+                  )
+                  || (
+                    !empty(form_fields_constraints)
+                     && isArray(form_fields_constraints)
+                  )
+                )
+                && (isArray(groupedFields['personal travel information']) && !empty(groupedFields['personal travel information']))
+              )">
+              <div class="bse-tb-content-wrapper personal_travel_needs_divider_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="personal_travel_needs_divider_container"
+              appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="line_divider"
+              data-global_style_background="primary_color"
+              appGlobalStyles />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="personal_info_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="personal_info_text_container"
+              appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(personal_travel_info_group_content_type) && personal_travel_info_group_content_type && strtolower(personal_travel_info_group_content_type) == 'text'">
+                    <div class="personal_travel_info_text_main_container">
+                      <div class="heading-title"
+                      data-output_input_element="personal_info_text"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="personal_info_text"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                      appGlobalStyles>
+                      <div [innerHTML]="personal_info_text"
+                        *ngIf="!empty(personal_info_text); else default_personal_info_text">
+                      </div>
+                      <ng-template #default_personal_info_text>
+                        <div class="heading-20"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          PERSONAL TRAVEL INFORMATION
+                        </div>
+                      </ng-template>
+                    </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(personal_travel_info_group_content_type) && personal_travel_info_group_content_type && strtolower(personal_travel_info_group_content_type) == 'image'">
+                    <div class="personal_travel_info_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(personal_travel_info_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="personal_travel_info_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(personal_travel_info_group_content_type) && personal_travel_info_group_content_type && strtolower(personal_travel_info_group_content_type) == 'video'">
+                    <div class="personal_travel_info_main_video_container content_switch_container">
+                      <div class="video_iframe_container personal_travel_info_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(personal_travel_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="personal_travel_info_content_switch_video"
+                            frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                  *ngIf="!empty(personal_travel_info_group_content_type) && personal_travel_info_group_content_type && strtolower(personal_travel_info_group_content_type) == 'carousel'">
+                  <div class="content_switch_container">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="personalTravelInfoCarouselOptions" init="false">
+                          <swiper-slide
+                            *ngFor="let slide of personal_travel_info_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(personal_travel_info_carousel_items) > 1">
+                          <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Prev" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                </div>
+
+                <div class="information registration_form_fields_container has_full_width_label">
+
+                  <div class="row form_field_row_holder paragraph-16">
+                    <app-form-field-item
+                      *ngFor="let mainAttendeeFormField of groupedFields['personal travel information']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+          'col-xs-12 col-left form_field_col_holder form-item',
+          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+         ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="(
+                (
+                  (
+                   activatedTravelInfoGroups
+                   && isBoolean(activatedTravelInfoGroups.airTravelInfoGroup)
+                   && activatedTravelInfoGroups.airTravelInfoGroup
+                  )
+                  || (
+                    !empty(form_fields_constraints)
+                     && isArray(form_fields_constraints)
+                  )
+                )
+                && (
+                (isArray(groupedFields['return travel']) && !empty(groupedFields['return travel']))
+                || (isArray(groupedFields['departure travel']) && !empty(groupedFields['departure travel']))
+                )
+              )">
+              <div class="bse-tb-content-wrapper departure_return_divider_container"
+                data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[departure_return_divider_container]"
+                data-visibility_toggle_type='inline'
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="departure_return_divider_container"
+                appGlobalStyles>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="line_divider"
+                data-global_style_background="primary_color"
+                appGlobalStyles />
+              </div>
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="two_column_container row">
+                  <div class="column_one col-sm-6">
+                    <div class="departure_travel_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="departure_travel_heading_text_container"
+                    appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(departure_travel_group_content_type) && departure_travel_group_content_type && strtolower(departure_travel_group_content_type) == 'text'">
+                        <div class="departure_travel_text_main_container">
+                          <div>
+                            <div class="heading-title"
+                              data-output_input_element="departure_travel_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="departure_travel_heading_text"
+                    data-global_style_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div [innerHTML]="departure_travel_heading_text"
+                                *ngIf="!empty(departure_travel_heading_text) && departure_travel_heading_text; else default_departure_travel_heading_text">
+                              </div>
+                              <ng-template #default_departure_travel_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  DEPARTURE TRAVEL</div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_travel_group_content_type) && departure_travel_group_content_type && strtolower(departure_travel_group_content_type) == 'image'">
+                        <div class="departure_travel_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(departure_travel_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="departure_travel_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_travel_group_content_type) && departure_travel_group_content_type && strtolower(departure_travel_group_content_type) == 'video'">
+                        <div class="departure_travel_main_video_container content_switch_container">
+                          <div class="video_iframe_container departure_travel_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(departure_travel_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="departure_travel_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(departure_travel_group_content_type) && departure_travel_group_content_type && strtolower(departure_travel_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <div class="">
+                            <swiper-container swiperElement [config]="departureTravelInfoCarouselOptions" init="false">
+                              <swiper-slide
+                                *ngFor="let slide of departure_travel_info_carousel_items; let index = index">
+                                <div class="slide_item edit-element-link">
+                                  <ng-container *ngIf="slide.type == 'image'">
+                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                  </ng-container>
+                                  <ng-container *ngIf="slide.type == 'video'">
+                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                      allowfullscreen></iframe>
+                                  </ng-container>
+                                </div>
+                              </swiper-slide>
+                            </swiper-container>
+                            <ng-container *ngIf="count(departure_travel_info_carousel_items) > 1">
+                              <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                                <img [src]="slide_previous_icon" alt="Prev" />
+                              </div>
+                              <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                                <img [src]="slide_next_icon" alt="Prev" />
+                              </div>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['departure travel']) && !empty(groupedFields['departure travel']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['departure travel']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                      ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="column_two col-sm-6">
+
+                    <div class="return_travel_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="return_travel_heading_text_container"
+                    appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(return_travel_group_content_type) && return_travel_group_content_type && strtolower(return_travel_group_content_type) == 'text'">
+                        <div class="return_travel_text_main_container">
+                          <div class="heading-title"
+                              data-output_input_element="return_travel_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="return_travel_heading_text"
+                    appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div *ngIf="!empty(return_travel_heading_text); else default_return_travel_heading_text"
+                                [innerHTML]="return_travel_heading_text">
+
+                              </div>
+                              <ng-template #default_return_travel_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  RETURN TRAVEL</div>
+                              </ng-template>
+                            </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(return_travel_group_content_type) && return_travel_group_content_type && strtolower(return_travel_group_content_type) == 'image'">
+                        <div class="return_travel_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(return_travel_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="return_travel_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(return_travel_group_content_type) && return_travel_group_content_type && strtolower(return_travel_group_content_type) == 'video'">
+                        <div class="return_travel_main_video_container content_switch_container">
+                          <div class="video_iframe_container return_travel_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(return_travel_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="return_travel_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(return_travel_group_content_type) && return_travel_group_content_type && strtolower(return_travel_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="returnTravelInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of return_travel_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(return_travel_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['return travel']) && !empty(groupedFields['return travel']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['return travel']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                            (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                            'col-xs-12 col-left form_field_col_holder form-item',
+                            (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                            (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                            (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                          ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="(
+                (
+                  (
+                    !empty(form_fields_constraints)
+                     && isArray(form_fields_constraints)
+                  )
+                )
+                && (
+                (isArray(groupedFields['arrival information']) && !empty(groupedFields['arrival information']))
+                || (isArray(groupedFields['departure information']) && !empty(groupedFields['departure information']))
+                )
+              )">
+              <div class="bse-tb-content-wrapper arrival_departure_divider_container car_travel_info_group"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="arrival_departure_divider_container"
+              appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="line_divider"
+              data-global_style_background="primary_color"
+              appGlobalStyles />
+              </div>
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="two_column_container row">
+                  <div class="column_one col-sm-6">
+
+                    <div class="arrival_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="arrival_information_heading_text_container"
+              appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'text'">
+                        <div class="arrival_info_text_main_container">
+                          <div class="heading-title text-editor inline-editor"
+                          data-output_input_element="arrival_information_heading_text"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                          [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                          <div [innerHTML]="arrival_information_heading_text"
+                            *ngIf="!empty(arrival_information_heading_text); else default_arrival_information_heading_text">
+                          </div>
+                          <ng-template #default_arrival_information_heading_text>
+                            <div class="heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              ARRIVAL INFORMATION</div>
+                          </ng-template>
+                        </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'image'">
+                        <div class="arrival_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(arrival_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="arrival_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'video'">
+                        <div class="arrival_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container arrival_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(arrival_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="arrival_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="arrivalInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of arrival_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(arrival_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['arrival information']) && !empty(groupedFields['arrival information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['arrival information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                      ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="column_two col-sm-6">
+                    <div>
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'text'">
+                        <div class="departure_info_text_main_container">
+                          <div class="departure_information_heading_text_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text_container"
+                          appGlobalStyles>
+                            <div class="heading-title text-editor inline-editor"
+                              data-output_input_element="departure_information_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div
+                                *ngIf="!empty(departure_information_heading_text); else default_departure_information_heading_text"
+                                [innerHTML]="departure_information_heading_text">
+
+                              </div>
+                              <ng-template #default_departure_information_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  DEPARTURE INFORMATION</div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'image'">
+                        <div class="departure_info_image_main_container content_switch_container">
+                          <div class="departure_info_image_content_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_info_image_content_container"
+                          appGlobalStyles>
+                            <div class="fullscreen-image-preview">
+                              <div *ngIf="!empty(departure_info_content_switch_image); else defaultContentSwitchImage"
+                                [innerHTML]="departure_info_content_switch_image">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'video'">
+                        <div class="departure_info_main_video_container content_switch_container">
+                          <div class="departure_info_main_video_container_wrapper"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_info_main_video_container_wrapper"
+                          appGlobalStyles>
+                            <div class="video_iframe_container departure_info_video_preview fullscreen-video-preview">
+                              <ng-container
+                                *ngIf="!empty(departure_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                <iframe class="fullscreen-iframe" [src]="departure_info_content_switch_video"
+                                  frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                    </div>
+
+
+
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['departure information']) && !empty(groupedFields['departure information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['departure information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                            (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                            'col-xs-12 col-left form_field_col_holder form-item',
+                            (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                            (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                            (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                          ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="(
+                (
+                  (
+                   activatedTravelInfoGroups
+                   && isBoolean(activatedTravelInfoGroups.carTravelInfoGroup)
+                   && activatedTravelInfoGroups.carTravelInfoGroup
+                  )
+                  || (
+                    !empty(form_fields_constraints)
+                     && isArray(form_fields_constraints)
+                  )
+                )
+                && (
+                (isArray(groupedFields['car arrival information']) && !empty(groupedFields['car arrival information']))
+                || (isArray(groupedFields['car departure information']) && !empty(groupedFields['car departure information']))
+                )
+              )">
+              <div class="bse-tb-content-wrapper arrival_departure_divider_container car_travel_info_group"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="arrival_departure_divider_container"
+              appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="line_divider"
+              data-global_style_background="primary_color"
+              appGlobalStyles />
+              </div>
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="two_column_container row">
+                  <div class="column_one col-sm-6">
+                    <div class="arrival_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="arrival_information_heading_text_container"
+                    appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'text'">
+                        <div class="arrival_info_text_main_container">
+                          <div class="heading-title"
+                          data-output_input_element="arrival_information_heading_text"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                          [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                          <div [innerHTML]="arrival_information_heading_text"
+                            *ngIf="!empty(arrival_information_heading_text); else default_arrival_information_heading_text">
+                          </div>
+                          <ng-template #default_arrival_information_heading_text>
+                            <div class="heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              ARRIVAL INFORMATION</div>
+                          </ng-template>
+                        </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'image'">
+                        <div class="arrival_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(arrival_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="arrival_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'video'">
+                        <div class="arrival_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container arrival_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(arrival_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="arrival_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="arrivalInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of arrival_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(arrival_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['car arrival information']) && !empty(groupedFields['car arrival information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['car arrival information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                      ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="column_two col-sm-6">
+
+                    <div class="departure_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text_container"
+                          appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'text'">
+                        <div class="departure_info_text_main_container">
+                          <div class="heading-title text-editor inline-editor"
+                              data-output_input_element="departure_information_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div
+                                *ngIf="!empty(departure_information_heading_text); else default_departure_information_heading_text"
+                                [innerHTML]="departure_information_heading_text">
+
+                              </div>
+                              <ng-template #default_departure_information_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  DEPARTURE INFORMATION</div>
+                              </ng-template>
+                            </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'image'">
+                        <div class="departure_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(departure_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="departure_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'video'">
+                        <div class="departure_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container departure_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(departure_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="departure_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="departureInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of departure_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(departure_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['car departure information']) && !empty(groupedFields['car departure information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['car departure information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                            (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                            'col-xs-12 col-left form_field_col_holder form-item',
+                            (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                            (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                            (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                          ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="(
+                (
+                  (
+                   activatedTravelInfoGroups
+                   && isBoolean(activatedTravelInfoGroups.trainTravelInfoGroup)
+                   && activatedTravelInfoGroups.trainTravelInfoGroup
+                  )
+                  || (
+                    !empty(form_fields_constraints)
+                     && isArray(form_fields_constraints)
+                   )
+                )
+                && (
+                (isArray(groupedFields['train arrival information']) && !empty(groupedFields['train arrival information']))
+                || (isArray(groupedFields['train departure information']) && !empty(groupedFields['train departure information']))
+                )
+              )">
+              <div class="bse-tb-content-wrapper arrival_departure_divider_container train_travel_info_group"
+                data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[arrival_departure_divider_container]"
+                data-visibility_toggle_type='inline'
+                [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_departure_divider_container"
+                          appGlobalStyles>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="line_divider"
+                          data-global_style_background="primary_color"
+                          appGlobalStyles />
+              </div>
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="two_column_container row">
+                  <div class="column_one col-sm-6">
+
+                    <div class="arrival_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_information_heading_text_container"
+                          appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'text'">
+                        <div class="arrival_info_text_main_container">
+                          <div class="heading-title"
+                              data-output_input_element="arrival_information_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div [innerHTML]="arrival_information_heading_text"
+                                *ngIf="!empty(arrival_information_heading_text); else default_arrival_information_heading_text">
+                              </div>
+                              <ng-template #default_arrival_information_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  ARRIVAL INFORMATION</div>
+                              </ng-template>
+                            </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'image'">
+                        <div class="arrival_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(arrival_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="arrival_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'video'">
+                        <div class="arrival_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container arrival_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(arrival_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="arrival_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="arrivalInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of arrival_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(arrival_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['train arrival information']) && !empty(groupedFields['train arrival information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['train arrival information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                      ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="column_two col-sm-6">
+
+                    <div class="departure_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text_container"
+                          appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'text'">
+                        <div class="departure_info_text_main_container">
+                          <div class="heading-title text-editor inline-editor"
+                          data-output_input_element="departure_information_heading_text"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="departure_information_heading_text"
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          appGlobalStyles
+                          [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                          <div
+                            *ngIf="!empty(departure_information_heading_text); else default_departure_information_heading_text"
+                            [innerHTML]="departure_information_heading_text">
+
+                          </div>
+                          <ng-template #default_departure_information_heading_text>
+                            <div class="heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              DEPARTURE INFORMATION</div>
+                          </ng-template>
+                        </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'image'">
+                        <div class="departure_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(departure_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="departure_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'video'">
+                        <div class="departure_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container departure_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(departure_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="departure_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="departureInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of departure_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(departure_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['train departure information']) && !empty(groupedFields['train departure information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['train departure information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                            (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                            'col-xs-12 col-left form_field_col_holder form-item',
+                            (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                            (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                            (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                          ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="(
+                (
+                  (
+                   activatedTravelInfoGroups
+                   && isBoolean(activatedTravelInfoGroups.planeTravelInfoGroup)
+                   && activatedTravelInfoGroups.planeTravelInfoGroup
+                  )
+                  || (
+                      !empty(form_fields_constraints)
+                       && isArray(form_fields_constraints)
+                    )
+                )
+                && (
+                (isArray(groupedFields['plane arrival information']) && !empty(groupedFields['plane arrival information']))
+                || (isArray(groupedFields['plane departure information']) && !empty(groupedFields['plane departure information']))
+                )
+              )">
+              <div class="bse-tb-content-wrapper arrival_departure_divider_container plane_travel_info_group"
+                data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[arrival_departure_divider_container]"
+                data-visibility_toggle_type='inline'
+                [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_departure_divider_container"
+                          appGlobalStyles>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="line_divider"
+                          data-global_style_background="primary_color"
+                          appGlobalStyles />
+              </div>
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="two_column_container row">
+                  <div class="column_one col-sm-6">
+
+
+                    <div>
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'text'">
+                        <div class="arrival_info_text_main_container">
+                          <div class="arrival_information_heading_text_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="arrival_information_heading_text_container"
+                          appGlobalStyles>
+                            <div class="heading-title text-editor inline-editor"
+                              data-output_input_element="arrival_information_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="$content_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="arrival_information_heading_text"
+                              data-global_style_color="primary_color"
+                              [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                              appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div [innerHTML]="arrival_information_heading_text"
+                                *ngIf="!empty(arrival_information_heading_text); else default_arrival_information_heading_text">
+                              </div>
+                              <ng-template #default_arrival_information_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  ARRIVAL INFORMATION</div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'image'">
+                        <div class="arrival_info_image_main_container content_switch_container">
+                          <div class="arrival_info_image_content_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="$content_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="arrival_info_image_content_container"
+                              appGlobalStyles>
+                            <div class="fullscreen-image-preview">
+                              <div *ngIf="!empty(arrival_info_content_switch_image); else defaultContentSwitchImage"
+                                [innerHTML]="arrival_info_content_switch_image">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'video'">
+                        <div class="arrival_info_main_video_container content_switch_container">
+                          <div class="arrival_info_main_video_container_wrapper"
+                          [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="$content_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="arrival_info_main_video_container_wrapper"
+                              appGlobalStyles>
+                            <div class="video_iframe_container arrival_info_video_preview fullscreen-video-preview">
+                              <ng-container
+                                *ngIf="!empty(arrival_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                <iframe class="fullscreen-iframe" [src]="arrival_info_content_switch_video"
+                                  frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(arrival_info_group_content_type) && arrival_info_group_content_type && strtolower(arrival_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="arrivalInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of arrival_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(arrival_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['plane arrival information']) && !empty(groupedFields['plane arrival information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['plane arrival information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                        (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                        'col-xs-12 col-left form_field_col_holder form-item',
+                        (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                        (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                        (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                      ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="column_two col-sm-6">
+
+                    <div class="departure_information_heading_text_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="$content_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="departure_information_heading_text_container"
+                              appGlobalStyles>
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'text'">
+                        <div class="departure_info_text_main_container">
+                          <div class="heading-title text-editor inline-editor"
+                              data-output_input_element="departure_information_heading_text"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="$content_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="departure_information_heading_text"
+                              data-global_style_color="primary_color"
+                              [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                              appGlobalStyles
+                              [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                              <div
+                                *ngIf="!empty(departure_information_heading_text); else default_departure_information_heading_text"
+                                [innerHTML]="departure_information_heading_text">
+
+                              </div>
+                              <ng-template #default_departure_information_heading_text>
+                                <div class="heading-20"
+                                  [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                  DEPARTURE INFORMATION</div>
+                              </ng-template>
+                            </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'image'">
+                        <div class="departure_info_image_main_container content_switch_container">
+                          <div class="fullscreen-image-preview">
+                            <div *ngIf="!empty(departure_info_content_switch_image); else defaultContentSwitchImage"
+                              [innerHTML]="departure_info_content_switch_image">
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'video'">
+                        <div class="departure_info_main_video_container content_switch_container">
+                          <div class="video_iframe_container departure_info_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(departure_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                              <iframe class="fullscreen-iframe" [src]="departure_info_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                      *ngIf="!empty(departure_info_group_content_type) && departure_info_group_content_type && strtolower(departure_info_group_content_type) == 'carousel'">
+                      <div class="content_switch_container">
+                        <div class="content_container_general_carousel_wrapper">
+                          <swiper-container swiperElement [config]="departureInfoCarouselOptions" init="false">
+                            <swiper-slide
+                              *ngFor="let slide of departure_information_info_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(departure_information_info_carousel_items) > 1">
+                            <div class="carousel-nav-control prev slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control next slick-arrow" aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                    </div>
+
+
+                    <ng-container
+                      *ngIf="(isArray(groupedFields['plane departure information']) && !empty(groupedFields['plane departure information']))">
+                      <div class="information registration_form_fields_container">
+                        <div class="row form_field_row_holder">
+                          <app-form-field-item
+                            *ngFor="let mainAttendeeFormField of groupedFields['plane departure information']"
+                            [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                            [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                            [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm"
+                            [ngClass]="[
+                            (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                            'col-xs-12 col-left form_field_col_holder form-item',
+                            (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                            (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                            (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                            ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? '' : '',
+                          ]"></app-form-field-item>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <div class="registration_section_container">
+              <div class="required-guide-wrapper">
+                <div class="bse-tbd-content-wrapper required_text_wrapper paragraph-16" data-use_bse_toolbar="true"
+                  data-style_output_field_name="content_styles[required_text_wrapper]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="required_text_wrapper"
+                  appGlobalStyles
+                  data-visibility_toggle_type='inline'>
+                  <div class="text-editor inline-editor" data-output_input_element="required_text">
+                    <div *ngIf="!empty(selected_page_template_data['required_text'])"
+                      [innerHTML]="selected_page_template_data['required_text']">
+                    </div>
+                    <ng-template>
+                      <p class="required-guide paragraph-16" style="text-align: center"
+                      [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="label"
+                  appGlobalStyles>
+                        Required fields<span class="required-star">*</span>
+                      </p>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+
+              <div class="continue-buttons">
+                <div class="bse-tb-content-wrapper back_button_container paragraph-16" data-use_bse_toolbar="true"
+                  data-style_output_field_name="content_styles[back_button_container]"
+                  data-visibility_toggle_type='inline'
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="back_button_container"
+                  appGlobalStyles>
+                  <button type="button" class="back button edit-element-link paragraph-16"
+                    (click)="handleRegistrationFormSubmission(FormSubmissionActionType.back)"
+                    data-edit-panel="edit-button-panel" data-multiple_element_selector=""
+                    data-hide-edit-panel-selector=".btn-details-container" data-use_bse_button_self_config="yes"
+                    data-style_output_field_name="content_styles[back_button]" data-display_text="Back Button"
+                    data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="back_button"
+                  data-global_style_background="secondary_color"
+                  data-global_style_border_color="secondary_color"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                  appGlobalStyles><i class="fa fa-angle-double-left"></i> Back</button>
+                </div>
+
+                <div class="bse-tb-content-wrapper save_and_complete_later_button_wrapper paragraph-16" data-use_bse_toolbar="true"
+                  data-style_output_field_name="content_styles[save_and_complete_later_button_wrapper]"
+                  data-visibility_toggle_type='inline'
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="save_and_complete_later_button_wrapper"
+                  appGlobalStyles
+                  *ngIf="save_and_complete_enabled">
+                  <button type="button" class="save button edit-element-link paragraph-16"
+                    (click)="handleRegistrationFormSubmission(FormSubmissionActionType.saveAndCompleteLater)"
+                    data-edit-panel="edit-button-panel" data-multiple_element_selector=""
+                    data-hide-edit-panel-selector=".btn-details-container" data-use_bse_button_self_config="yes"
+                    data-style_output_field_name="content_styles[save_button]" data-display_text="Save Button"
+                    data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="save_button"
+                  data-global_style_background="secondary_color"
+                  data-global_style_border_color="accent_color_2"
+                  data-global_style_color="accent_color_2"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                  appGlobalStyles>Save And Complete Later</button>
+                </div>
+
+                <div class="bse-tb-content-wrapper continue_button_wrapper paragraph-16" data-use_bse_toolbar="true"
+                  data-style_output_field_name="content_styles[continue_button_wrapper]"
+                  data-visibility_toggle_type='inline'
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="continue_button_wrapper"
+                  appGlobalStyles>
+                  <button type="submit" class="continue button selected edit-element-link paragraph-16"
+                    data-edit-panel="edit-button-panel" data-multiple_element_selector=""
+                    data-hide-edit-panel-selector=".btn-details-container" data-use_bse_button_self_config="yes"
+                    data-style_output_field_name="content_styles[continue_button]" data-display_text="Continue Button"
+                    data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="continue_button"
+                  data-global_style_background="accent_color_2"
+                  data-global_style_border_color="accent_color_2"
+                  data-global_style_color="secondary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                  appGlobalStyles>{{has_next_page ? 'Continue' : 'Submit'}}</button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

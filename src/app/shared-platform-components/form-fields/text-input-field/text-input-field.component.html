@@ -1,0 +1,52 @@
+<ng-container  *ngIf="formField && isObject(formField) && !empty(formField.machine_name)">
+  <ng-container
+    *ngIf="
+      (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+      && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+    "
+  >
+    <app-hidden-input-field
+      [fieldName]="!empty(formField['machine_name']) ? ((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']) : ''"
+      [fieldValue]="(!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']] : (!empty(formField['default_value']) ? formField['default_value'] : '')"
+      [attendeeFormGroupRef]="attendeeFormGroupRef"
+    ></app-hidden-input-field>
+  </ng-container>
+  <ng-container *ngIf="!empty(formField['machine_name'])">
+    <input
+      [type]="type"
+      [global_styles]="currentTemplateGlobalStyles"
+        [content_styles]="$content_styles" 
+        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+        [current_template_last_updated]="currentTemplateLastUpdated"
+        content_style_key="form_field"
+        data-global_style_color="primary_color"
+        data-global_style_font_family="headline_font"
+        appGlobalStyles
+      [attr.readonly]="(
+      isReadyOnlyField
+      || (
+        (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+        && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+        )
+      )
+      ?'readonly':null
+      "
+      [attr.data-value]="currentIndex"
+      [attr.name]="
+      !(
+       (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+        && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+      )?
+      ((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])
+      : null
+      "
+      [formControl]="attendeeFormGroupRef.get(formField['machine_name'])"
+      [ngClass]="[
+      'form-control',
+       (isBoolean(formField['is_email_field']) && formField['is_email_field']) ? 'email' : '',
+      ]"
+      id="{{formField['machine_name'] + currentIndex}}"
+    />
+
+  </ng-container>
+</ng-container>

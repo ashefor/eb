@@ -1,0 +1,2230 @@
+<ng-template #defaultContentSwitchImage>
+  <div
+    *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+    [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+  </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+
+<div class="elliptical_blast_template homepage">
+  <app-header-one></app-header-one>
+  <div class="template-main-container bse-regular-style">
+    <div class="template-main-container-inner homepage">
+      <ng-container *ngTemplateOutlet="template1"></ng-container>
+      <ng-container *ngTemplateOutlet="template2"></ng-container>
+      <ng-container *ngTemplateOutlet="template3"></ng-container>
+      <ng-container *ngTemplateOutlet="template4"></ng-container>
+      <ng-container *ngTemplateOutlet="template5"></ng-container>
+      <ng-container *ngTemplateOutlet="template6"></ng-container>
+      <ng-container *ngTemplateOutlet="template7"></ng-container>
+      <ng-template #sponsorsTemplateRef>
+        <!-- SPONSORS SECTION -->
+        <section appScrollSection="sponsors" class="sponsonrs_section" id="sponsors">
+          <div class=" sponsors_container_wrapper"
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="content_styles" 
+            [mobile_content_styles]="$content_mobile_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="sponsors_container_wrapper"
+            data-global_style_background="secondary_color"
+            data-global_style_color="primary_color"
+            appGlobalStyles
+          >
+            <div class="sponsors_content_container section_container">
+              <div class="sponsors_heading_container d-flex align-items-center">
+                <ng-container *ngIf="(!empty(sponsors_section_art) || !empty(sponsors_art_html))">
+                  <div class="art_image_container">
+                    <div class=" sponsors_art "
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsors_art"
+                      appGlobalStyles
+                    >
+                      <div *ngIf="!empty(sponsors_art_html); else default_sponsors_art_html"
+                        [innerHTML]="sponsors_art_html"></div>
+                      <ng-template #default_sponsors_art_html>
+                        <div><img [src]="sponsors_section_art" alt="Art"></div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </ng-container>
+                <div class="heading_text_container d-flex justify-content-center">
+                  <ng-container
+                  *ngIf="!empty(sponsors_heading_media_group_type) && sponsors_heading_media_group_type && strtolower(sponsors_heading_media_group_type) == 'text'">
+                  <div class="sponsors_heading_text_content_container heading-24">
+                    <div class="sponsors_heading_text sponsors_heading  "
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsors_heading"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font': ''"
+                      appGlobalStyles
+                    >
+                      <div *ngIf="!empty(sponsors_heading_html); else default_sponsors_heading_html"
+                        [innerHTML]="sponsors_heading_html"></div>
+                      <ng-template #default_sponsors_heading_html>
+                        <div>SPONSORS</div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_heading_media_group_type) && sponsors_heading_media_group_type && strtolower(sponsors_heading_media_group_type) == 'image'">
+                  <div class="sponsors_heading_image_container content_switch_container"
+                    style="text-align: center;">
+                    <div class="sponsors_heading_image_container_wrapper"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsors_heading_image_container_wrapper"
+                      appGlobalStyles
+                    >
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(sponsors_heading_content_switch_image) ; else defaultContentSwitchImage"
+                          [innerHTML]="sponsors_heading_content_switch_image">
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_heading_media_group_type) && sponsors_heading_media_group_type && strtolower(sponsors_heading_media_group_type) == 'video'">
+                  <div class="sponsors_heading_video_container content_switch_container">
+                    <div class="sponsors_heading_video_container_wrapper"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsors_heading_video_container_wrapper"
+                      appGlobalStyles
+                    >
+                      <div class="video_iframe_container fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(sponsors_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="sponsors_heading_content_switch_video"
+                            frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+
+                <ng-container
+                  *ngIf="!empty(sponsors_heading_media_group_type) && sponsors_heading_media_group_type && strtolower(sponsors_heading_media_group_type) == 'carousel'">
+                  <div class="sponsors_heading_carousel_container_holder content_switch_container">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="sponsor_heading_carousel_container"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="sponsor_heading_carousel_container"
+                        appGlobalStyles
+                      >
+                        <swiper-container swiperElement [config]="sponsorsHeaderCarouselOptions" init="false">
+                          <swiper-slide *ngFor="let slide of sponsors_heading_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(sponsors_heading_carousel_items) > 1">
+                          <div class="carousel-nav-control prev sponsors_header_carousel_prev slick-arrow"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control next sponsors_header_carousel_next slick-arrow"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                </div>
+              </div>
+
+
+              <div>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_group_content_type) && sponsors_group_content_type && strtolower(sponsors_group_content_type) == 'default'">
+                  <div class="sponsor_default_main_container">
+                    <div class="sponsore_default_container_wrapper"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsore_default_container_wrapper"
+                      appGlobalStyles
+                    >
+                      <ng-container *ngIf="$sponsors_logos_gallery.length <= 1">
+                        <div class="slick-container sponsors_slider slick-slider slide_count_1">
+                          <ng-container *ngIf="$sponsors_logos_gallery.length; else showNoSponsors">
+                            <div class="slick-list">
+                              <div class="slick-track" style="text-align: center;">
+                                <ng-container *ngFor="let slide of $sponsors_logos_gallery; let index = index">
+                                  <div class="slick-slide slick-active w-100">
+                                    <div>
+                                      <div class="slide_item">
+                                        <img [src]="slide" [alt]="'Slide ' + index" srcset="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </ng-container>
+                              </div>
+                            </div>
+                          </ng-container>
+                          <ng-template #showNoSponsors>
+                            <p style="line-height: 1; text-align: center; font-size: 20px;">
+                              No sponsors found
+                            </p>
+                          </ng-template>
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="$sponsors_logos_gallery.length > 1">
+                        <ng-container *ngIf="$sponsors_logos_gallery.length > 5">
+                          <div class="slick-container sponsors_slider">
+                            <swiper-container #sponsorsRef swiperElement [config]="sponsorsConfig" init="false">
+                              <swiper-slide *ngFor="let slide of $sponsors_logos_gallery; let index = index">
+                                <div class="slide_item edit-element-link">
+                                  <img [src]="slide" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </div>
+                              </swiper-slide>
+                            </swiper-container>
+                            <div class="sponsors-paginators">
+                              <span aria-label="Sponsors Pagination"
+                                [class]="currentSponsorIndex == index ? 'active' : ''"
+                                *ngFor="let item of $sponsors_logos_gallery; let index = index"
+                                class="sponsors-pagination"></span>
+                            </div>
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="$sponsors_logos_gallery.length <= 5">
+                          <div class="slick-container sponsors_slider slick-slider">
+                            <ng-container *ngIf="$sponsors_logos_gallery.length; else showNoSponsors">
+                              <div class="slick-list">
+                                <div class="slick-track">
+                                  <ng-container *ngFor="let slide of $sponsors_logos_gallery; let index = index">
+                                    <div class="slick-slide slick-active">
+                                      <div>
+                                        <div class="slide_item">
+                                          <img [src]="slide" [alt]="'Slide ' + index" srcset="">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </ng-container>
+                                </div>
+                              </div>
+                            </ng-container>
+                            <ng-template #showNoSponsors>
+                              <p style="line-height: 1; text-align: center; font-size: 20px;">
+                                No sponsors found
+                              </p>
+                            </ng-template>
+                          </div>
+                        </ng-container>
+                      </ng-container>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_group_content_type) && sponsors_group_content_type && strtolower(sponsors_group_content_type) == 'carousel'">
+                  <div class="sponsor_carousel_container_holder content_switch_container">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="sponsor_carousel_container"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="sponsor_carousel_container"
+                        appGlobalStyles
+                      >
+                        <swiper-container swiperElement [config]="sponsorsCarouselOptions" init="false">
+                          <swiper-slide *ngFor="let slide of sponsors_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(sponsors_carousel_items) > 1">
+                          <div class="carousel-nav-control prev sponsors_carousel_prev slick-arrow" aria-label="Prev"
+                            role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control next sponsors_carousel_next slick-arrow" aria-label="Next"
+                            role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+
+                <ng-container
+                  *ngIf="!empty(sponsors_group_content_type) && sponsors_group_content_type && strtolower(sponsors_group_content_type) == 'video'">
+                  <div class="sponsor_video_container content_switch_container">
+                    <div class="sponsor_video_container_wrapper"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsor_video_container_wrapper"
+                      appGlobalStyles
+                    >
+                      <div class="video_iframe_container fullscreen-video-preview">
+                        <ng-container *ngIf="!empty(sponsor_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="sponsor_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_group_content_type) && sponsors_group_content_type && strtolower(sponsors_group_content_type) == 'image'">
+                  <div class="sponsors_image_container content_switch_container" style="text-align: center;">
+                    <div class="sponsors_image_content_container"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="sponsors_image_content_container"
+                      appGlobalStyles
+                    >
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(sponsors_image_content) ; else defaultContentSwitchImage"
+                          [innerHTML]="sponsors_image_content">
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(sponsors_group_content_type) && sponsors_group_content_type && strtolower(sponsors_group_content_type) === 'text'">
+                  <div class="sponsor_text_main_container content_switch_container">
+                    <div class="event_name_container paragraph-16">
+                      <div class="sponsor_text_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="sponsor_text_wrapper"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                        appGlobalStyles
+                      >
+                        <div *ngIf="!empty(sponsor_text); else default_sponsor_text" [innerHTML]="sponsor_text">
+
+                        </div>
+                        <ng-template #default_sponsor_text>
+                          <div>Sponsor Content Text</div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+
+                </ng-container>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </ng-template>
+
+      <ng-template #eventOverviewTemplateRef>
+        <!-- EVENT OVERVIEW SECTION -->
+        <section appScrollSection="event_overview" class="event_overview_section" id="event_overview">
+          <div class=" event_overview_container_wrapper"
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="content_styles" 
+            [mobile_content_styles]="$content_mobile_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="event_overview_container_wrapper"
+            data-global_style_background="primary_color"
+            data-global_style_color="secondary_color"
+            appGlobalStyles
+          >
+            <div class="event-overview-content-container section_container">
+              <ng-container
+                *ngIf="!empty(event_overview_heading_group_content_type) && event_overview_heading_group_content_type && strtolower(event_overview_heading_group_content_type) == 'text'">
+                <div class="event_overview_header_text_main_container">
+                  <div class="overview_content_container d-flex justify-content-flex-end">
+                    <div class="d-flex justify-content-center event_overview_section_heading_container">
+                      <div class="event_overview_header_text event_overview_header_text_wrapper "
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="event_overview_header_text_wrapper"
+                        appGlobalStyles
+                      >
+                        <div class="event_overview_section_heading_text heading-24">
+                          <div class=""
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="event_overview_header_text"
+                            data-global_style_color="accent_color_1"
+                            [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                            appGlobalStyles
+                          >
+                            <div *ngIf="!empty(event_overview_header_text); else default_event_overview_header_text"
+                              [innerHTML]="event_overview_header_text">
+                            </div>
+                            <ng-template #default_event_overview_header_text>
+                              <div>EVENT OVERVIEW</div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container
+                *ngIf="!empty(event_overview_heading_group_content_type) && event_overview_heading_group_content_type && strtolower(event_overview_heading_group_content_type) == 'image'">
+                <div class="event_overview_header_image_container" style="text-align: center">
+                  <div class="event_overview_header_image_content_container"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="event_overview_header_image_content_container"
+                    appGlobalStyles
+                  >
+                    <div class="fullscreen-image-preview">
+                      <div
+                        *ngIf="!empty(event_overview_heading_content_switch_image); else default_event_overview_heading_content_switch_image"
+                        [innerHTML]="event_overview_heading_content_switch_image">
+                      </div>
+                      <ng-template #default_event_overview_heading_content_switch_image>
+                        <div *ngIf="!empty(defaultContentSwitchImage); else defaultContentSwitchImage">
+
+                        </div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container
+                *ngIf="!empty(event_overview_heading_group_content_type) && event_overview_heading_group_content_type && strtolower(event_overview_heading_group_content_type) == 'video'">
+                <div class="event_overview_header_video_container content_switch_container">
+                  <div class="event_overview_header_video_container_wrapper"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="event_overview_header_video_container_wrapper"
+                    appGlobalStyles
+                  >
+                    <div class="video_iframe_container event_overview_heading_video_preview fullscreen-video-preview">
+                      <ng-container
+                        *ngIf="!empty(event_overview_heading_content_switch_video); else default_event_overview_heading_content_switch_video">
+                        <iframe class="fullscreen-iframe" [src]="event_overview_heading_content_switch_video"
+                          frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                      </ng-container>
+                      <ng-template #default_event_overview_heading_content_switch_video>
+                        <img
+                          src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+                          alt="" srcset="">
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container
+                *ngIf="!empty(event_overview_heading_group_content_type) && event_overview_heading_group_content_type && strtolower(event_overview_heading_group_content_type) == 'carousel'">
+                <div class="event_overview_header_carousel_container_holder content_switch_container">
+                  <div class="content_container_general_carousel_wrapper">
+                    <div class="event_overview_header_carousel_container"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="event_overview_header_carousel_container"
+                      appGlobalStyles
+                    >
+                      <swiper-container swiperElement [config]="eventOverviewHeaderCarouselOptions" init="false">
+                        <swiper-slide *ngFor="let slide of event_overview_header_carousel_items; let index = index">
+                          <div class="slide_item edit-element-link">
+                            <ng-container *ngIf="slide.type == 'image'">
+                              <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                            </ng-container>
+                            <ng-container *ngIf="slide.type == 'video'">
+                              <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                          </div>
+                        </swiper-slide>
+                      </swiper-container>
+                      <ng-container *ngIf="count(event_overview_header_carousel_items) > 1">
+                        <div class="carousel-nav-control event_overview_header_carousel_prev prev slick-arrow"
+                          aria-label="Prev" role="button">
+                          <img [src]="slide_previous_icon" alt="Prev" />
+                        </div>
+                        <div class="carousel-nav-control event_overview_header_carousel_next next slick-arrow"
+                          aria-label="Next" role="button">
+                          <img [src]="slide_next_icon" alt="Next" />
+                        </div>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+
+
+              <div>
+                <ng-container
+                  *ngIf="!empty(event_overview_media_group_type) && event_overview_media_group_type && strtolower(event_overview_media_group_type) == 'text'">
+                  <div class="event_overview_text_main_container">
+                    <div class="overview_content_container d-flex justify-content-flex-end">
+                      <div class="content_wrapper">
+                        <div class="event_overview_text_content_container paragraph-16"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="event_overview_text_content_container"
+                  [data-global_style_font_family]="!empty(use_default_fonts) ? 'body_font' : ''"
+                          appGlobalStyles
+                        >
+                          <div *ngIf="!empty(event_overview_content_html); else default_event_overview_content_html"
+                            [innerHTML]="event_overview_content_html">
+
+                          </div>
+                          <ng-template #default_event_overview_content_html>
+                            <div>
+                              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
+                              irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                              pariatur. Excepteur sint occaecat cupidatat non proident.
+                              <br /><br />
+                              <div class="subtitle">Add Subtitle</div>
+                              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
+                              irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                              pariatur. Excepteur sint occaecat cupidatat non proident.
+                              <br /><br />
+                              <div class="subtitle">Add Subtitle</div>
+                              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                              incididunt ut labore et dolore magna aliqua.
+                            </div>
+                          </ng-template>
+
+                        </div>
+                      </div>
+
+                      <div class="image_art_container">
+                        <ng-container *ngIf="!empty(event_overview_section_art) || !empty(event_overview_art_html)">
+                          <div class="event_overview_art_container  "
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="event_overview_art_container"
+                            appGlobalStyles
+                          >
+                            <div *ngIf="!empty(event_overview_art_html); else default_event_overview_art_html"
+                              [innerHTML]="event_overview_art_html">
+                            </div>
+                            <ng-template #default_event_overview_art_html>
+                              <div><img [src]="event_overview_section_art" alt="Art"></div>
+                            </ng-template>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                <ng-container
+                  *ngIf="!empty(event_overview_media_group_type) && event_overview_media_group_type && strtolower(event_overview_media_group_type) == 'image'">
+                  <div class="event_overview_image_container" style="text-align: center;">
+                    <div class="event_overview_image_content_container "
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="event_overview_image_content_container"
+                      appGlobalStyles
+                    >
+                      <div class="event_overview_image_content_container fullscreen-image-preview">
+                        <div
+                          *ngIf="!empty(event_overview_content_switch_image); else default_event_overview_content_switch_image"
+                          [innerHTML]="event_overview_content_switch_image">
+                        </div>
+                        <ng-template #default_event_overview_content_switch_image>
+                          <div>
+                            <img
+                              src="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/default_hotel_image.png"
+                              alt="" srcset="">
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                <ng-container
+                  *ngIf="!empty(event_overview_media_group_type) && event_overview_media_group_type && strtolower(event_overview_media_group_type) == 'video'">
+                  <div class="event_overview_video_container">
+                    <div class="event_overview_video_container_wrapper "
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="event_overview_video_container_wrapper"
+                      appGlobalStyles
+                    >
+                      <div
+                        class="event_overview_video_iframe_container event_overview_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(event_overview_content_switch_video); else default_event_overview_content_switch_video">
+                          <iframe class="fullscreen-iframe" [src]="event_overview_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                        <ng-template #default_event_overview_content_switch_video>
+                          <img
+                            src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+                            alt="" srcset="">
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="!empty(event_overview_media_group_type) && event_overview_media_group_type && strtolower(event_overview_media_group_type) == 'carousel'">
+                  <div class="content_switch_container">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="event_overview_carousel_container "
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="event_overview_carousel_container"
+                        appGlobalStyles
+                      >
+                        <swiper-container swiperElement [config]="eventOverviewCarouselOptions" init="false">
+                          <swiper-slide *ngFor="let slide of event_overview_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(event_overview_carousel_items) > 1">
+                          <div class="carousel-nav-control event_overview_carousel_prev prev slick-arrow"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control event_overview_carousel_next next slick-arrow"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </ng-template>
+
+      <ng-template #speakersTemplateRef>
+        <!-- FEATURED SPEAKERS -->
+        <app-components-loader [showLoader]="isFetchingSpeakers" [spinnerMessage]="'Fetching speakers...'">
+          <section appScrollSection="featured_speakers" class="featured_speakers_section" id="featured_speakers">
+            <div class=" featured_speakers_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="content_styles" 
+              [mobile_content_styles]="$content_mobile_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="featured_speakers_container"
+              data-global_style_background="secondary_color"
+              data-global_style_color="primary_color"
+              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+              <div class="featured_speakers_content_container section_container">
+                <div class="featured_speaker_header_text featured_speaker_header_text_container "
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="content_styles" 
+                  [mobile_content_styles]="$content_mobile_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="featured_speaker_header_text_container"
+                  appGlobalStyles
+                >
+                  <ng-container
+                    *ngIf="!empty(featured_speakers_media_group_type) && featured_speakers_media_group_type && strtolower(featured_speakers_media_group_type) == 'text'">
+                    <div class="featured_speakers_text_main_container" style="text-align: center;">
+                      <div class="d-flex justify-content-center speakers_section_heading_container">
+                        <div style="flex: 1;">
+                          <div>
+                            <div class="heading-24"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="featured_speaker_header_html"
+                              data-global_style_color="primary_color"
+                              [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                              appGlobalStyles
+                            >
+                              <div
+                                *ngIf="!empty(featured_speaker_header_html); else default_featured_speaker_header_html"
+                                [innerHTML]="featured_speaker_header_html"></div>
+                              <ng-template #default_featured_speaker_header_html>
+                                <div>FEATURED SPEAKERS</div>
+                                <br />
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(featured_speakers_media_group_type) && featured_speakers_media_group_type && strtolower(featured_speakers_media_group_type) == 'image'">
+                    <div class="featured_speakers_image_container">
+                      <div class="speakers_section_heading_container">
+                        <div class="featured_speakers_image_content_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="featured_speakers_image_content_container"
+                          appGlobalStyles
+                        >
+                          <div class="featured_speakers_image_content_container fullscreen-image-preview">
+                            <div
+                              *ngIf="!empty(featured_speakers_content_switch_image); else default_featured_speakers_content_switch_image"
+                              [innerHTML]="featured_speakers_content_switch_image">
+                            </div>
+                            <ng-template #default_featured_speakers_content_switch_image>
+                              <div>
+                                <img
+                                  src="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/default_hotel_image.png"
+                                  alt="" srcset="">
+                              </div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(featured_speakers_media_group_type) && featured_speakers_media_group_type && strtolower(featured_speakers_media_group_type) == 'video'">
+                    <div class="featured_speakers_video_container">
+                      <div class="speakers_section_heading_container">
+                        <div class="featured_speakers_video_container_wrapper"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="featured_speakers_video_container_wrapper"
+                          appGlobalStyles
+                        >
+                          <div
+                            class="featured_speakers_video_iframe_container featured_speakers_video_preview fullscreen-video-preview">
+                            <ng-container
+                              *ngIf="!empty(featured_speakers_content_switch_video); else default_featured_speakers_content_switch_video">
+                              <iframe class="fullscreen-iframe" [src]="featured_speakers_content_switch_video"
+                                frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                allowfullscreen></iframe>
+                            </ng-container>
+                            <ng-template #default_featured_speakers_content_switch_video>
+                              <img
+                                src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+                                alt="" srcset="">
+                            </ng-template>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(featured_speakers_media_group_type) && featured_speakers_media_group_type && strtolower(featured_speakers_media_group_type) == 'carousel'">
+                    <div class="content_switch_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="featured_speakers_carousel_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="featured_speakers_carousel_container"
+                          appGlobalStyles
+                        >
+                          <swiper-container swiperElement [config]="featuredSpeakersCarouselOptions" init="false">
+                            <swiper-slide *ngFor="let slide of featured_speakers_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(featured_speakers_carousel_items) > 1">
+                            <div class="carousel-nav-control speakers_carousel_prev prev slick-arrow" aria-label="Prev"
+                              role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control speakers_carousel_next next slick-arrow" aria-label="Next"
+                              role="button">
+                              <img [src]="slide_next_icon" alt="Next" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+
+                <div class="speakers_main_content_container">
+                  <ng-container
+                    *ngIf="(!empty(speakers) && is_array(speakers) && speakers.length); else showNoSpeakers">
+                    <div class="speakers_list d-flex justify-content-center">
+                      <ng-container *ngFor="let speaker of speakers.slice(0, 8)">
+                        <app-speaker-item display_place="homepage" class="speaker_item"
+                          [speaker]="speaker"></app-speaker-item>
+                      </ng-container>
+                    </div>
+                    <div *ngIf="speakersResponse.total_count > 8"
+                      class="speakers_more_button_container d-flex justify-content-center">
+                      <div class="speaker_btn_con">
+                        <div class="see_all_speakers_button_con see_all_speakers_button_container  "
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="see_all_speakers_button_container"
+                          appGlobalStyles
+                        >
+                          <div (click)="navigateToSpeakers()"
+                            *ngIf="!empty(see_all_speakers_button) ; else default_see_all_speakers_button"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="all_speakers_button"
+                            data-global_style_color="secondary_color"
+                            data-global_style_background="primary_color"
+                            [data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+                            element_tag="button"
+                            appGlobalStyles
+                            [innerHTML]="see_all_speakers_button">
+                          </div>
+                          <ng-template #default_see_all_speakers_button>
+                            <div class="paragraph-16">
+                              <button (click)="navigateToSpeakers()" type="button" class="edit-element-link jh-btn"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="all_speakers_button"
+                                data-global_style_color="secondary_color"
+                                data-global_style_background="primary_color"
+                                [data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+                                element_tag="button"
+                                appGlobalStyles
+                              >
+                                See all Speakers
+                              </button>
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-template #showNoSpeakers>
+                    <div style="font-size: 20px; text-align: center;">No Speakers</div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </section>
+        </app-components-loader>
+      </ng-template>
+
+      <ng-template #meetingOverviewTemplateRef>
+        <!-- MEETING OVERVIEW -->
+        <app-components-loader [showLoader]="isFetchingAgendas" [spinnerMessage]="'Fetching agenda...'">
+          <section appScrollSection="meeting_overview" class="meeting_overview_section" id="meeting_overview">
+            <div class="meeting_overview_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="content_styles" 
+              [mobile_content_styles]="$content_mobile_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="meeting_overview_container"
+              data-global_style_background="primary_color"
+              data-global_style_color="secondary_color"
+              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+              <div class="meeting_overview_content_container section_container">
+                <div style="flex: 1">
+                  <ng-container
+                    *ngIf="!empty(meeting_overview_heading_group_content_type) && meeting_overview_heading_group_content_type && strtolower(meeting_overview_heading_group_content_type) == 'text'">
+                    <div class="meeting_overview_text_main_container heading_container d-flex align-items-center">
+                      <div class="heading_text_wrapper">
+                        <div class="heading_container heading_text_wrapper meeting_overview_heading heading-24"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="meeting_overview_heading"
+                          data-global_style_color="accent_color_1"
+                          [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                          appGlobalStyles
+                        >
+                          <div
+                            *ngIf="!empty(meeting_overview_heading_html) ; else default_meeting_overview_heading_html"
+                            [innerHTML]="meeting_overview_heading_html"
+                          >
+                          </div>
+                          <ng-template #default_meeting_overview_heading_html>
+                            <div>MEETING OVERVIEW</div>
+                          </ng-template>
+                        </div>
+                      </div>
+
+                      <ng-container *ngIf="!empty(meeting_overview_section_art) || !empty(meeting_overview_art_html)">
+                        <div class="art_image_container" [class]="toggleDisplay(element)">
+                          <div class="meeting_overview_art " #element
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="meeting_overview_art"
+                            appGlobalStyles
+                          >
+                            <div class="fr-view"
+                              *ngIf="!empty(meeting_overview_art_html); else default_meeting_overview_art_html"
+                              [innerHTML]="meeting_overview_art_html">
+
+                            </div>
+                            <ng-template #default_meeting_overview_art_html>
+                              <div><img [src]="meeting_overview_section_art" alt="Art"></div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(meeting_overview_heading_group_content_type) && meeting_overview_heading_group_content_type && strtolower(meeting_overview_heading_group_content_type) == 'image'">
+                    <div class="heading_image_wrapper content_switch_container" style="flex: 1">
+                      <div class="meeting_overview_image_content_container"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="meeting_overview_image_content_container"
+                        appGlobalStyles
+                      >
+                        <div class="fullscreen-image-preview">
+                          <div
+                            *ngIf="!empty(meeting_overview_heading_content_switch_image) ; else defaultContentSwitchImage"
+                            [innerHTML]="meeting_overview_heading_content_switch_image">
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(meeting_overview_heading_group_content_type) && meeting_overview_heading_group_content_type && strtolower(meeting_overview_heading_group_content_type) == 'video'">
+                    <div class="heading_video_wrapper content_switch_container">
+                      <div class="meeting_overview_video_container_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="meeting_overview_video_container_wrapper"
+                        appGlobalStyles
+                      >
+                        <div
+                          class="video_iframe_container meeting_overview_heading_video_preview fullscreen-video-preview">
+                          <ng-container
+                            *ngIf="!empty(meeting_overview_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                            <iframe class="fullscreen-iframe" [src]="meeting_overview_heading_content_switch_video"
+                              frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(meeting_overview_heading_group_content_type) && meeting_overview_heading_group_content_type && strtolower(meeting_overview_heading_group_content_type) == 'carousel'">
+                    <div class="content_switch_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="meeting_overview_carousel_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="meeting_overview_carousel_container"
+                          appGlobalStyles
+                        >
+                          <swiper-container swiperElement [config]="meetingOverviewCarouselOptions" init="false">
+                            <swiper-slide *ngFor="let slide of meeting_overview_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(meeting_overview_carousel_items) > 1">
+                            <div class="carousel-nav-control meeting_overview_header_carousel_prev prev slick-arrow"
+                              aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control meeting_overview_header_carousel_next next slick-arrow"
+                              aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+                <app-meeting-overview-container [meeting_overview_agendas]="meeting_overview_agendas"></app-meeting-overview-container>
+              </div>
+            </div>
+          </section>
+        </app-components-loader>
+      </ng-template>
+
+      <ng-template #galleryTemplateRef>
+        <!-- GALLERY SECTION -->
+        <section appScrollSection="gallery" class="gallery_section" id="gallery">
+          <div class="bse-tb-custom-tag" style="display:block;">
+            <div class=" gallery_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="content_styles" 
+              [mobile_content_styles]="$content_mobile_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="gallery_container"
+              data-global_style_background="primary_color"
+              data-global_style_color="secondary_color"
+              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+              <div class="gallery_content_container section_container">
+                <div class="gallery_heading_container d-flex align-items-center">
+
+                  <ng-container
+                    *ngIf="!empty(gallery_heading_group_content_type) && gallery_heading_group_content_type && strtolower(gallery_heading_group_content_type) == 'text'">
+                    <div class="heading_text_container gallery_header_text_container d-flex justify-content-center"
+                      style="flex: 1">
+                      <ng-container *ngIf="!empty(gallery_section_art) || !empty(gallery_art_html)">
+                        <div class="art_image_container">
+                          <div class=" gallery_art "
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="gallery_art"
+                            appGlobalStyles
+                          >
+                            <div *ngIf="!empty(gallery_art_html); else default_gallery_art_html"
+                              [innerHTML]="gallery_art_html">
+                            </div>
+                            <ng-template #default_gallery_art_html>
+                              <div><img [src]="gallery_section_art" alt="Art"></div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <div style="flex: 1; text-align:center" class="heading_text gallery_heading gallery_header heading-24"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="gallery_header"
+                        data-global_style_color="accent_color_1"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                        appGlobalStyles
+                      >
+                        <div *ngIf="!empty(gallery_heading_html); else default_gallery_heading_html"
+                          [innerHTML]="gallery_heading_html">
+                        </div>
+                        <ng-template #default_gallery_heading_html>
+                          <div>Gallery</div>
+                        </ng-template>
+
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(gallery_heading_group_content_type) && gallery_heading_group_content_type && strtolower(gallery_heading_group_content_type) == 'image'">
+                    <div class="gallery_header_image_container content_switch_container" style="flex: 1">
+                      <div style="text-align:center" class="gallery_header_image_content_container"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="gallery_header_image_content_container"
+                        appGlobalStyles
+                      >
+                        <div class="fullscreen-image-preview">
+                          <div *ngIf="!empty(gallery_heading_content_switch_image) ; else defaultContentSwitchImage"
+                            [innerHTML]="gallery_heading_content_switch_image">
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(gallery_heading_group_content_type) && gallery_heading_group_content_type && strtolower(gallery_heading_group_content_type) == 'video'">
+                    <div class="gallery_header_video_container content_switch_container">
+                      <div class="gallery_header_video_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="gallery_header_video_wrapper"
+                        appGlobalStyles
+                      >
+                        <div class="video_iframe_container gallery_heading_video_preview fullscreen-video-preview">
+                          <ng-container
+                            *ngIf="!empty(gallery_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                            <iframe class="fullscreen-iframe" [src]="gallery_heading_content_switch_video"
+                              frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+
+                  <ng-container
+                    *ngIf="!empty(gallery_heading_group_content_type) && gallery_heading_group_content_type && strtolower(gallery_heading_group_content_type) == 'carousel'">
+                    <div class="content_switch_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="gallery_header_carousel_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="gallery_header_carousel_container"
+                          appGlobalStyles
+                        >
+                          <swiper-container swiperElement [config]="galleryHeaderCarouselOptions" init="false">
+                            <swiper-slide *ngFor="let slide of gallery_header_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(gallery_header_carousel_items) > 1">
+                            <div class="carousel-nav-control gallery_header_carousel_prev prev slick-arrow"
+                              aria-label="Prev" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control gallery_header_carousel_next next slick-arrow"
+                              aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Next" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+                <div class="galery_main_slider_wrapper meeting-overview" style="min-height: 200px;">
+                  <div class="gallery_inner_slider_container meeting-gallery-items">
+                    <ng-container *ngIf="$gallery_images.length > 0; else no_gallery">
+                      <div class="gallery_main_inner_wrapper">
+                        <div class="gallery_slider_container">
+                          <swiper-container class="gallery_slider" #meetingGallerySwiperRef swiperElement
+                            [config]="meetingGalleryConfig" init="false">
+
+                            <ng-container *ngFor="let $slide_image of $gallery_images; let index = index">
+                              <ng-container *ngIf="!empty($slide_image)">
+                                <swiper-slide>
+                                  <div class="slide_item edit-element-link">
+                                    <img [src]="$slide_image" [alt]="'Slide ' + index">
+                                  </div>
+                                </swiper-slide>
+                              </ng-container>
+                            </ng-container>
+                          </swiper-container>
+                        </div>
+                        <div class="gallery_thumbnail_wrapper">
+                          <div class="thumbnail_image_container"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="thumbnail_image_container"
+                            appGlobalStyles
+                          >
+                            <div class="gallery_thumbnail_container">
+                              <ng-container *ngFor="let $thumbnail_image of $gallery_images; let index = index">
+                                <ng-container *ngIf="!empty($thumbnail_image)">
+                                  <img (click)="meetingGallerySwiperSlide(index)" [src]="$thumbnail_image"
+                                    class="gallery-thumbnail" [alt]="'Thumbnail ' + $thumbnail_image">
+                                </ng-container>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <div class="gallery_slide_dot_container"></div> -->
+                      <div class="meeting-gallery-paginators">
+                        <span *ngFor="let item of $gallery_images; let index = index"
+                          (click)="meetingGallerySwiperSlide(index)"
+                          [class]="currentGalleryIndex == index ? 'active' : ''" aria-label="Pagination"></span>
+                      </div>
+                      <div class="meeting-control meeting-control-prev meeting-gallery-control-prev"
+                        aria-label="Previous" role="button"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="gallery_arrows"
+                        appGlobalStyles
+                      >
+                        <img [src]="slide_previous_icon" class="w-100" width="40" height="40" alt="Prev" />
+                      </div>
+                      <div class="meeting-control meeting-control-next meeting-gallery-control-next" aria-label="Next"
+                        role="button"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="gallery_arrows"
+                        appGlobalStyles
+                      >
+                        <img [src]="slide_next_icon" class="w-100" alt="Prev" />
+                      </div>
+                    </ng-container>
+                    <ng-template #no_gallery>
+                      <div style="text-align: center; padding: 20px; color: white; font-size: 20px;">No Gallery Found
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-template>
+
+      <ng-template #hotelTemplateRef>
+        <!-- HOTEL INFORMATION -->
+        <section appScrollSection="hotel_information" class="hotel_information_section" id="hotel_information">
+          <div class="hotel_information_wrapper" data-use_bse_toolbar="true"
+            data-bse_toolbar_actions="secondary-background|visibility-toggle"
+            data-bse_toolbar_target_options="visibility-toggle:.hotel_information_container|secondary-background:.hotel_information_container"
+            data-bse_toolbar_container_class="floating_toolbar" data-bse_toolbar_label="Content Container 1"
+            style="display:block;">
+            <div class=" hotel_information_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="content_styles" 
+              [mobile_content_styles]="$content_mobile_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="hotel_information_container"
+              data-global_style_background="secondary_color"
+              data-global_style_color="primary_color"
+              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+              appGlobalStyles
+            >
+              <div class="hotel_information_content_container section_container">
+
+                <div class="heading_text hotel_information_heading"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="content_styles" 
+                  [mobile_content_styles]="$content_mobile_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="hotel_information_heading"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                  appGlobalStyles
+                >
+                  <ng-container
+                    *ngIf="!empty(hotel_info_heading_group_content_type) && hotel_info_heading_group_content_type && strtolower(hotel_info_heading_group_content_type) == 'text'">
+                    <div class="hotel_info_heading_container heading_container d-flex justify-content-center">
+                      <div
+                        class="heading_text hotel_information_heading heading-24"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="hotel_information_heading"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                        appGlobalStyles
+                      >
+                        <div *ngIf="!empty(hotel_information_heading_html); else default_hotel_information_heading_html"
+                          [innerHTML]="hotel_information_heading_html"
+                        >
+                        </div>
+                        <ng-template #default_hotel_information_heading_html>
+                          <div>HOTEL INFORMATION</div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(hotel_info_heading_group_content_type) && hotel_info_heading_group_content_type && strtolower(hotel_info_heading_group_content_type) == 'image'">
+                    <div class="hotel_info_heading_image_wrapper content_switch_container" style="flex: 1">
+                      <div class="hotel_info_heading_image_content_container"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="hotel_info_heading_image_content_container"
+                        appGlobalStyles
+                      >
+                        <div class="fullscreen-image-preview">
+                          <div *ngIf="!empty(hotel_info_heading_content_switch_image) ; else defaultContentSwitchImage"
+                            [innerHTML]="hotel_info_heading_content_switch_image">
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(hotel_info_heading_group_content_type) && hotel_info_heading_group_content_type && strtolower(hotel_info_heading_group_content_type) == 'video'">
+                    <div class="hotel_info_heading_video_wrapper content_switch_container">
+                      <div class="hotel_info_section_heading_video_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="hotel_info_section_heading_video_wrapper"
+                        appGlobalStyles
+                      >
+                        <div class="video_iframe_container hotel_info_heading_video_preview fullscreen-video-preview">
+                          <ng-container
+                            *ngIf="!empty(hotel_info_heading_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                            <iframe class="fullscreen-iframe" [src]="hotel_info_heading_content_switch_video"
+                              frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(hotel_info_heading_group_content_type) && hotel_info_heading_group_content_type && strtolower(hotel_info_heading_group_content_type) == 'carousel'">
+                    <div class="content_switch_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="hotel_info_heading_carousel_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="content_styles" 
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="hotel_info_heading_carousel_container"
+                          appGlobalStyles
+                        >
+                          <swiper-container swiperElement [config]="hotelInfoHeaderCarouselOptions" init="false">
+                            <swiper-slide *ngFor="let slide of hotel_info_header_carousel_items; let index = index">
+                              <div class="slide_item edit-element-link">
+                                <ng-container *ngIf="slide.type == 'image'">
+                                  <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                </ng-container>
+                                <ng-container *ngIf="slide.type == 'video'">
+                                  <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </swiper-slide>
+                          </swiper-container>
+                          <ng-container *ngIf="count(hotel_info_header_carousel_items) > 1">
+                            <div class="carousel-nav-control hotel_info_header_carousel_prev prev slick-arrow"
+                              aria-label="Next" role="button">
+                              <img [src]="slide_previous_icon" alt="Prev" />
+                            </div>
+                            <div class="carousel-nav-control hotel_info_header_carousel_next next slick-arrow"
+                              aria-label="Next" role="button">
+                              <img [src]="slide_next_icon" alt="Prev" />
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+              </div>
+
+              <div class=" hotel_information_divider_container">
+                <div class="hotel_horizontal_divider_container "
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="content_styles" 
+                  [mobile_content_styles]="$content_mobile_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="hotel_top_horizontal_divider_container"
+                  appGlobalStyles
+                >
+                  <hr class="hotel_horizontal_divider edit-element-link"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="hotel_horizontal_divider"
+                    data-global_style_background="primary_color"
+                    appGlobalStyles
+                  >
+                </div>
+              </div>
+
+              <div class="hotel_content_wrapper">
+                <div class="hotel_information_content_container section_container">
+                  <div class="hotel_info_con d-flex flex-flow-wrap">
+                    <div class="left_container">
+                      <div class="hotel_logo_flex_container">
+                        <ng-container
+                          *ngIf="!empty(hotel_info_text_group_content_type) && hotel_info_text_group_content_type && strtolower(hotel_info_text_group_content_type) == 'text'">
+                          <div class="hotel_text_container">
+                            <div class="hotel_venue_text  paragraph-16" 
+                            style="width: 500px"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_venue_text"
+                              data-global_style_color="primary_color"
+                              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                              appGlobalStyles
+                            >
+                              <div *ngIf="!empty(hotel_venue_html); else default_hotel_venue_html"
+                                [innerHTML]="hotel_venue_html"
+                              >
+                              </div>
+                              <ng-template #default_hotel_venue_html>
+                                <div>
+                                  <div style="font-size:24px; font-weight:600;">{{'event_venue'}}</div>
+                                  <div style="font-weight:300;">{{'event_location'}}</div>
+                                  <div style="font-weight:600px;padding-top:8px;"><a href="#">Website</a></div>
+                                </div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_text_group_content_type) && hotel_info_text_group_content_type && strtolower(hotel_info_text_group_content_type) == 'image'">
+                          <div class="hotel_text_section_image content_switch_container">
+                            <div class="hotel_text_section_image_content_container" style="width: 500px"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_text_section_image_content_container"
+                              appGlobalStyles
+                            >
+                              <div
+                                *ngIf="!empty(hotel_text_section_content_switch_image); else defaultContentSwitchImage"
+                                [innerHTML]="hotel_text_section_content_switch_image">
+
+                              </div>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_text_group_content_type) && hotel_info_text_group_content_type && strtolower(hotel_info_text_group_content_type) == 'video'">
+                          <div class="hotel_text_section_video content_switch_container">
+                            <div class="hotel_text_section_video_wrapper"
+                              style="width: 500px"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_text_section_video_wrapper"
+                              appGlobalStyles
+                            >
+                              <div
+                                class="hotel_text_section_video_iframe_container hotel_info_text_video_preview fullscreen-video-preview">
+                                <ng-container
+                                  *ngIf="!empty(hotel_info_text_video); else defaultContentSwitchVideoThumbnail">
+                                  <iframe class="fullscreen-iframe" [src]="hotel_info_text_video" frameborder="0"
+                                    allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                    allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_text_group_content_type) && hotel_info_text_group_content_type && strtolower(hotel_info_text_group_content_type) == 'carousel'">
+                          <div class="hotel_text_section_carousel content_switch_container">
+                            <div class="content_container_general_carousel_wrapper homepage_hotel_section_carousel_wrapper">
+                              <div class="hotel_info_text_carousel_container general_carousel_container" style="width: 500px">
+                                <swiper-container swiperElement [config]="hotelInfoTextCarouselOptions" init="false">
+                                  <swiper-slide *ngFor="let slide of hotel_info_text_carousel_items; let index = index">
+                                    <div class="slide_item edit-element-link">
+                                      <ng-container *ngIf="slide.type == 'image'">
+                                        <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                      </ng-container>
+                                      <ng-container *ngIf="slide.type == 'video'">
+                                        <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                          allowfullscreen></iframe>
+                                      </ng-container>
+                                    </div>
+                                  </swiper-slide>
+                                </swiper-container>
+                                <ng-container *ngIf="count(hotel_info_text_carousel_items) > 1">
+                                  <div class="carousel-nav-control hotel_info_text_carousel_prev prev slick-arrow"
+                                    aria-label="Next" role="button">
+                                    <img [src]="slide_previous_icon" alt="Prev" />
+                                  </div>
+                                  <div class="carousel-nav-control hotel_info_text_carousel_next next slick-arrow"
+                                    aria-label="Next" role="button">
+                                    <img [src]="slide_next_icon" alt="Prev" />
+                                  </div>
+                                </ng-container>
+                              </div>
+                            </div>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                    <div class="right_container">
+                      <div style="padding: 40px 0">
+                        <ng-container
+                          *ngIf="!empty(hotel_info_media_group_type) && hotel_info_media_group_type && strtolower(hotel_info_media_group_type) == 'image'">
+                          <div class="hotel_info_media_image_container" style="text-align: center;">
+                            <div
+                              class="hotel_text_image_container hotel_info_image_right_wrapper"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_text_image_container"
+                              data-global_style_color="primary_color"
+                              [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                              appGlobalStyles
+                            >
+                              <div *ngIf="!empty(hotel_image_html); else default_hotel_image_html"
+                                [innerHTML]="hotel_image_html">
+
+                              </div>
+                              <ng-template #default_hotel_image_html>
+                                <div *ngIf="!empty(hotel_image)">
+                                  <img [src]="hotel_image" alt="hotel image">
+                                </div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_media_group_type) && hotel_info_media_group_type && strtolower(hotel_info_media_group_type) == 'text'">
+                          <div class="hotel_media_text_container" style="text-align: center;">
+                            <div class="hotel_info_media_text_container hotel_info_content_switch_header_text paragraph-16"
+                              style="width: 500px"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_info_media_text_container"
+                              appGlobalStyles
+                            >
+                              <div
+                                *ngIf="!empty(hotel_info_media_content_switch_text_html); else default_hotel_info_media_content_switch_text_html"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="hotel_info_media_content_switch_text_html"
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                                appGlobalStyles
+                                [innerHTML]="hotel_info_media_content_switch_text_html"
+                              >
+                              </div>
+                              <ng-template #default_hotel_info_media_content_switch_text_html>
+                                <div
+                                  [global_styles]="currentTemplateGlobalStyles"
+                                  [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                  content_style_key="hotel_info_media_content_switch_text_html"
+                                  data-global_style_color="primary_color"
+                                  [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                                  appGlobalStyles
+                                >
+                                  HOTEL INFORMATION
+                                </div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_media_group_type) && hotel_info_media_group_type && strtolower(hotel_info_media_group_type) == 'video'">
+                          <div class="hotel_info_media_video_container">
+                            <div class="hotel_video_media_container_wrapper"
+                              style="width: 500px"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_video_media_container_wrapper"
+                              appGlobalStyles
+                            >
+                              <div class="video_iframe_container hotel_video_preview fullscreen-video-preview">
+                                <ng-container
+                                  *ngIf="!empty(hotel_info_media_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                  <iframe class="fullscreen-iframe" [src]="hotel_info_media_content_switch_video"
+                                    frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen
+                                    mozallowfullscreen allowfullscreen></iframe>
+                                </ng-container>
+                              </div>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                        <ng-container
+                          *ngIf="!empty(hotel_info_media_group_type) && hotel_info_media_group_type && strtolower(hotel_info_media_group_type) == 'carousel'">
+                          <div class="hotel_info_media_carousel_container_holder">
+                            <div class="content_container_general_carousel_wrapper homepage_hotel_section_carousel_wrapper">
+                              <swiper-container swiperElement [config]="hotelInfoMediaCarouselOptions" init="false">
+                                <swiper-slide *ngFor="let slide of hotel_info_media_carousel_items; let index = index">
+                                  <div class="slide_item edit-element-link">
+                                    <ng-container *ngIf="slide.type == 'image'">
+                                      <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                    </ng-container>
+                                    <ng-container *ngIf="slide.type == 'video'">
+                                      <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                        allowfullscreen></iframe>
+                                    </ng-container>
+                                  </div>
+                                </swiper-slide>
+                              </swiper-container>
+                              <ng-container *ngIf="count(hotel_info_media_carousel_items) > 1">
+                                <div class="carousel-nav-control hotel_info_media_carousel_prev prev slick-arrow"
+                                  aria-label="Next" role="button">
+                                  <img [src]="slide_previous_icon" alt="Prev" />
+                                </div>
+                                <div class="carousel-nav-control hotel_info_media_carousel_next next slick-arrow"
+                                  aria-label="Next" role="button">
+                                  <img [src]="slide_next_icon" alt="Prev" />
+                                </div>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </ng-container>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="more_text_top_wrapper">
+                    <div class="more_text_container" style="width:100%;">
+                      <div class="more_text_wrapper  paragraph-16"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="more_text_wrapper"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                        appGlobalStyles
+                      >
+                        <div *ngIf="!empty(more_text_html); else default_more_text_html" [innerHTML]="more_text_html">
+
+                        </div>
+                        <ng-template #default_more_text_html>
+                          <div>Add Text</div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class=" hotel_information_divider_container_2">
+                <div class="hotel_horizontal_divider_container "
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="content_styles" 
+                  [mobile_content_styles]="$content_mobile_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="hotel_bottom_horizontal_divider_container"
+                  appGlobalStyles
+                >
+                  <hr class="hotel_horizontal_divider edit-element-link"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="hotel_horizontal_divider"
+                    data-global_style_background="primary_color"
+                    appGlobalStyles
+                  >
+                </div>
+              </div>
+
+              <div class="hotel_map_wrapper">
+                <div class="hotel_information_content_container section_container">
+                  <div class="map_content d-flex justify-content-center flex-flow-wrap">
+                    <div class="map_art_wrapper">
+                      <div class="hotel_map_art_container  "
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="content_styles" 
+                        [mobile_content_styles]="$content_mobile_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="hotel_map_art_container"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                        appGlobalStyles
+                      >
+                        <div *ngIf="!empty(hotel_map_art_html); else default_hotel_map_art_html"
+                          [innerHTML]="hotel_map_art_html">
+
+                        </div>
+                        <ng-template #default_hotel_map_art_html>
+                          <div *ngIf="!empty(map_section_art)">
+                            <img [src]="map_section_art" alt="Art">
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+
+                    <div class="hotel_map_container" style="flex: 1;"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="content_styles" 
+                      [mobile_content_styles]="$content_mobile_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="hotel_map_container"
+                      [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                      appGlobalStyles
+                    >
+                      <ng-container
+                        *ngIf="!empty(hotel_info_map_media_group_type) && hotel_info_map_media_group_type && strtolower(hotel_info_map_media_group_type) == 'image'">
+                        <div class="hotel_info_map_image_wrapper">
+                          <div class="fr-view">
+                            <div *ngIf="!empty(hotel_map_html); else default_hotel_map_html"
+                              [innerHTML]="hotel_map_html">
+
+                            </div>
+                            <ng-template #default_hotel_map_html>
+                              <div *ngIf="!empty(map_image)">
+                                <a href="#" rel="noopener noreferrer" target="_blank">
+                                  <img [src]="map_image" class="fr-fic fr-dii w-100" alt="Map">
+                                </a>
+                              </div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(hotel_info_map_media_group_type) && hotel_info_map_media_group_type && strtolower(hotel_info_map_media_group_type) == 'video'">
+                        <div class="hotel_info_map_video_wrapper" style="text-align: center; flex: 1;">
+                          <div class="hotel_info_map_video_wrapper_wrapper"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="hotel_info_map_video_wrapper_wrapper"
+                            appGlobalStyles
+                          >
+                            <div class="video_iframe_container hotel_info_map_video_preview fullscreen-video-preview">
+                              <ng-container
+                                *ngIf="!empty(hotel_info_map_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                <iframe class="fullscreen-iframe" [src]="hotel_info_map_content_switch_video"
+                                  frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(hotel_info_map_media_group_type) && hotel_info_map_media_group_type && strtolower(hotel_info_map_media_group_type) == 'text'">
+                        <div class="hotel_info_map_text_wrapper" style="text-align: center; flex: 1;">
+                          <div class="d-flex justify-content-center">
+                            <div style="flex: 1;">
+                              <div class="hotel_info_map_text hotel_info_map_text_container paragraph-16"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="hotel_info_map_text_container"
+                                appGlobalStyles
+                              >
+                                <div
+                                  [global_styles]="currentTemplateGlobalStyles"
+                                  [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                  content_style_key="hotel_info_map_content_switch_text_html"
+                                  data-global_style_color="primary_color"
+                                  [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                                  appGlobalStyles
+                                >
+                                  <div
+                                    *ngIf="!empty(hotel_info_map_content_switch_text_html); else default_hotel_info_map_content_switch_text_html"
+                                    [innerHTML]="hotel_info_map_content_switch_text_html">
+
+                                  </div>
+                                  <ng-template #default_hotel_info_map_content_switch_text_html>
+                                    HOTEL MAP INFORMATION
+                                  </ng-template>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+
+                      <ng-container
+                        *ngIf="!empty(hotel_info_map_media_group_type) && hotel_info_map_media_group_type && strtolower(hotel_info_map_media_group_type) == 'carousel'">
+                        <div class="content_switch_container">
+                          <div class="content_container_general_carousel_wrapper">
+                            <div class="hotel_info_map_carousel_container"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="hotel_info_map_carousel_container"
+                              appGlobalStyles
+                            >
+                              <swiper-container swiperElement [config]="hotelInfoMapCarouselOptions" init="false">
+                                <swiper-slide *ngFor="let slide of hotel_info_map_carousel_items; let index = index">
+                                  <div class="slide_item edit-element-link">
+                                    <ng-container *ngIf="slide.type == 'image'">
+                                      <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                    </ng-container>
+                                    <ng-container *ngIf="slide.type == 'video'">
+                                      <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                        allowfullscreen></iframe>
+                                    </ng-container>
+                                  </div>
+                                </swiper-slide>
+                              </swiper-container>
+                              <ng-container *ngIf="count(hotel_info_map_carousel_items) > 1">
+                                <div class="carousel-nav-control hotel_info_map_carousel_prev prev slick-arrow"
+                                  aria-label="Prev" role="button">
+                                  <img [src]="slide_previous_icon" alt="Prev" />
+                                </div>
+                                <div class="carousel-nav-control hotel_info_map_carousel_next next slick-arrow"
+                                  aria-label="Next" role="button">
+                                  <img [src]="slide_next_icon" alt="Next" />
+                                </div>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                    </div>
+
+                  </div>
+
+                  <div>
+                  </div>
+
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </ng-template>
+
+      <ng-template #faqTemplateRef>
+        <!-- FAQ SECTION -->
+        <app-components-loader [showLoader]="isFetchingFaqs" [spinnerMessage]="'Fetching FAQs...'">
+          <section appScrollSection="faq" class="faq_section" id="faq">
+            <div class="faq_wrapper">
+              <div class="faq_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="content_styles" 
+                [mobile_content_styles]="$content_mobile_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="faq_container"
+                data-global_style_background="primary_color"
+                data-global_style_color="secondary_color"
+                [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                appGlobalStyles
+              >
+                <div class="faq_content_container section_container">
+                  <div class="faq_outer_container">
+                    <div class="faq_heading_section">
+                      <ng-container
+                        *ngIf="!empty(faq_header_group_content_type) && faq_header_group_content_type && strtolower(faq_header_group_content_type) == 'text'">
+                        <div class="text_and_icon_container">
+                          <div class="faq_heading heading-24"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="faq_heading"
+                            data-global_style_color="accent_color_1"
+                            [data-global_style_font_family]="empty(use_default_fonts) ? 'heading_font' : ''"
+                            appGlobalStyles
+                          >
+                            <div *ngIf="!empty(faq_heading_html); else default_faq_heading_html"
+                              [innerHTML]="faq_heading_html"></div>
+                            <ng-template #default_faq_heading_html>
+                              <div>
+                                <div class="text">FREQUENTLY ASKED QUESTIONS</div>
+                              </div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(faq_header_group_content_type) && faq_header_group_content_type && strtolower(faq_header_group_content_type) == 'image'">
+                        <div class="faq_header_image_wrapper content_switch_container" style="flex: 1">
+                          <div class="faq_header_image_content_container"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="faq_header_image_content_container"
+                            appGlobalStyles
+                          >
+                            <div class="fullscreen-image-preview">
+                              <div *ngIf="!empty(faq_header_content_switch_image) ; else defaultContentSwitchImage"
+                                [innerHTML]="faq_header_content_switch_image">
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(faq_header_group_content_type) && faq_header_group_content_type && strtolower(faq_header_group_content_type) == 'video'">
+                        <div class="faq_header_video_wrapper content_switch_container">
+                          <div class="faq_header_video_wrapper"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="faq_header_video_wrapper"
+                            appGlobalStyles
+                          >
+                            <div
+                              class="faq_heading_video_iframe_container faq_header_video_preview fullscreen-video-preview">
+                              <ng-container *ngIf="!empty(faq_header_video); else defaultContentSwitchVideoThumbnail">
+                                <iframe class="fullscreen-iframe" [src]="faq_header_video" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                      <ng-container
+                        *ngIf="!empty(faq_header_group_content_type) && faq_header_group_content_type && strtolower(faq_header_group_content_type) == 'carousel'">
+                        <div class="faq_header_carousel_wrapper content_switch_container">
+                          <div class="content_container_general_carousel_wrapper">
+                            <div class="faq_header_carousel_container"
+                              [global_styles]="currentTemplateGlobalStyles"
+                              [content_styles]="content_styles" 
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="faq_header_carousel_container"
+                              appGlobalStyles
+                            >
+                              <swiper-container swiperElement [config]="faqHeaderCarouselOptions" init="false">
+                                <swiper-slide *ngFor="let slide of faq_header_carousel_items; let index = index">
+                                  <div class="slide_item edit-element-link">
+                                    <ng-container *ngIf="slide.type == 'image'">
+                                      <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                    </ng-container>
+                                    <ng-container *ngIf="slide.type == 'video'">
+                                      <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                        allowfullscreen></iframe>
+                                    </ng-container>
+                                  </div>
+                                </swiper-slide>
+                              </swiper-container>
+                              <ng-container *ngIf="count(faq_header_carousel_items) > 1">
+                                <div class="carousel-nav-control faq_header_carousel_prev prev slick-arrow"
+                                  aria-label="Prev" role="button">
+                                  <img [src]="slide_previous_icon" alt="Prev" />
+                                </div>
+                                <div class="carousel-nav-control faq_header_carousel_next next slick-arrow"
+                                  aria-label="Next" role="button">
+                                  <img [src]="slide_next_icon" alt="Next" />
+                                </div>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                    </div>
+                    <div class="faq_questions_wrapper">
+                      <ng-container *ngIf="(!empty(faqs) && is_array(faqs)); else noFaqs">
+                        <ng-container *ngFor="let _faq of faqs">
+                          <ng-container *ngIf="(!empty(_faq))">
+                            <div ngbAccordion class="panel-group">
+                              <ng-container *ngFor="let faq of _faq">
+                                <div ngbAccordionItem *ngIf="!empty(faq['_id']) && !empty(faq['question'])"
+                                  class="panel panel-default"
+                                  [global_styles]="currentTemplateGlobalStyles"
+                                  [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                  [current_template_last_updated]="currentTemplateLastUpdated"
+                                  content_style_key="faq_panel"
+                                  data-global_style_background="primary_color"
+                                  data-global_style_color="secondary_color"
+                                  data-global_style_border_color="accent_color_1"
+                                  appGlobalStyles
+                                >
+                                  <div ngbAccordionHeader class="panel-heading">
+                                    <h4 ngbAccordionToggle class="panel-title custom-tags ct-type-two"
+                                      style="border:0px;">
+                                      <a role="button" class="faq_panel_title"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="faq_panel_title"
+                                        data-global_style_background="primary_color"
+                                        data-global_style_color="secondary_color"
+                                        [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                                        appGlobalStyles
+                                      >
+                                        <i class="more-less fa fa-plus"></i>
+                                        <div class="heading-18" [innerHTML]="faq['question']"></div>
+                                      </a>
+                                    </h4>
+                                  </div>
+                                  <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody class="panel-body faq_panel_body bse-tb-content-wrapper paragraph-16"
+                                      [global_styles]="currentTemplateGlobalStyles"
+                                      [content_styles]="content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles"
+                                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                      [current_template_last_updated]="currentTemplateLastUpdated"
+                                      content_style_key="faq_panel_body"
+                                      data-global_style_color="secondary_color"
+                                      [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                                      appGlobalStyles
+                                      [innerHTML]="faq['answer']"></div>
+                                  </div>
+                                </div>
+                              </ng-container>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                      <ng-template #noFaqs>
+                        <div class="no_faq" data-use_bse_toolbar="true" data-bse_toolbar_actions="visibility-toggle"
+                          data-bse_toolbar_target_options="visibility-toggle:.faq_coming_soon_container"
+                          data-bse_toolbar_container_class="floating_toolbar" data-non_responsive_label="Text">
+                          <div class="faq_coming_soon_container heading-18"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="faq_coming_soon_container"
+                            appGlobalStyles
+                          >
+                            <div *ngIf="!empty(faq_coming_soon_html); else default_faq_coming_soon_html" [innerHTML]="faq_coming_soon_html">
+
+                            </div>
+                            <ng-template #default_faq_coming_soon_html>
+                              <div>Coming soon</div>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </app-components-loader>
+      </ng-template>
+    </div>
+  </div>
+</div>

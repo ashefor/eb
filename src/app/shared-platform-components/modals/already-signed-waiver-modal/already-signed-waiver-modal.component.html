@@ -1,0 +1,38 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body bse-tb-content-wrapper"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_body'])) ? createObjectStyles(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_body']) : 'background:' +secondary_color+ ';'">
+            <div class="close_modal_hide_container">
+                <span class="close-modal edit-element-link bse-tb-content-wrapper"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_close_icon']) : 'border: 1px solid ' +primary_color+ ';' + 'background:' +primary_color+ ';' + 'color: '+secondary_color+ ''">X</span>
+            </div>
+            <div class="modal-body-main">
+                <!-- Already Signed Waiver -->
+                <div class="signed-waiver-popup-inner">
+                    <div class="waiver_text_wrapper">
+                        <div class="uta_subtitle content_text_wrapper bse-tb-content-wrapper text-editor inline-editor paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['already_signed_waiver_content_text'])) ? createObjectStyles(modal_popups['content_styles']['already_signed_waiver_content_text']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')">
+                        <div *ngIf="!empty(already_signed_waiver_content_text); else default_already_signed_waiver_content_text"
+                            [innerHTML]="already_signed_waiver_content_text">
+
+                        </div>
+                        <ng-template #default_already_signed_waiver_content_text>
+                            <div> You've already signed your waiver. <br /> Thanks!</div>
+                        </ng-template>
+                    </div>
+                    </div>
+                    <div class="button_container">
+                        <div class="alread_signed_waiver_button_wrapper login_button_container paragraph-16"
+                                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_confirm_button_container'])) ? createObjectStyles(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_confirm_button_container']) : ''">
+                                <button type="button" class="edit-element-link uta_button"
+                                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_confirm_button'])) ? createObjectStyles(modal_popups['content_styles']['already_signed_waiver_modal_popup_modal_confirm_button']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                                    OK
+                                </button>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

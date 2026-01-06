@@ -1,0 +1,190 @@
+<ng-container  *ngIf="formField && isObject(formField) && !empty(formField.machine_name)">
+
+  <ng-container
+    *ngIf="
+      (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+      && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+    "
+  >
+    <ng-container *ngIf="!empty(formField['type']) && formField['type'] !== 'multi_checkbox'">
+      <app-hidden-input-field
+        [fieldName]="(isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']"
+        [fieldValue]="(!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']])) ? attendeeData[formField['machine_name']] : (!empty(formField['default_value']) ? formField['default_value'] : '')"
+        [attendeeFormGroupRef]="attendeeFormGroupRef"
+        [dataAttributes]="{
+      'data-value':currentIndex,
+      }"
+      ></app-hidden-input-field>
+    </ng-container>
+    <ng-container *ngIf="!empty(formField['type']) && formField['type']==='multi_checkbox'">
+      <ng-container *ngIf="(!empty(attendeeData) && !empty(attendeeData[formField['machine_name']]) && isArray(attendeeData[formField['machine_name']])); else defaultValueRef">
+        <ng-container *ngFor="let saved_option_item of attendeeData[formField['machine_name']]; let item_index = index">
+          <app-hidden-input-field
+            [fieldName]="((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])+'[]'"
+            [fieldValue]="saved_option_item"
+            [attendeeFormGroupRef]="attendeeFormGroupRef"
+          ></app-hidden-input-field>
+        </ng-container>
+      </ng-container>
+
+      <ng-template  #defaultValueRef>
+        <ng-container *ngIf="!empty(formField['default_value'])">
+          <app-hidden-input-field
+            [fieldName]="((isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name'])+'[0]'"
+            [fieldValue]="formField['default_value']"
+            [attendeeFormGroupRef]="attendeeFormGroupRef"
+          ></app-hidden-input-field>
+        </ng-container>
+      </ng-template>
+    </ng-container>
+  </ng-container>
+  <ng-container>
+
+    <ng-container>
+      <ng-container *ngIf="(!empty(formField['option_list_items']) && isArray(formField['option_list_items']))">
+        <ng-container *ngIf="(!empty(formField['type']) && inArray(formField['type'],['checkbox','radio'])); else multiCheckboxFieldRef">
+          <mat-radio-group
+            [formControl]="
+                   !(
+                  (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                   && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                  )?
+                   attendeeFormGroupRef.get(formField['machine_name'])
+                   : ''
+                  "
+            (change)="handleRadioChanges($event, formField)"
+          >
+            <ng-container *ngFor="let optionItem of formField['option_list_items']">
+              <ng-container *ngIf="!empty(optionItem) && isString(optionItem)">
+                    <mat-radio-button
+                      color="primary"
+                      [checked]="
+                  (
+                  (!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']]))
+                  &&
+                  (
+                    (!empty(attendeeData) && isArray(attendeeData[formField['machine_name']]) && inArray(optionItem, attendeeData[formField['machine_name']]))
+                    ||
+                    (
+                      !empty(attendeeData)
+                      &&
+                      (isString(attendeeData[formField['machine_name']]) || isNumber(attendeeData[formField['machine_name']]))
+                      && (attendeeData[formField['machine_name']] === optionItem)
+                    )
+                    ||
+                    (
+                      !empty(formField['default_value'])
+                      && formField['default_value'] === optionItem
+                    )
+                  )
+                  )
+                  "
+                      [disabled]="
+                  (
+                  (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                   && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                    )
+                  "
+                      [name]="
+                   !(
+                  (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                   && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                  )?
+                   (
+                     (
+                     (isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']
+                     )
+                   )
+                   : ''
+                  "
+
+                      value="{{(isBoolean(formField['is_age_group_field']) && formField['is_age_group_field']) ? (trim(strtolower(optionItem)) === 'no' ? 'Adult' : (trim(strtolower(optionItem)) === 'yes' ? 'Child' : optionItem)) : optionItem}}"
+                      [ngClass]="[
+                    (isBoolean(formField['is_age_group_field']) && formField['is_age_group_field']) ? 'age_group_action' : '',
+                    (
+                    (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                     && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                    ) ? 'not-allowed-cursor' : ''
+                  ]"
+                      [attr.id]="(!empty(formField['machine_name'])?(formField['machine_name']+currentIndex+'_'+underscore(optionItem)): null)"
+                    >
+                      {{!empty(trim(optionItem)) ? optionItem : 'Blank/Empty'}}
+                  </mat-radio-button>
+
+              </ng-container>
+          </ng-container>
+
+          </mat-radio-group>
+        </ng-container>
+        <ng-template #multiCheckboxFieldRef>
+          <div class="checkbox-group">
+
+            <ng-container *ngFor="let optionItem of formField['option_list_items']">
+              <ng-container *ngIf="isString(optionItem)">
+                <mat-checkbox
+                  color="primary"
+
+                  (change)="handleCheckboxChanges($event, formField)"
+                  [checked]="
+                  (
+                  (!empty(formField['machine_name']) && !empty(attendeeData) && !empty(attendeeData[formField['machine_name']]))
+                  &&
+                  (
+                    (!empty(attendeeData) && isArray(attendeeData[formField['machine_name']]) && inArray(optionItem, attendeeData[formField['machine_name']]))
+                    ||
+                    (
+                      !empty(attendeeData)
+                      &&
+                      (isString(attendeeData[formField['machine_name']]) || isNumber(attendeeData[formField['machine_name']]))
+                      && (attendeeData[formField['machine_name']] === optionItem)
+                    )
+                    ||
+                    (
+                      !empty(formField['default_value'])
+                      && formField['default_value'] === optionItem
+                    )
+                  )
+                  )
+                  "
+
+                  [disabled]="
+                  (
+                  (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                   && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                    )
+                  "
+                  [name]="
+                   !(
+                  (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                   && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                  )?
+                   (
+                     (
+                     (isBoolean(formField['is_guest_form']) && formField['is_guest_form']) ? ('attendee[' + currentIndex + '][' + formField['machine_name'] + ']') : formField['machine_name']
+                     )
+                   )
+                   : ''
+                  "
+
+                  value="{{(isBoolean(formField['is_age_group_field']) && formField['is_age_group_field']) ? (trim(strtolower(optionItem)) === 'no' ? 'Adult' : (trim(strtolower(optionItem)) === 'yes' ? 'Child' : optionItem)) : optionItem}}"
+                  [ngClass]="[
+                    (isBoolean(formField['is_age_group_field']) && formField['is_age_group_field']) ? 'age_group_action' : '',
+                    (
+                    (isBoolean(formField['is_pre_populate_user_info']) && formField['is_pre_populate_user_info'])
+                     && !(isBoolean(formField['is_edit_prepopulated_field']) && formField['is_edit_prepopulated_field'])
+                    ) ? 'not-allowed-cursor' : ''
+                  ]"
+                  [attr.id]="(!empty(formField['machine_name'])?(formField['machine_name']+currentIndex+'_'+underscore(optionItem)): null)"
+                >
+                  {{!empty(trim(optionItem)) ? optionItem : 'Blank/Empty'}}
+                </mat-checkbox>
+
+              </ng-container>
+            </ng-container>
+
+          </div>
+        </ng-template>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-container>

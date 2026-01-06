@@ -1,0 +1,48 @@
+<ng-container *ngIf="!empty(activity_group_by_category)">
+    <ng-container *ngIf="!empty(display_categories)">
+        <div class="agenda_category_heading">
+            <div class="agenda_category_container"
+                data-style_output_field_name="content_styles[agenda_category_container]"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="agenda_category_container"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                appGlobalStyles
+                data-global_style_color="primary_color"
+            >
+                {{ display_categories }}
+            </div>
+        </div>
+        <div class="agenda_category_heading_text">
+            <div class="agenda_category_sub_text_container"
+                data-style_output_field_name="content_styles[agenda_category_sub_text_container]"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="agenda_category_sub_text_container"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                appGlobalStyles
+            >
+                <div *ngIf="!empty(activity_category_description_text); else default_activity_category_description_text" [innerHTML]="activity_category_description_text">
+
+                </div>
+                <ng-template #default_activity_category_description_text>
+                    Based on the descriptions below, please sign up for one of the activities.
+                </ng-template>
+            </div>
+        </div>
+    </ng-container>
+    <app-activities-agenda-item
+        *ngFor="let agenda of activity_group_by_category; let isFirst = first"
+        [agendaItem]="agenda"
+        [isFirst]="isFirst"
+        [attendeeData]="attendee_data"
+        style="width: 100%;"
+    >
+    </app-activities-agenda-item>
+</ng-container>

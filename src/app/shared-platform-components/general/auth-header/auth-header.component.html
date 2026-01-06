@@ -1,0 +1,102 @@
+<div class="template-header">
+    <div class="header-info-container header_1_main_wrapper bse-general-style" style="display: block;">
+      <div class="header_1_container"
+        [class]="!empty($header_1_display) && $header_1_display ==='none'? 'bt-vs-hidden':''" id="header_1_container"
+        [style]="!empty($header_1_container_styles) ? $header_1_container_styles : ''"
+        data-visibility_toggle_type='inline'
+        [data-uploaded_image_width]="!empty($header_1_uploaded_image_width) ? $header_1_uploaded_image_width : 0"
+        [data-uploaded_image_height]="!empty($header_1_uploaded_image_height) ? $header_1_uploaded_image_height : 0"
+        [data-background_type]="!empty($header_1_background_type) ? $header_1_background_type : ''"
+        data-image_background_selector=".header_1_container"
+        appAutoAdjustBackground
+      >
+        <div class="header-info-inner-container">
+          <div class="event_logo_container">
+            <div class="">
+              <div class="header_1_event_logo_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header_1_event_logo_container"
+                appGlobalStyles
+                data-visibility_toggle_type='inline'
+              >
+                <div class="" data-output_input_element="header_1_logo">
+                  <ng-container *ngIf="(!empty(event_details_logo)); else default">
+                    <div [innerHTML]="event_details_logo"></div>
+                  </ng-container>
+                  <ng-template #default>
+                    <ng-container *ngIf="(!empty(general_template_event_logo))">
+                      <div>
+                        <img [src]="general_template_event_logo" alt="Event logo">
+                      </div>
+                    </ng-container>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="event_name_container">
+            <div class="">
+              <div class="header_1_event_name_wrapper heading-24"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header_1_event_name_wrapper"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="empty(use_default_fonts) ? 'headline_font' : ''"
+                appGlobalStyles
+              >
+                <ng-container *ngIf="!empty(event_name); else default_event_title">
+                  <div [innerHTML]="event_name"></div>
+                </ng-container>
+                <ng-template #default_event_title>
+                  <div [style]="!empty(default_header_1_event_name_wrapper_styles) ? createObjectStyles(default_header_1_event_name_wrapper_styles) : ''">
+                    {{current_event_title}}
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+          <div class="event_date_container">
+            <div class="">
+              <div class="header_1_event_date_container paragraph-16"
+                [global_styles]="currentTemplateGlobalStyles"
+                [content_styles]="$content_styles"
+                [fallback_content_styles]="$general_content_styles"
+                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                [current_template_last_updated]="currentTemplateLastUpdated"
+                content_style_key="header_1_event_date_container"
+                data-global_style_color="primary_color"
+                [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                appGlobalStyles
+              >
+                <ng-container *ngIf="!empty(event_date_location); else default_event_date_location">
+                  <div [innerHTML]="event_date_location"></div>
+                </ng-container>
+                <ng-template #default_event_date_location>
+                  <div>
+                    <span>
+                      {{current_event_start ? startDate : ''}}
+                    </span>
+                    <ng-container *ngIf="showEventCityAndState">
+                      <span class="dash paragraph-16">-</span>
+                      <span class="city_text paragraph-16">
+                        {{current_event_city ? current_event_city : ''}}
+                        {{current_event_city && current_event_state ? ',' : ''}}
+                        {{current_event_state ? current_event_state : ''}}
+                      </span>
+                    </ng-container>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,9 @@
+<div class="slide_item w-100">
+    <div class="slide_item_content slide_item_content"
+        [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['slide_item_content'])) ? ($current_template_data['content_styles']['slide_item_content'] | objectStyles) : ''">
+        <app-meeting-overview-agenda-header [$current_template_data]="$current_template_data" [display_heading]="display_heading"></app-meeting-overview-agenda-header>
+        <ng-container *ngFor="let agenda of agendas; trackBy: trackByAgenda">
+            <app-meeting-overview-agenda-item [$current_template_data]="$current_template_data" [agenda_item]="agenda"></app-meeting-overview-agenda-item>
+        </ng-container>
+    </div>
+</div>

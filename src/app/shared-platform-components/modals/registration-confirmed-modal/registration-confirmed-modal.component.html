@@ -1,0 +1,86 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x" id="bse_confirmed_registration_popup"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body bse-tb-content-wrapper"
+            [style]="(!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''">
+            <div class="close_modal_hide_container">
+                <span (click)="dismiss()" role="button" class="close-modal edit-element-link bse-tb-content-wrapper"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+            </div>
+            <div class="modal-body-main">
+                <!-- confirmed registration -->
+                <div class="confirmed-registration-popup-inner">
+                    <div class="cr_text_wrapper">
+                        <div class="uta_title header_title_container text-editor inline-editor bse-tb-content-wrapper paragraph-16"
+                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_header_title_container'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_header_title_container']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')"
+                        >
+                            <div *ngIf="!empty(header_title_text); else default_header_title_text"
+                                [innerHTML]="header_title_text"
+                            >
+                            </div>
+                            <ng-template #default_header_title_text>
+                                <div> THANK YOU!</div>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="login_text_wrapper">
+                        <div class="bse-tb-custom-tag">
+                            <div
+                                class="uta_subtitle header_subtitle_container text-editor inline-editor bse-tb-content-wrapper paragraph-16"
+                                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_header_sub_text'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_header_sub_text']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                            >
+                                <div *ngIf="!empty(confirmed_registration_modal_popup_header_sub_text); else default_header_subtitle_text"
+                                    [innerHTML]="confirmed_registration_modal_popup_header_sub_text">
+                                </div>
+                                <ng-template #default_header_subtitle_text>
+                                    <div>
+                                        We're excited that you will be joining us.<br>
+                                        Please check your inbox for your confirmation email.
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cal_container">
+                        <div class="add_to_cal_txt add_calender_container edit-element-link bse-tb-content-wrapper paragraph-16"
+                                [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_add_to_calendar_text'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_add_to_calendar_text']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')">
+                                <div *ngIf="!empty(confirmed_registration_modal_popup_add_to_calendar_text); else default_add_to_calendar_text"
+                                    [innerHTML]="confirmed_registration_modal_popup_add_to_calendar_text"></div>
+                                <ng-template #default_add_to_calendar_text>
+                                    <div>
+                                        Add to your calendar:
+                                    </div>
+                                </ng-template>
+                            </div>
+                        <div class="bse_registration_confirmation_popup_calender_links_main_container" [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['bse_registration_confirmation_popup_calender_links_main_container'])) ? createObjectStyles(modal_popups['content_styles']['bse_registration_confirmation_popup_calender_links_main_container']) : ''">
+                            <div class="calendar-links edit-element-link bse-calendar-links-wrapper" [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_container'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_container']) : ''">
+                                <ng-container *ngIf="!empty(calendar_buttons)">
+                                    <div class="calendar-links-row paragraph-16">
+                                        <span *ngIf="!empty(calendar_buttons['outlook'])" role="button" (click)="addToCalendar('outlook')" class="calendar-btn outlook"
+                                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                                            Outlook
+                                        </span>
+                                        <span *ngIf="!empty(calendar_buttons['ical'])" role="button" (click)="addToCalendar('ical')" class="calendar-btn ical"
+                                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                                            Apple iCal
+                                        </span>
+                                    </div>
+                                    <div class="calendar-links-row paragraph-16">
+                                        <span *ngIf="!empty(calendar_buttons['google'])" role="button" (click)="addToCalendar('google')" class="calendar-btn google"
+                                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                                            Google
+                                        </span>
+                                        <span *ngIf="!empty(calendar_buttons['yahoo'])" role="button" (click)="addToCalendar('yahoo')" class="calendar-btn yahoo"
+                                            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons'])) ? createObjectStyles(modal_popups['content_styles']['confirmed_registration_modal_popup_calendar_buttons']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ';' + ((empty(use_default_fonts) && !empty(button_font)) ? 'font-family: ' + button_font + ';' : '')">
+                                            Yahoo
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,2 @@
+/* .elliptical_blast_template.agenda_page .template-main-container .template-main-container-inner .activities_wrapper .accordion .accordion-item .accordion-header button{ height: 90px;} */
+.accordion-button:not(.collapsed):after { display: none;}

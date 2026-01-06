@@ -1,0 +1,330 @@
+<footer *ngIf="showFooter | async" class="elliptical_blast_template">
+  <div class="footer_template_main_wrapper"
+    style="display: block;width:100%;"
+  >
+    <div
+      class="template-footer"
+      [class]="!empty($footer_display) && $footer_display ==='none'?'bt-vs-hidden':''"
+      id="footer-content"
+      [style]="!empty($footer_container_styles) ? $footer_container_styles : ''"
+    >
+      <div class="template-footer-inner-1" style="width:100%;">
+        <div class="image_button_section d-flex align-items-center flex-flow-row-wrap" style="width:100%;">
+          <div class="image_section">
+            <div class="footer_event_logo_image">
+              <div class="">
+                <div class="bse-tb-content-wrapper footer_image_element_wrapper"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$footer_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="footer_image_element_wrapper"
+                  appGlobalStyles
+                >
+                  <div class="footer-image">
+                    <div *ngIf="!empty($footer_promotional_image_html); else footer_image_default"
+                      [innerHTML]="$footer_promotional_image_html"
+                    >
+                    </div>
+                    <ng-template #footer_image_default>
+                      <ng-container *ngIf="!empty(top_left_image)">
+                        <div>
+                          <img [src]="top_left_image"
+                            class="footer-promotional-image-preview "
+                          />
+                        </div>
+                      </ng-container>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="button_section" *ngIf="show_register_now_button">
+            <div class="footer-register-button-holder">
+              <div class="">
+                <div class="footer_register_button_wrapper"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$footer_content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="footer_register_button_wrapper"
+                  appGlobalStyles
+                >
+                  <div class="paragraph-16">
+                    <ng-container
+                      *ngIf="!empty(register_button_html); else default_register_button_html"
+                    >
+                      <div
+                        (click)="navigateToRegisterNow()"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$footer_content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="footer_register_button"
+                        data-global_style_color="secondary_color"
+                        data-global_style_background="primary_color"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+                        element_class="footer_register_now_btn"
+                        appGlobalStyles
+                        [innerHTML]="register_button_html"
+                      ></div>
+                    </ng-container>
+                    <ng-template #default_register_button_html>
+                      <button
+                        (click)="navigateToRegisterNow()"
+                        type="button"
+                        class="footer-register-button footer_register_now_btn"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$footer_content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        content_style_key="footer_register_button"
+                        data-global_style_color="secondary_color"
+                        data-global_style_background="primary_color"
+                        [data-global_style_font_family]="empty(use_default_fonts) ? 'button_font' : ''"
+                        appGlobalStyles
+                      >
+                        REGISTER NOW
+                      </button>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="template-footer-links-section" style="width:100%;">
+        <div class="" style="width:100%;">
+          <div class="bse-tb-content-wrapper footer_links_section_wrapper"
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$footer_content_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="footer_links_section_wrapper"
+            appGlobalStyles
+          >
+            <div class="footer_links_section_inner_container"
+              [global_styles]="currentTemplateGlobalStyles"
+              [content_styles]="$footer_content_styles"
+              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+              [current_template_last_updated]="currentTemplateLastUpdated"
+              content_style_key="footer_links_section_inner_container"
+              data-global_style_border_color="primary_color"
+              appGlobalStyles
+            >
+              <div class="footer-links d-flex justify-content-center align-items-stretch">
+                <div class="">
+                  <div class="footer_link_1_wrapper h-100"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$footer_content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="footer_link_1_wrapper"
+                    appGlobalStyles
+                  >
+                    <div class="link-item top_link bse-tb-content-wrapper paragraph-16"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$footer_content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="footer_link_item"
+                      data-global_style_border_color="primary_color"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                      appGlobalStyles
+                    >
+                      <div
+                        *ngIf="!empty(link_1_html); else default_footer_link_1_html"
+                        [innerHTML]="link_1_html"
+                      >
+                      </div>
+                      <ng-template #default_footer_link_1_html>
+                        <div><a href="/terms">Terms and conditions</a></div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+                <div class="">
+                  <div class="footer_link_2_wrapper h-100"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$footer_content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="footer_link_2_wrapper"
+                    appGlobalStyles
+                  >
+                    <div class="link-item top_link paragraph-16"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$footer_content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="footer_link_item"
+                      data-global_style_border_color="primary_color"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                      appGlobalStyles
+                    >
+                      <div
+                        *ngIf="!empty(link_2_html); else default_footer_link_2_html"
+                        [innerHTML]="link_2_html"
+                      >
+                      </div>
+                      <ng-template #default_footer_link_2_html>
+                        <div class="paragraph-16"><a href="/privacy">Privacy Policy</a></div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+                <div class="">
+                  <div class="footer_link_3_wrapper h-100"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$footer_content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="footer_link_3_wrapper"
+                    appGlobalStyles
+                  >
+                    <div class="link-item top_link paragraph-16"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$footer_content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="footer_link_item"
+                      data-global_style_border_color="primary_color"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                      appGlobalStyles
+                    >
+                      <div
+                        *ngIf="!empty(link_3_html); else default_footer_link_3_html"
+                        [innerHTML]="link_3_html"
+                      >
+                      </div>
+                      <ng-template #default_footer_link_3_html>
+                        <div class="paragraph-16"><a href="/contact">Contact Us</a></div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+                <div class="">
+                  <div class="link-item paragraph-16 social_link_container justtify-content-center align-items-center footer_link_4_wrapper bse-tb-content-wrapper"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$footer_content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="footer_link_4_wrapper"
+                    data-global_style_border_color="primary_color"
+                    data-global_style_color="primary_color"
+                    [data-global_style_font_family]="empty(use_default_fonts) ? 'body_font' : ''"
+                    appGlobalStyles
+                  >
+                    <div class="footer-image-icon-container">
+                      <div class="social-icons-container">
+                        <div class="">
+                          <div class="bse-tb-content-wrapper instagram_icon_element_wrapper"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$footer_content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="instagram_icon_element_wrapper"
+                            appGlobalStyles
+                          >
+                            <div class="">
+                              <div class="social-icon paragraph-16" >
+                                <div *ngIf="!empty(instagram_link); else default_instagram_link" [innerHTML]="instagram_link">
+                                </div>
+                                <ng-template #default_instagram_link>
+                                  <a href="#"><img [src]="defaultInstagramLogoImage" width="28" height="26" alt=""></a>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                                
+                        <div class="">
+                          <div class="facebook_icon_element_wrapper paragraph-16"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$footer_content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="facebook_icon_element_wrapper"
+                            appGlobalStyles
+                          >
+                            <div class="">
+                              <div class="social-icon paragraph-16">
+                                <div *ngIf="!empty(facebook_link); else default_facebook_link" [innerHTML]="facebook_link">
+                                </div>
+                                <ng-template #default_facebook_link>
+                                  <a>
+                                    <img [src]="defaultFacebookLogoImage" width="28" height="26" alt="" srcset="">
+                                  </a>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="">
+                          <div class="twitter_icon_element_wrapper"
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$footer_content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="twitter_icon_element_wrapper"
+                            appGlobalStyles
+                          >
+                            <div class="">
+                              <div class="social-icon last">
+                                <div *ngIf="!empty(twitter_link); else default_twitter_link" [innerHTML]="twitter_link">
+                                </div>
+                                <ng-template #default_twitter_link>
+                                  <a>
+                                    <img [src]="defaultTwitterLogoImage" width="28" height="26" alt="" srcset="">
+                                  </a>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-developer-panel">
+    <div class="footer-developer-panel-inner">
+      <div class="envlor-logo-container">
+        <div class="powered-by-text paragraph-16" [style]="!empty($primary_color) ? 'color:' + $primary_color+ ';' : ''">
+          Powered By
+        </div>
+        <div
+          *ngIf="!empty(envlor_logo)"
+          class="envlor-logo"
+        >
+          <img [src]="envlor_logo">
+        </div>
+        <div class="product-text paragraph-16" [style]="!empty($primary_color) ? 'color:' + $primary_color+ ';' : ''">
+          a Pentapedal® product.
+        </div>
+      </div>
+      <div class="pentapedal-link-container">
+        <div class="developed-by-text paragraph-16" [style]="!empty($primary_color) ? 'color:' + $primary_color+ ';' : ''">
+          Site designed and developed by Pentapedal®
+        </div>
+        <div class="pentapedal-link-text" [style]="!empty($primary_color) ? 'color:' + $primary_color+ ';' : ''">
+          <a href="https://www.pentapedal.com/" target="_blank" rel="noopener noreferrer" data-global_style_color="primary_color">www.Pentapedal.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

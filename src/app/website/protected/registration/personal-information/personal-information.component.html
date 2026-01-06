@@ -1,0 +1,1639 @@
+<ng-template #defaultContentSwitchImage>
+  <div
+    *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+    [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+  </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+
+<div>
+  <div>
+    <div class="registration_section_container">
+      <div class="registration_text_container"
+      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="registration_text_container"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+      appGlobalStyles>
+        <ng-container
+          *ngIf="!empty(personal_info_header_media_group_type) && personal_info_header_media_group_type && strtolower(personal_info_header_media_group_type) == 'text'">
+          <div class="personal_info_text_main_container personal_info_content_switch_container paragraph-16">
+            <div *ngIf="!empty(registration_text); else default_registration_text" [innerHTML]="registration_text">
+
+            </div>
+            <ng-template #default_registration_text>
+              <div>Please enter the information below for the person attending the event.</div>
+            </ng-template>
+          </div>
+        </ng-container>
+        <ng-container
+          *ngIf="!empty(personal_info_header_media_group_type) && personal_info_header_media_group_type && strtolower(personal_info_header_media_group_type) == 'image'">
+          <div class="personal_info_image_container personal_info_content_switch_container">
+            <div class="fullscreen-image-preview">
+              <div *ngIf="!empty(personal_info_content_switch_image); else default_personal_info_content_switch_image"
+                [innerHTML]="personal_info_content_switch_image">
+              </div>
+              <ng-template #default_personal_info_content_switch_image>
+                <div>
+                  <img
+                    src="https://d3bp9g7eptramp.cloudfront.net/self_config/elliptical_blast_template/assets/images/default_hotel_image.png"
+                    alt="" srcset="">
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container
+          *ngIf="!empty(personal_info_header_media_group_type) && personal_info_header_media_group_type && strtolower(personal_info_header_media_group_type) == 'video'">
+          <div class="personal_info_video_container">
+            <div class="personal_info_video_iframe_container personal_info_video_preview fullscreen-video-preview">
+              <ng-container
+                *ngIf="!empty(personal_info_content_switch_video); else default_personal_info_content_switch_video">
+                <iframe class="fullscreen-iframe" [src]="personal_info_content_switch_video" frameborder="0"
+                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+              </ng-container>
+              <ng-template #default_personal_info_content_switch_video>
+                <img src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+                  alt="" srcset="">
+              </ng-template>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container
+          *ngIf="!empty(personal_info_header_media_group_type) && personal_info_header_media_group_type && strtolower(personal_info_header_media_group_type) == 'carousel'">
+          <div class="content_container_general_carousel_wrapper">
+            <div class="">
+              <swiper-container swiperElement [config]="personalInfoTopInfoCarouselOptions" init="false">
+                <swiper-slide *ngFor="let slide of personal_info_top_content_carousel_items; let index = index">
+                  <div class="slide_item edit-element-link">
+                    <ng-container *ngIf="slide.type == 'image'">
+                      <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                    </ng-container>
+                    <ng-container *ngIf="slide.type == 'video'">
+                      <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                        allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                    </ng-container>
+                  </div>
+                </swiper-slide>
+              </swiper-container>
+              <ng-container *ngIf="count(personal_info_top_content_carousel_items) > 1">
+                <div class="carousel-nav-control personal_info_top_content_carousel_prev prev slick-arrow paragraph-16"
+                  aria-label="Prev" role="button">
+                  <img [src]="slide_previous_icon" alt="Prev" />
+                </div>
+                <div class="carousel-nav-control personal_info_top_content_carousel_next next slick-arrow paragraph-16"
+                  aria-label="Next" role="button">
+                  <img [src]="slide_next_icon" alt="Next" />
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+
+    <app-inline-spinner *ngIf="isLoadingForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+
+    <div class="registration_main_content reg" style="min-height: 400px;">
+      <form [formGroup]="attendeeForm" id="attendeeForm" (ngSubmit)="handleRegistrationFormSubmission()">
+        <div class="form-wrap content registration_form_wrapper">
+          <ng-container *ngIf="mainAttendeeFormFields && !empty(mainAttendeeFormFields)">
+            <div class="personal-information registration_section_container">
+              <div class="contact_info_text_main_container">
+                <div class="contact_info_text_wrapper"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="contact_info_text_wrapper"
+      appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(contact_info_media_group_type) && contact_info_media_group_type && strtolower(contact_info_media_group_type) == 'text'">
+                    <div class="contact_info_section_content_text_main_container">
+                      <div class="contact_info_heading_text"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="contact_info_heading_text"
+      appGlobalStyles>
+                        <div class="heading-title text-editor inline-editor"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [clear_existing_styles]="false"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+      appGlobalStyles
+                          [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                          <div *ngIf="!empty(contact_info_heading_text); else default_contact_info_heading_text"
+                            [innerHTML]="contact_info_heading_text">
+                          </div>
+                          <ng-template #default_contact_info_heading_text>
+                            <div class="personal-information-header heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              CONTACT INFORMATION
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(contact_info_media_group_type) && contact_info_media_group_type && strtolower(contact_info_media_group_type) == 'image'">
+                    <div class="contact_info_section_content_image_main_container content_switch_container">
+                      <div class="contact_info_image_content_container"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="contact_info_image_content_container"
+      appGlobalStyles>
+                        <div class="fullscreen-image-preview">
+                          <div *ngIf="!empty(contact_info_content_switch_image); else defaultContentSwitchImage"
+                            [innerHTML]="contact_info_content_switch_image">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(contact_info_media_group_type) && contact_info_media_group_type && strtolower(contact_info_media_group_type) == 'video'">
+                    <div class="contact_info_section_content_video_main_container content_switch_container">
+                      <div class="contact_info_top_content_video"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="contact_info_top_content_video"
+      appGlobalStyles>
+                        <div
+                          class="video_iframe_container contact_info_top_content_video_preview fullscreen-video-preview">
+                          <ng-container
+                            *ngIf="!empty(contact_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                            <iframe class="fullscreen-iframe" [src]="contact_info_content_switch_video" frameborder="0"
+                              allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(contact_info_media_group_type) && contact_info_media_group_type && strtolower(contact_info_media_group_type) == 'carousel'">
+                    <div class="contact_info_section_content_carousel_main_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="contact_info_main_video_container_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="contact_info_main_video_container_wrapper"
+      appGlobalStyles>
+                          <div class="">
+                            <swiper-container swiperElement [config]="contactInfoCarouselOptions" init="false">
+                              <swiper-slide
+                                *ngFor="let slide of contact_info_section_content_carousel_items; let index = index">
+                                <div class="slide_item edit-element-link">
+                                  <ng-container *ngIf="slide.type == 'image'">
+                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                  </ng-container>
+                                  <ng-container *ngIf="slide.type == 'video'">
+                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                      allowfullscreen></iframe>
+                                  </ng-container>
+                                </div>
+                              </swiper-slide>
+                            </swiper-container>
+                            <ng-container *ngIf="count(contact_info_section_content_carousel_items) > 1">
+                              <div
+                                class="carousel-nav-control contact_info_section_content_carousel_prev prev slick-arrow paragraph-16"
+                                aria-label="Prev" role="button">
+                                <img [src]="slide_previous_icon" alt="Prev" />
+                              </div>
+                              <div
+                                class="carousel-nav-control contact_info_section_content_carousel_next next slick-arrow paragraph-16"
+                                aria-label="Next" role="button">
+                                <img [src]="slide_next_icon" alt="Next" />
+                              </div>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+              </div>
+
+
+              <div class="information registration_form_fields_container">
+                <div class="row form_field_row_holder paragraph-16">
+                  <ng-container *ngIf="
+        default_info_fields && !empty(default_info_fields)
+        ">
+                    <ng-container *ngFor="let mainAttendeeFormField of default_info_fields">
+                      <ng-container
+                        *ngIf="mainAttendeeFormField && (!mainAttendeeFormField.hasOwnProperty('show_in_cbm_form') ||  (mainAttendeeFormField.hasOwnProperty('show_in_cbm_form') && !empty(mainAttendeeFormField['show_in_cbm_form'])))">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+
+                </div>
+              </div>
+            </div>
+            <ng-container
+              *ngIf="groupedFields && !empty(groupedFields) && groupedFields['Credential Info'] && !empty(groupedFields['Credential Info'])">
+              <div class="bse-tb-content-wrapper divider_container" data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[divider_container]"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="divider_container"
+      appGlobalStyles
+                data-visibility_toggle_type='inline'>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="line_divider"
+      appGlobalStyles
+                  data-global_style_background="primary_color" />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="credential_info_text_container">
+                  <ng-container
+                    *ngIf="!empty(credential_info_media_group_type) && credential_info_media_group_type && strtolower(credential_info_media_group_type) == 'text'">
+                    <div class="credential_info_section_content_text_main_container">
+                      <div class="credential_info_text"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="credential_info_text"
+      appGlobalStyles>
+                        <div class="heading-title text-editor inline-editor"
+                        [global_styles]="currentTemplateGlobalStyles"
+                        [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated"
+                        [clear_existing_styles]="false"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                        appGlobalStyles
+                          [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                          <div [innerHTML]="credential_info_text"
+                            *ngIf="!empty(credential_info_text); else default_credential_info_text"></div>
+                          <ng-template #default_credential_info_text>
+                            <div class="heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              HOW WOULD YOU LIKE YOUR CREDENTIALS TO READ?
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(credential_info_media_group_type) && credential_info_media_group_type && strtolower(credential_info_media_group_type) == 'image'">
+                    <div class="credential_info_section_content_image_main_container content_switch_container">
+                      <div class="credential_info_image_content_container"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="credential_info_image_content_container"
+      appGlobalStyles>
+                        <div class="fullscreen-image-preview">
+                          <div *ngIf="!empty(credential_info_content_switch_image); else defaultContentSwitchImage"
+                            [innerHTML]="credential_info_content_switch_image">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(credential_info_media_group_type) && credential_info_media_group_type && strtolower(credential_info_media_group_type) == 'video'">
+                    <div class="credential_info_section_content_video_main_container content_switch_container">
+                      <div class="credential_info_top_content_video"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="credential_info_top_content_video"
+      appGlobalStyles>
+                        <div
+                          class="video_iframe_container credential_info_top_content_video_preview fullscreen-video-preview">
+                          <ng-container
+                            *ngIf="!empty(credential_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                            <iframe class="fullscreen-iframe" [src]="credential_info_content_switch_video"
+                              frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(credential_info_media_group_type) && credential_info_media_group_type && strtolower(credential_info_media_group_type) == 'carousel'">
+                    <div class="credential_info_section_content_carousel_main_container">
+                      <div class="content_container_general_carousel_wrapper">
+                        <div class="credential_info_main_video_container_wrapper"
+                        [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="credential_info_main_video_container_wrapper"
+      appGlobalStyles>
+                          <div class="">
+                            <swiper-container swiperElement [config]="credentialInfoCarouselOptions" init="false">
+                              <swiper-slide
+                                *ngFor="let slide of credential_info_section_content_carousel_items; let index = index">
+                                <div class="slide_item edit-element-link">
+                                  <ng-container *ngIf="slide.type == 'image'">
+                                    <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                  </ng-container>
+                                  <ng-container *ngIf="slide.type == 'video'">
+                                    <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                      allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                      allowfullscreen></iframe>
+                                  </ng-container>
+                                </div>
+                              </swiper-slide>
+                            </swiper-container>
+                            <ng-container *ngIf="count(credential_info_section_content_carousel_items) > 1">
+                              <div
+                                class="carousel-nav-control credential_info_section_content_carousel_prev prev slick-arrow paragraph-16"
+                                aria-label="Prev" role="button">
+                                <img [src]="slide_previous_icon" alt="Prev" />
+                              </div>
+                              <div
+                                class="carousel-nav-control credential_info_section_content_carousel_next next slick-arrow paragraph-16"
+                                aria-label="Next" role="button">
+                                <img [src]="slide_next_icon" alt="Next" />
+                              </div>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+
+
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16"
+                    *ngIf="groupedFields && !empty(groupedFields) && groupedFields['Credential Info'] && !empty(groupedFields['Credential Info'])">
+                    <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['Credential Info']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                                          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                                          'col-xs-12 col-left form_field_col_holder form-item',
+                                          (mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+                                          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                                        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="groupedFields && !empty(groupedFields) && groupedFields['Bio'] &&  !empty(groupedFields['Bio'])">
+              <div class="bse-tb-content-wrapper bio_divider_container"
+              [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="bio_divider_container"
+      appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="line_divider"
+      appGlobalStyles
+      data-global_style_background="primary_color" />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="bio_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                [clear_existing_styles]="false"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="bio_heading_text_container"
+      appGlobalStyles
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                  [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                  <ng-container
+                    *ngIf="!empty(bio_group_content_type) && bio_group_content_type && strtolower(bio_group_content_type) == 'text'">
+                    <div class="bio_info_section_content_text_main_container">
+                      <div class="bio_heading_text"
+                      [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="bio_heading_text_container"
+      appGlobalStyles>
+                        <div class="heading-title"
+
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      [clear_existing_styles]="false"
+                      appGlobalStyles
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          <div [innerHTML]="bio_heading_text"
+                            *ngIf="!empty(bio_heading_text); else default_bio_heading_text">
+                          </div>
+                          <ng-template #default_bio_heading_text>
+                            <div class="heading-20"
+                              [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                              BIO
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(bio_group_content_type) && bio_group_content_type && strtolower(bio_group_content_type) == 'image'">
+                    <div class="bio_image_main_container content_switch_container">
+                      <div class="personal_info_section_heading_container">
+                        <div>
+                          <div class="bio_image_content_container"
+                          [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="bio_image_content_container"
+      appGlobalStyles>
+                            <div class="fullscreen-image-preview">
+                              <div *ngIf="!empty(bio_content_switch_image); else defaultContentSwitchImage"
+                                [innerHTML]="bio_content_switch_image">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(bio_group_content_type) && bio_group_content_type && strtolower(bio_group_content_type) == 'video'">
+                    <div class="bio_main_video_container content_switch_container">
+                      <div class="personal_info_section_heading_container">
+                        <div>
+                          <div class="bio_main_video_container_wrapper"
+                          [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="bio_main_video_container_wrapper"
+      appGlobalStyles>
+                            <div class="video_iframe_container credential_info_video_preview fullscreen-video-preview">
+                              <ng-container
+                                *ngIf="!empty(bio_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                <iframe class="fullscreen-iframe" [src]="bio_content_switch_video" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(bio_group_content_type) && bio_group_content_type && strtolower(bio_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="bioCarouselOptions" init="false">
+                          <swiper-slide
+                            *ngFor="let slide of bio_info_section_content_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(bio_info_section_content_carousel_items) > 1">
+                          <div class="carousel-nav-control bio_info_section_content_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control bio_info_section_content_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+
+                <div class="information registration_form_fields_container">
+
+                  <div class="row form_field_row_holder paragraph-16">
+                    <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['Bio']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+          'col-xs-12 col-left form_field_col_holder form-item',
+          (mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+
+            </ng-container>
+            <ng-container
+              *ngIf="groupedFields && !empty(groupedFields) && groupedFields['Socials'] && !empty(groupedFields['Socials'])">
+              <div class="bse-tb-content-wrapper social_divider_container" data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[social_divider_container]"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="social_divider_container"
+      appGlobalStyles
+                data-visibility_toggle_type='inline'>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="line_divider"
+      appGlobalStyles
+      data-global_style_background="primary_color" />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="social_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="social_heading_text_container"
+      appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(social_group_content_type) && social_group_content_type && strtolower(social_group_content_type) == 'text'">
+                    <div class="heading-title"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    data-global_style_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                    >
+                      <div [innerHTML]="social_heading_text"
+                        *ngIf="!empty(social_heading_text); else default_social_heading_text"></div>
+                      <ng-template #default_social_heading_text>
+                        <div class="heading-20"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          SOCIAL</div>
+                      </ng-template>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(social_group_content_type) && social_group_content_type && strtolower(social_group_content_type) == 'image'">
+                    <div class="content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(social_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="social_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(social_group_content_type) && social_group_content_type && strtolower(social_group_content_type) == 'video'">
+                    <div class="video_iframe_container fullscreen-video-preview">
+                      <ng-container
+                        *ngIf="!empty(social_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                        <iframe class="fullscreen-iframe" [src]="social_content_switch_video" frameborder="0"
+                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                      </ng-container>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(bio_group_content_type) && bio_group_content_type && strtolower(bio_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="socialContentCarouselOptions" init="false">
+                          <swiper-slide *ngFor="let slide of social_content_switch_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(social_content_switch_carousel_items) > 1">
+                          <div class="carousel-nav-control social_content_switch_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control social_content_switch_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+
+                <div class="social_text">
+                  <div class="bse-tb-content-wrapper social_sub_text_container" data-use_bse_toolbar="true"
+                    data-style_output_field_name="content_styles[social_sub_text_container]"
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="social_sub_text_container"
+                    appGlobalStyles
+                    data-visibility_toggle_type='inline'>
+                    <div class="sub-text text-editor inline-editor" data-output_input_element="social_sub_text"
+                      data-global_style_color="primary_color"
+                      [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    [clear_existing_styles]="false"
+                    content_style_key="social_sub_text"
+                    data-global_style_color="primary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                    appGlobalStyles
+                      [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                      <div [innerHTML]="social_sub_text" *ngIf="!empty(social_sub_text); else default_social_sub_text">
+                      </div>
+                      <ng-template #default_social_sub_text>
+                        <div class="paragraph-16">Stay connected! Link your social profiles below</div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['Socials']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+          'col-xs-12 col-left form_field_col_holder form-item',
+          (mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="groupedFields && !empty(groupedFields)
+              && (
+                (groupedFields['Dietary Info No'] && !empty(groupedFields['Dietary Info No']))
+                || (groupedFields['Dietary Info Yes'] && !empty(groupedFields['Dietary Info Yes']))
+                || (groupedFields['Dietary Info'] && !empty(groupedFields['Dietary Info']))
+              )
+              ">
+              <div class="bse-tb-content-wrapper dietary_concern_divider_container"
+                data-use_bse_button_self_config="yes"
+                data-style_output_field_name="content_styles[dietary_concern_divider_container]"
+                [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="dietary_concern_divider_container"
+                    appGlobalStyles
+                data-visibility_toggle_type='inline'>
+                <hr class="line_divider edit-element-link" data-edit-panel="edit-secondary-background-panel"
+                  data-use_bse_button_self_config="yes" data-multiple_element_selector=".line_divider"
+                  data-background="#313136" data-style_output_field_name="content_styles[line_divider]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="line_divider"
+                  data-global_style_background="primary_color"
+                  appGlobalStyles
+                  data-global_style_background="primary_color" />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="dietary_concern_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="dietary_concern_heading_text_container"
+                  appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(dietary_concern_group_content_type) && dietary_concern_group_content_type && strtolower(dietary_concern_group_content_type) == 'text'">
+                    <div class="heading-title"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                  appGlobalStyles
+                    >
+                      <div [innerHTML]="dietary_concern_heading_text"
+                        *ngIf="!empty(dietary_concern_heading_text); else default_dietary_concern_heading_text">
+                      </div>
+                      <ng-template #default_dietary_concern_heading_text>
+                        <div class="heading-20"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          DO YOU HAVE ANY DIETARY CONCERNS?</div>
+                      </ng-template>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(dietary_concern_group_content_type) && dietary_concern_group_content_type && strtolower(dietary_concern_group_content_type) == 'image'">
+                    <div class="dietary_concern_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(dietary_concern_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="dietary_concern_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(dietary_concern_group_content_type) && dietary_concern_group_content_type && strtolower(dietary_concern_group_content_type) == 'video'">
+                    <div class="content_switch_container">
+                      <div class="video_iframe_container credential_info_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(dietary_concern_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="dietary_concern_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(dietary_concern_group_content_type) && dietary_concern_group_content_type && strtolower(dietary_concern_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="dietaryConcernContentCarouselOptions" init="false">
+                          <swiper-slide
+                            *ngFor="let slide of dietary_concern_content_switch_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(dietary_concern_content_switch_carousel_items) > 1">
+                          <div
+                            class="carousel-nav-control dietary_concern_content_switch_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div
+                            class="carousel-nav-control dietary_concern_content_switch_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <ng-container *ngIf="
+                    !(
+                      activatedDietaryAndSpecialRequestInfoGroups
+                      && isBoolean(activatedDietaryAndSpecialRequestInfoGroups.dietaryRestrictionInfoGroup)
+                      && activatedDietaryAndSpecialRequestInfoGroups.dietaryRestrictionInfoGroup
+                    )
+                      && !(
+                        !empty(form_fields_constraints)
+                        && isArray(form_fields_constraints)
+                      )
+                    && (groupedFields && !empty(groupedFields) && (groupedFields['Dietary Info No'] && !empty(groupedFields['Dietary Info No'])))
+                    ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Dietary Info No']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                        (
+                          (
+                            activatedDietaryAndSpecialRequestInfoGroups
+                            && isBoolean(activatedDietaryAndSpecialRequestInfoGroups.dietaryRestrictionInfoGroup)
+                            && activatedDietaryAndSpecialRequestInfoGroups.dietaryRestrictionInfoGroup
+                          )
+                          || (
+                            !empty(form_fields_constraints)
+                            && isArray(form_fields_constraints)
+                          )
+                        )
+                      && groupedFields && !empty(groupedFields) && (groupedFields['Dietary Info Yes'] && !empty(groupedFields['Dietary Info Yes']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Dietary Info Yes']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                        (
+                          (
+                            !empty(form_fields_constraints)
+                            && isArray(form_fields_constraints)
+                          )
+                        )
+                      && groupedFields && !empty(groupedFields) && (groupedFields['Dietary Info'] && !empty(groupedFields['Dietary Info']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Dietary Info']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="groupedFields && !empty(groupedFields)
+              && (
+              (groupedFields['Special Request Info No'] && !empty(groupedFields['Special Request Info No']))
+              || (groupedFields['Special Request Info Yes'] && !empty(groupedFields['Special Request Info Yes']))
+              || (groupedFields['Special Request Info'] && !empty(groupedFields['Special Request Info']))
+              )
+              ">
+              <div class=" dietary_concern_divider_container paragraph-16"
+              [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="special_request_heading_text_container"
+                  appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="line_divider"
+                  appGlobalStyles/>
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+
+                <div class="special_request_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="special_request_heading_text_container"
+                  appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(special_request_group_content_type) && special_request_group_content_type && strtolower(special_request_group_content_type) == 'text'">
+                    <div class="heading-title"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                  appGlobalStyles>
+                      <div [innerHTML]="special_request_heading_text"
+                        *ngIf="!empty(special_request_heading_text); else default_special_request_heading_text">
+                      </div>
+                      <ng-template #default_special_request_heading_text>
+                        <div class="heading-20"
+                          [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                          DO YOU HAVE ANY SPECIAL REQUESTS?</div>
+                      </ng-template>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(special_request_group_content_type) && special_request_group_content_type && strtolower(special_request_group_content_type) == 'image'">
+                    <div class="special_request_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(special_request_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="special_request_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(special_request_group_content_type) && special_request_group_content_type && strtolower(special_request_group_content_type) == 'video'">
+                    <div class="special_request_main_video_container content_switch_container">
+                      <div class="video_iframe_container credential_info_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(special_request_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="special_request_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(special_request_group_content_type) && special_request_group_content_type && strtolower(special_request_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="specialRequestConcernContentCarouselOptions"
+                          init="false">
+                          <swiper-slide
+                            *ngFor="let slide of special_request_content_switch_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(special_request_content_switch_carousel_items) > 1">
+                          <div
+                            class="carousel-nav-control special_request_content_switch_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div
+                            class="carousel-nav-control special_request_content_switch_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                </div>
+
+
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16">
+                    <ng-container *ngIf="
+                    !(
+                      activatedDietaryAndSpecialRequestInfoGroups
+                      && isBoolean(activatedDietaryAndSpecialRequestInfoGroups.specialRequestInfoGroup)
+                      && activatedDietaryAndSpecialRequestInfoGroups.specialRequestInfoGroup
+                    )
+                    && !(
+                          !empty(form_fields_constraints)
+                          && isArray(form_fields_constraints)
+                      )
+                    && (groupedFields && !empty(groupedFields) && (groupedFields['Special Request Info No'] && !empty(groupedFields['Special Request Info No'])))
+                    ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Special Request Info No']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                        (
+                        (
+                          activatedDietaryAndSpecialRequestInfoGroups
+                          && isBoolean(activatedDietaryAndSpecialRequestInfoGroups.specialRequestInfoGroup)
+                          && activatedDietaryAndSpecialRequestInfoGroups.specialRequestInfoGroup
+                        )
+                        || (
+                            !empty(form_fields_constraints)
+                              && isArray(form_fields_constraints)
+                        )
+                      )
+                      && groupedFields && !empty(groupedFields) && (groupedFields['Special Request Info Yes'] && !empty(groupedFields['Special Request Info Yes']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Special Request Info Yes']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                        (
+                        (
+                          !empty(form_fields_constraints)
+                            && isArray(form_fields_constraints)
+                        )
+                      )
+                      && groupedFields && !empty(groupedFields) && (groupedFields['Special Request Info'] && !empty(groupedFields['Special Request Info']))
+                      ">
+                      <ng-container *ngFor="let mainAttendeeFormField of groupedFields['Special Request Info']">
+                        <app-form-field-item [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                          [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                          [hasAttendeeTypeField]="hasAttendeeTypeField" [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+'col-xs-12 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+(!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+(!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+(isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+]"></app-form-field-item>
+                      </ng-container>
+                    </ng-container>
+
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="groupedFields && !empty(groupedFields) && groupedFields['Sizing Preference'] && !empty(groupedFields['Sizing Preference']) && isArray(groupedFields['Sizing Preference'])">
+              <div class="bse-tb-content-wrapper sizing_divider_container"
+              [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="sizing_divider_container"
+                  appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="line_divider"
+                  appGlobalStyles
+                  data-global_style_background="primary_color" />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="sizing_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="sizing_heading_text_container"
+                  appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(sizing_info_group_content_type) && sizing_info_group_content_type && strtolower(sizing_info_group_content_type) == 'text'">
+                    <div class="sizing_info_text_main_container">
+                      <div class="heading-title"
+                      [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  appGlobalStyles
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                      >
+                        <div [innerHTML]="sizing_heading_text"
+                          *ngIf="!empty(sizing_heading_text); else default_sizing_heading_text"></div>
+                        <ng-template #default_sizing_heading_text>
+                          <div class="heading-20"
+                            [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                            SIZING PREFERENCE
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(sizing_info_group_content_type) && sizing_info_group_content_type && strtolower(sizing_info_group_content_type) == 'image'">
+                    <div class="sizing_info_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(sizing_info_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="sizing_info_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(sizing_info_group_content_type) && sizing_info_group_content_type && strtolower(sizing_info_group_content_type) == 'video'">
+                    <div class="sizing_info_main_video_container content_switch_container">
+                      <div class="video_iframe_container sizing_info_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(sizing_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="sizing_info_content_switch_video" frameborder="0"
+                            allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(sizing_info_group_content_type) && sizing_info_group_content_type && strtolower(sizing_info_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="sizingInfoConcernContentCarouselOptions" init="false">
+                          <swiper-slide
+                            *ngFor="let slide of sizing_info_content_switch_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(sizing_info_content_switch_carousel_items) > 1">
+                          <div class="carousel-nav-control sizing_info_content_switch_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div class="carousel-nav-control sizing_info_content_switch_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+
+                </div>
+                <div class="sizing_info_text">
+                  <div class="bse-tb-content-wrapper sizing_info_text_container" data-use_bse_toolbar="true"
+                    data-style_output_field_name="content_styles[sizing_info_text_container]"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="sizing_info_text_container"
+                  appGlobalStyles
+                    data-visibility_toggle_type='inline'>
+                    <div class="sub-text text-editor inline-editor paragraph-16" data-output_input_element="sizing_info_text"
+                    [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [clear_existing_styles]="false"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="sizing_info_text"
+                  data-global_style_color="primary_color"
+                  [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                  appGlobalStyles
+                      [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                      <div *ngIf="!empty(sizing_info_text) else default_sizing_info_text"
+                        [innerHTML]="sizing_info_text"></div>
+                      <ng-template #default_sizing_info_text>
+                        <div class="paragraph-16">{{'{{Sponsor Name}}'}} is our official apparel partner for this year's conference and will
+                          be providing apparel to all guests! Please select your estimated sizes from the options below.
+                        </div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+                <div class="information registration_form_fields_container">
+
+                  <div class="row form_field_row_holder paragraph-16">
+                    <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['Sizing Preference']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+          (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+          'col-xs-12 col-sm-6 col-left form_field_col_holder form-item',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+          (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+          ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container
+              *ngIf="groupedFields && !empty(groupedFields) && groupedFields['additional guest'] && !empty(groupedFields['additional guest'])">
+              <div class="bse-tb-content-wrapper additional_guest_divider_container"
+              [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="additional_guest_divider_container"
+                  appGlobalStyles>
+                <hr class="line_divider edit-element-link"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="line_divider"
+                  data-global_style_background="primary_color"
+                  appGlobalStyles />
+              </div>
+
+              <div class="registration_section_container" style="padding-top:16px;">
+                <div class="additional_guest_heading_text_container"
+                [global_styles]="currentTemplateGlobalStyles"
+                  [content_styles]="$content_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="additional_guest_heading_text_container"
+                  appGlobalStyles>
+                  <ng-container
+                    *ngIf="!empty(additional_guest_group_content_type) && additional_guest_group_content_type && strtolower(additional_guest_group_content_type) == 'text'">
+                    <div class="additional_guest_text_main_container">
+                      <div class="heading-title"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="additional_guest_heading_text"
+                      data-global_style_color="primary_color"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                      appGlobalStyles
+                        [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                        <div [innerHTML]="additional_guest_heading_text"
+                          *ngIf="!empty(additional_guest_heading_text); else default_additional_guest_heading_text">
+                        </div>
+                        <ng-template #default_additional_guest_heading_text>
+                          <div class="heading-20"
+                            [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                            ADDITIONAL GUEST
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container
+                    *ngIf="!empty(additional_guest_group_content_type) && additional_guest_group_content_type && strtolower(additional_guest_group_content_type) == 'image'">
+                    <div class="additional_guest_image_main_container content_switch_container">
+                      <div class="fullscreen-image-preview">
+                        <div *ngIf="!empty(additional_guest_content_switch_image); else defaultContentSwitchImage"
+                          [innerHTML]="additional_guest_content_switch_image">
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(additional_guest_group_content_type) && additional_guest_group_content_type && strtolower(additional_guest_group_content_type) == 'video'">
+                    <div class="additional_guest_main_video_container content_switch_container">
+                      <div class="video_iframe_container additional_guest_video_preview fullscreen-video-preview">
+                        <ng-container
+                          *ngIf="!empty(additional_guest_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                          <iframe class="fullscreen-iframe" [src]="additional_guest_content_switch_video"
+                            frameborder="0" allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                            allowfullscreen></iframe>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container
+                    *ngIf="!empty(additional_guest_group_content_type) && additional_guest_group_content_type && strtolower(additional_guest_group_content_type) == 'carousel'">
+                    <div class="content_container_general_carousel_wrapper">
+                      <div class="">
+                        <swiper-container swiperElement [config]="additionalGuestConcernContentCarouselOptions"
+                          init="false">
+                          <swiper-slide
+                            *ngFor="let slide of additional_guest_content_switch_carousel_items; let index = index">
+                            <div class="slide_item edit-element-link">
+                              <ng-container *ngIf="slide.type == 'image'">
+                                <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                              </ng-container>
+                              <ng-container *ngIf="slide.type == 'video'">
+                                <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                  allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                  allowfullscreen></iframe>
+                              </ng-container>
+                            </div>
+                          </swiper-slide>
+                        </swiper-container>
+                        <ng-container *ngIf="count(additional_guest_content_switch_carousel_items) > 1">
+                          <div
+                            class="carousel-nav-control additional_guest_content_switch_carousel_prev prev slick-arrow paragraph-16"
+                            aria-label="Prev" role="button">
+                            <img [src]="slide_previous_icon" alt="Prev" />
+                          </div>
+                          <div
+                            class="carousel-nav-control additional_guest_content_switch_carousel_next next slick-arrow paragraph-16"
+                            aria-label="Next" role="button">
+                            <img [src]="slide_next_icon" alt="Next" />
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+
+
+                </div>
+
+                <div class="information registration_form_fields_container">
+                  <div class="row form_field_row_holder paragraph-16"
+                    *ngIf="groupedFields && !empty(groupedFields) && groupedFields['additional guest'] && !empty(groupedFields['additional guest'])">
+                    <app-form-field-item *ngFor="let mainAttendeeFormField of groupedFields['additional guest']"
+                      [formFieldData]="mainAttendeeFormField" [postErrors]="postErrors"
+                      [attendeeData]="mainAttendeeFormFieldsAttendeeData" [hasAttendeeTypeField]="hasAttendeeTypeField"
+                      [attendeeFormGroupRef]="attendeeForm" [ngClass]="[(postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '', 'col-xs-12 col-sm-6 col-left form_field_col_holder form-item', (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                          (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+(mainAttendeeFormField.hasOwnProperty('hide_allocated_option_field') && isBoolean(mainAttendeeFormField['hide_allocated_option_field']) && mainAttendeeFormField['hide_allocated_option_field'])?'hide_allocated_option_field':'',
+                                          (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                          (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                        ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                                        ]"></app-form-field-item>
+                  </div>
+                </div>
+              </div>
+
+            </ng-container>
+
+            <div class="registration_section_container">
+              <div class="required-guide-wrapper">
+                <div class="bse-tb-content-wrapper required_text_wrapper" data-use_bse_toolbar="true"
+                  data-style_output_field_name="content_styles[required_text_wrapper]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="required_text_wrapper"
+                      appGlobalStyles
+                  data-visibility_toggle_type='inline'>
+                  <div class="text-editor inline-editor paragraph-16" data-output_input_element="required_text">
+                    <div *ngIf="!empty(required_text)" [innerHTML]="required_text">
+
+                    </div>
+                    <ng-template>
+                      <p class="required-guide paragraph-16" style="text-align: center"
+                      [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="label"
+                      appGlobalStyles>
+                        Required fields<span class="required-star">*</span>
+                      </p>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+
+              <div class="continue-buttons paragraph-16">
+                <div class="bse-tb-content-wrapper save_and_complete_later_button_wrapper"
+                  data-style_output_field_name="content_styles[save_and_complete_later_button_wrapper]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="save_and_complete_later_button_wrapper"
+                      appGlobalStyles
+                  data-visibility_toggle_type='inline' *ngIf="save_and_complete_enabled">
+                  <button (click)="handleRegistrationFormSubmission(FormSubmissionActionType.saveAndCompleteLater)"
+                    type="button" class="save button edit-element-link paragraph-16" data-edit-panel="edit-button-panel"
+                    data-multiple_element_selector="" data-hide-edit-panel-selector=".btn-details-container"
+                    data-use_bse_button_self_config="yes" data-style_output_field_name="content_styles[save_button]"
+                    data-display_text="Save Button"
+                    data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                    [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="save_button"
+                      data-global_style_background="secondary_color"
+                      data-global_style_border_color="accent_color_2"
+                      data-global_style_color="accent_color_2"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                      appGlobalStyles>
+                    Save And Complete Later
+                  </button>
+                </div>
+                <div class="bse-tb-content-wrapper continue_button_wrapper"
+                  data-style_output_field_name="content_styles[continue_button_wrapper]"
+                  [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="continue_button_wrapper"
+                      appGlobalStyles
+                  data-visibility_toggle_type='inline'>
+                  <button type="submit" class="continue button selected edit-element-link paragraph-16"
+                    data-edit-panel="edit-button-panel" data-multiple_element_selector=""
+                    data-hide-edit-panel-selector=".btn-details-container" data-use_bse_button_self_config="yes"
+                    data-style_output_field_name="content_styles[continue_button]" data-display_text="Continue Button"
+                    data-auto-update-data-attributes="font-family, font-weight, font-style, font-size, text-align, text-decoration"
+                    [global_styles]="currentTemplateGlobalStyles"
+                      [content_styles]="$content_styles"
+                      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                      [current_template_last_updated]="currentTemplateLastUpdated"
+                      content_style_key="continue_button"
+                      data-global_style_background="accent_color_2"
+                      data-global_style_border_color="accent_color_2"
+                      data-global_style_color="secondary_color"
+                      [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                      appGlobalStyles>
+                    {{has_next_page ? 'Continue': 'Submit'}}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

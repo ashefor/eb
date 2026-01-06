@@ -1,0 +1,7 @@
+<div class="" [formGroup]="form">
+  <label [attr.for]="_field.machine_name" class="custom-form-label"
+    [ngClass]="_field.required_for_frontend == 'Yes' ? 'required': ''">{{_field.display_name}}</label>
+  <select2 [data]="dropdownData" [value]="dropdownSelectedValue" [placeholder]="_field.placeholder"
+    [formControlName]="_field.machine_name" [displaySearchStatus]="'always'">
+  </select2>
+</div>

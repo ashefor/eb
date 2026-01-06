@@ -1,0 +1,41 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+    <div class="modal-content-x" id="bse_survey_submitted_popup" style="display: block;"
+        [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+        <div class="modal-content-body bse-tb-content-wrapper"
+            [style]="(!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''">
+            <div class="close_modal_hide_container">
+                <span (click)="dismiss()" role="button" class="close-modal edit-element-link bse-tb-content-wrapper"
+                    [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['survey_submitted_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['survey_submitted_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''"
+                    >X</span>
+            </div>
+            <div class="modal-body-main">
+                <div class="survey_submitted_inner">
+                    <div class="edit-element-link survey_submitted_popup_title_wrapper modal_title_header bse-tb-content-wrapper paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['survey_submitted_modal_popup_title'])) ? createObjectStyles(modal_popups['content_styles']['survey_submitted_modal_popup_title']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')"
+                        data-visibility_toggle_type='inline' data-global_style_color="primary_color">
+                        <div *ngIf="!empty(survey_submitted_modal_popup_title); else default_survey_submitted_modal_popup_title"
+                            [innerHTML]="survey_submitted_modal_popup_title">
+                        </div>
+                        <ng-template #default_survey_submitted_modal_popup_title>
+                            <div>
+                                THANK YOU!
+                            </div>
+                        </ng-template>
+                    </div>
+                    <div class="survey_submitted_popup_subtitle_wrapper edit-element-link modal_txt_title bse-tb-content-wrapper paragraph-16"
+                        [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['survey_submitted_modal_popup_subtitle'])) ? createObjectStyles(modal_popups['content_styles']['survey_submitted_modal_popup_subtitle']) : 'color: ' + primary_color + ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')"
+                        data-visibility_toggle_type='inline' data-global_style_color="primary_color">
+                        <div *ngIf="!empty(survey_submitted_modal_popup_subtitle); else default_survey_submitted_modal_popup_subtitle"
+                            [innerHTML]="survey_submitted_modal_popup_subtitle">
+                        </div>
+                        <ng-template #default_survey_submitted_modal_popup_subtitle>
+                            <div>
+                                Your response has been received.
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

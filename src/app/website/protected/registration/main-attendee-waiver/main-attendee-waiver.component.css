@@ -1,0 +1,17 @@
+
+.guest_divider_container{
+    padding: 30px 0px;
+    display: block;
+    width:100%
+}
+.reminder_text_divider_container{
+    padding: 20px 0px;
+    display: block;
+    width:100%
+}
+.page_bottom_text_container ul{
+    padding: 0px !important
+}
+.waiver_form_row.reminder_holder{
+    padding-left:30px
+}

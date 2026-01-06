@@ -1,0 +1,589 @@
+<ng-template #defaultContentSwitchImage>
+    <div
+      *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+      [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+    </div>
+  </ng-template>
+  
+  <ng-template #defaultContentSwitchVideoThumbnail>
+    <img style="width: 100%;"
+      src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+      alt="default video thumbnail">
+  </ng-template>
+
+<div>
+    <div>
+        <div class="registration_content_section">
+            <div class="">
+                <div class="registration_main_content reg">
+                    <ng-container *ngIf="mainAttendeeFormFields && mainAttendeeFormFields.length > 0">
+                        <div class="personal-information registration_section_container">
+                            <div class="bse-tb-content-wrapper personal_info_text_container"
+                            [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="personal_info_text_container"
+      appGlobalStyles>
+                                <div class="hotel_header_heading_text_container"
+                                [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="hotel_header_heading_text_container"
+      appGlobalStyles>
+                                    <ng-container *ngIf="!empty(hotel_info_header_group_content_type) && hotel_info_header_group_content_type && strtolower(hotel_info_header_group_content_type) == 'text'">
+                                        <div class="hotel_header_text_main_container">
+                                            <div class="heading-title text-editor inline-editor"
+                                            [global_styles]="currentTemplateGlobalStyles"
+      [content_styles]="$content_styles"
+      [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+      [current_template_last_updated]="currentTemplateLastUpdated"
+      content_style_key="personal_info_text"
+      data-global_style_color="primary_color"
+      [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+      appGlobalStyles
+                                    [style]="(!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : '')">
+                                    <div *ngIf="!empty(personal_info_text); else default_personal_info_text"
+                                        [innerHTML]="personal_info_text">
+
+                                    </div>
+                                    <ng-template #default_personal_info_text>
+                                        <div class="heading-20"
+                                            [style]="!empty(default_heading_text_styles) ? createObjectStyles(default_heading_text_styles) : ''">
+                                            HOTEL INFORMATION</div>
+                                    </ng-template>
+                                </div>
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-container
+                                    *ngIf="!empty(hotel_info_header_group_content_type) && hotel_info_header_group_content_type && strtolower(hotel_info_header_group_content_type) == 'image'">
+                                    <div class="hotel_header_image_main_container content_switch_container">
+                                        <div class="hotel_info_header_image_content_container"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_info_header_image_content_container"
+                                        appGlobalStyles>
+                                                <div class="fullscreen-image-preview">
+                                                    <div *ngIf="!empty(hotel_info_header_image_content_html); else defaultContentSwitchImage"
+                                                        [innerHTML]="hotel_info_header_image_content_html">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(hotel_info_header_group_content_type) && hotel_info_header_group_content_type && strtolower(hotel_info_header_group_content_type) == 'video'">
+                                    <div class="hotel_header_main_video_container content_switch_container">
+                                        <div class="hotel_header_main_video_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_header_main_video_container_wrapper"
+                                        appGlobalStyles>
+                                        <div
+                                            class="video_iframe_container hotel_info_video_preview fullscreen-video-preview">
+                                            <ng-container
+                                                *ngIf="!empty(hotel_header_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                <iframe class="fullscreen-iframe"
+                                                    [src]="hotel_header_content_switch_video" frameborder="0"
+                                                    allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                    mozallowfullscreen allowfullscreen></iframe>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                *ngIf="!empty(hotel_info_header_group_content_type) && hotel_info_header_group_content_type && strtolower(hotel_info_header_group_content_type) == 'carousel'">
+                                <div class="hotel_header_info_carousel_container content_switch_container" 
+                                [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_header_info_carousel_container"
+                                        appGlobalStyles>
+                                  <div class="content_container_general_carousel_wrapper">
+                                    <swiper-container swiperElement [config]="hotelInfoHeaderCarouselOptions" init="false">
+                                      <swiper-slide
+                                        *ngFor="let slide of hotel_info_header_carousel_items; let index = index">
+                                        <div class="slide_item edit-element-link paragraph-16">
+                                          <ng-container *ngIf="slide.type == 'image'">
+                                            <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                          </ng-container>
+                                          <ng-container *ngIf="slide.type == 'video'">
+                                            <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                              allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                              allowfullscreen></iframe>
+                                          </ng-container>
+                                        </div>
+                                      </swiper-slide>
+                                    </swiper-container>
+                                    <ng-container *ngIf="count(hotel_info_header_carousel_items) > 1">
+                                      <div class="carousel-nav-control hotel-info-header-carousel-prev prev slick-arrow paragraph-16" aria-label="Prev" role="button">
+                                        <img [src]="slide_previous_icon" alt="Prev" />
+                                      </div>
+                                      <div class="carousel-nav-control hotel-info-header-carousel-prev next slick-arrow paragraph-16" aria-label="Next" role="button">
+                                        <img [src]="slide_next_icon" alt="Next" />
+                                      </div>
+                                    </ng-container>
+                                  </div>
+                                </div>
+                              </ng-container>
+
+                                </div>
+                            </div>
+
+                            <div>
+                               
+                                <div>
+                                    <ng-container
+                                    *ngIf="!empty(hotel_info_group_content_type) && hotel_info_group_content_type && strtolower(hotel_info_group_content_type) == 'text'">
+                                    <div class="hotel_info_text_main_container">
+                                        <div class="hotel_info_registration_text_container">
+                                            <div class="hotel_logo_wrapper d-flex">
+                                                <div class="hotel_logo_inner_container">
+                                                    <div class="bse-tb-content-wrapper hotel_logo_container"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_logo_container"
+                                        appGlobalStyles>
+                                                        <div class="text-editor inline-editor">
+                                                            <div *ngIf="!empty(hotel_logo); else default_hotel_logo"
+                                                                [innerHTML]="hotel_logo">
+                                                            </div>
+                                                            <ng-template #default_hotel_logo>
+                                                                <div *ngIf="!empty(general_hotel_logo)">
+                                                                    <img [src]="general_hotel_logo" alt="Hotel Logo">
+                                                                </div>
+                                                            </ng-template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="hotel_column_text_container">
+                                                    <div class="bse-tb-content-wrapper hotel_right_text_container"
+                                                    [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_right_text_container"
+                                        appGlobalStyles>
+                                                        <div class="text-editor inline-editor"
+                                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_right_text"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>
+                                                            <div *ngIf="!empty(hotel_right_text) ; else default_hotel_right_text"
+                                                                [innerHTML]="hotel_right_text">
+                                                            </div>
+                                                            <ng-template #default_hotel_right_text>
+                                                                <div>Add text</div>
+                                                            </ng-template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(hotel_info_group_content_type) && hotel_info_group_content_type && strtolower(hotel_info_group_content_type) == 'image'">
+                                    <div class="hotel_info_image_container content_switch_container" style="text-align: center;">
+                                        <div class="hotel_info_group_image_content_container"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_info_group_image_content_container"
+                                        appGlobalStyles>
+                                                <div class="fullscreen-image-preview">
+                                                    <div *ngIf="!empty(hotel_info_group_image_content_html); else defaultContentSwitchImage"
+                                                        [innerHTML]="hotel_info_group_image_content_html">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(hotel_info_group_content_type) && hotel_info_group_content_type && strtolower(hotel_info_group_content_type) == 'video'">
+                                    <div class="hotel_info_video_container content_switch_container">
+                                        <div class="hotel_info_group_video_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_info_group_video_container_wrapper"
+                                        appGlobalStyles>
+                                                <div
+                                                    class="video_iframe_container hotel_info_video_preview fullscreen-video-preview">
+                                                    <ng-container
+                                                        *ngIf="!empty(hotel_info_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                        <iframe class="fullscreen-iframe"
+                                                            [src]="hotel_info_content_switch_video" frameborder="0"
+                                                            allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                            mozallowfullscreen allowfullscreen></iframe>
+                                                    </ng-container>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                *ngIf="!empty(hotel_info_group_content_type) && hotel_info_group_content_type && strtolower(hotel_info_group_content_type) == 'carousel'">
+                                <div class="hotel_info_carousel_container content_switch_container"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_info_carousel_container"
+                                        appGlobalStyles>
+                                  <div class="content_container_general_carousel_wrapper">
+                                    <swiper-container swiperElement [config]="hotelInfoGroupCarouselOptions" init="false">
+                                      <swiper-slide
+                                        *ngFor="let slide of hotel_info_group_carousel_items; let index = index">
+                                        <div class="slide_item edit-element-link">
+                                          <ng-container *ngIf="slide.type == 'image'">
+                                            <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                          </ng-container>
+                                          <ng-container *ngIf="slide.type == 'video'">
+                                            <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                              allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                              allowfullscreen></iframe>
+                                          </ng-container>
+                                        </div>
+                                      </swiper-slide>
+                                    </swiper-container>
+                                    <ng-container *ngIf="count(hotel_info_group_carousel_items) > 1">
+                                      <div class="carousel-nav-control hotel-info-group-carousel-prev prev slick-arrow paragraph-16 paragraph-16" aria-label="Prev" role="button">
+                                        <img [src]="slide_previous_icon" alt="Prev" />
+                                      </div>
+                                      <div class="carousel-nav-control hotel-info-group-carousel-next next slick-arrow paragraph-16" aria-label="Next" role="button">
+                                        <img [src]="slide_next_icon" alt="Next" />
+                                      </div>
+                                    </ng-container>
+                                  </div>
+                                </div>
+                              </ng-container>
+
+                                </div>
+
+                            </div>
+
+                            <div class="accommodation_text_wrapper">
+                                <ng-container
+                                    *ngIf="!empty(accommodation_text_info_group_content_type) && accommodation_text_info_group_content_type && strtolower(accommodation_text_info_group_content_type) == 'text'">
+                                    <div class="accommodation_text_info_container">
+                                        <div class="hotel_accomodation_text_main_container paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="accommodation_text_container"
+                                        appGlobalStyles>
+                                        <div class="text-editor inline-editor paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="accommodation_text"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                        appGlobalStyles>
+                                            <div *ngIf="!empty(accommodation_text); else default_accommodation_text"
+                                                [innerHTML]="accommodation_text">
+
+                                            </div>
+                                            <ng-template #default_accommodation_text>
+                                                <div style="font-weight:600;font-size:16px;">
+                                                    {{current_event_city}}
+                                                </div>
+                                                <br />
+                                                <div class="paragraph-16">Accommodations for the {{current_event_title}} from
+                                                    {{current_event_start}} - {{current_event_end}}. If you
+                                                    choose
+                                                    to extend
+                                                    your stay before or after those dates, you would be choosing
+                                                    to
+                                                    pay for
+                                                    the extra days on your own. Subject to availability.</div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(accommodation_text_info_group_content_type) && accommodation_text_info_group_content_type && strtolower(accommodation_text_info_group_content_type) == 'image'">
+                                    <div class="hotel_accomodation_image_container content_switch_container" style="text-align: center;">
+                                        <div class="hotel_accomodation_image_content_container paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_accomodation_image_content_container"
+                                        appGlobalStyles>
+                                            <div class="fullscreen-image-preview">
+                                                <div *ngIf="!empty(hotel_accomodation_image_content_html); else defaultContentSwitchImage"
+                                                    [innerHTML]="hotel_accomodation_image_content_html">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="!empty(accommodation_text_info_group_content_type) && accommodation_text_info_group_content_type && strtolower(accommodation_text_info_group_content_type) == 'video'">
+                                    <div class="hotel_accomodation_video_container content_switch_container">
+                                        <div class="accommodation_text_main_video_container_wrapper"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="accommodation_text_main_video_container_wrapper"
+                                        appGlobalStyles>
+                                            <div
+                                                class="video_iframe_container accommodation_text_video_preview fullscreen-video-preview">
+                                                <ng-container
+                                                    *ngIf="!empty(hotel_accomodation_text_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                                                    <iframe class="fullscreen-iframe"
+                                                        [src]="hotel_accomodation_text_content_switch_video" frameborder="0"
+                                                        allow="autoplay; fullscreen;" webkitallowfullscreen
+                                                        mozallowfullscreen allowfullscreen></iframe>
+                                                </ng-container>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container
+                                *ngIf="!empty(accommodation_text_info_group_content_type) && accommodation_text_info_group_content_type && strtolower(accommodation_text_info_group_content_type) == 'carousel'">
+                                <div class="hotel_accomodation_text_carousel_container content_switch_container" 
+                                [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="hotel_accomodation_text_carousel_container"
+                                        appGlobalStyles>
+                                  <div class="content_container_general_carousel_wrapper">
+                                    <swiper-container swiperElement [config]="hotelAccomodationTextCarouselOptions" init="false">
+                                      <swiper-slide
+                                        *ngFor="let slide of hotel_accomodation_text_carousel_items; let index = index">
+                                        <div class="slide_item edit-element-link">
+                                          <ng-container *ngIf="slide.type == 'image'">
+                                            <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                                          </ng-container>
+                                          <ng-container *ngIf="slide.type == 'video'">
+                                            <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                                              allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                                              allowfullscreen></iframe>
+                                          </ng-container>
+                                        </div>
+                                      </swiper-slide>
+                                    </swiper-container>
+                                    <ng-container *ngIf="count(hotel_accomodation_text_carousel_items) > 1">
+                                      <div class="carousel-nav-control accommodation_text_carousel_prev prev slick-arrow paragraph-16" aria-label="Prev" role="button">
+                                        <img [src]="slide_previous_icon" alt="Prev" />
+                                      </div>
+                                      <div class="carousel-nav-control accommodation_text_carousel_next next slick-arrow paragraph-16" aria-label="Next" role="button">
+                                        <img [src]="slide_next_icon" alt="Next" />
+                                      </div>
+                                    </ng-container>
+                                  </div>
+                                </div>
+                              </ng-container>
+
+                            </div>
+
+                            <app-inline-spinner *ngIf="isLoadingForm" [spinnerMessage]="'Fetching form...'"></app-inline-spinner>
+                            <div class="information registration_form_fields_container has_full_width_label">
+                                <ng-container>
+                                    <form [formGroup]="attendeeForm" id="attendeeForm">
+                                        <ng-container *ngIf="showAdditionalDatesField">
+                                            <div class="additional-dates">
+                                                <div class="form-wrap content registration_form_wrapper paragraph-16">
+                                                    <ng-container
+                                                        *ngIf="groupedFields && groupedFields['additional dates'] && isArray(groupedFields['additional dates']) && !empty(groupedFields['additional dates'])">
+                                                        <div class="row form_field_row_holder paragraph-16">
+                                                            <app-form-field-item
+                                                                *ngFor="let mainAttendeeFormField of groupedFields['additional dates']"
+                                                                [formFieldData]="mainAttendeeFormField"
+                                                                [postErrors]="postErrors"
+                                                                [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                                                                [hasAttendeeTypeField]="hasAttendeeTypeField"
+                                                                [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                                (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                                'col-xs-12 col-left form_field_col_holder form-item',
+                                (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                                (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                                (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                                (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                                ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date', 'textarea'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-12 col-xs-12' : '',
+                                ]"></app-form-field-item>
+                                                        </div>
+                                                    </ng-container>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                        <div class="form-wrap content registration_form_wrapper">
+                                            <ng-container
+                                                *ngIf="groupedFields && groupedFields['hotel information'] && isArray(groupedFields['hotel information']) && !empty(groupedFields['hotel information'])">
+                                                <div class="row form_field_row_holder paragraph-16">
+                                                    <app-form-field-item
+                                                        *ngFor="let mainAttendeeFormField of groupedFields['hotel information']"
+                                                        [formFieldData]="mainAttendeeFormField"
+                                                        [postErrors]="postErrors"
+                                                        [attendeeData]="mainAttendeeFormFieldsAttendeeData"
+                                                        [hasAttendeeTypeField]="hasAttendeeTypeField"
+                                                        [attendeeFormGroupRef]="attendeeForm" [ngClass]="[
+                              (postErrors && !empty(postErrors) && !empty(postErrors[mainAttendeeFormField['machine_name']])) ? 'has-error' : '',
+                              'col-xs-12 col-left form_field_col_holder form-item',
+                              (!empty(mainAttendeeFormField['machine_name'])?underscore(mainAttendeeFormField['machine_name']):''),
+                              (!empty(mainAttendeeFormField['type']) && strtolower(mainAttendeeFormField['type'])==='image_upload')?'image-upload-field':'',
+                              (isBoolean(mainAttendeeFormField['is_attendee_type_field']) && mainAttendeeFormField['is_attendee_type_field'])?'attendee_type_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              (isBoolean(mainAttendeeFormField['is_teams_field']) && mainAttendeeFormField['is_teams_field'])?'team_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              (isBoolean(mainAttendeeFormField['is_company_field']) && mainAttendeeFormField['is_company_field'])?'company_field'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              (isBoolean(mainAttendeeFormField['is_guest_number_control_field']) && mainAttendeeFormField['is_guest_number_control_field'])?'number_to_register_holder'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'])?'adult_field_class':'',
+                              (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_name_field']) && mainAttendeeFormField['is_name_field'])?'name_field_box name_field_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              (isBoolean(mainAttendeeFormField['is_guest_form']) && mainAttendeeFormField['is_guest_form'] && isBoolean(mainAttendeeFormField['is_relationship_field']) && mainAttendeeFormField['is_relationship_field'])?'relationship_box relationship_box'+(isString(mainAttendeeFormField['current_index'])?trim(mainAttendeeFormField['current_index']):''):'',
+                              ((!empty(mainAttendeeFormField['type']) && inArray(mainAttendeeFormField['type'], ['text', 'select', 'checkbox', 'radio', 'date', 'textarea'])) && (empty(mainAttendeeFormField['guest_number_control']) || strtoupper(mainAttendeeFormField['guest_number_control']) !== 'YES')) ? 'col-sm-6' : '',
+                              ]"></app-form-field-item>
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </form>
+                                </ng-container>
+                            </div>
+                        </div>
+
+
+                        <div class="registration_section_container">
+
+                            <div class="required-guide-wrapper">
+                                <div class="bse-tb-content-wrapper required_text_wrapper paragraph-16"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="required_text_wrapper"
+                                        appGlobalStyles>
+                                    <div class="text-editor inline-editor" data-output_input_element="required_text"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="required_text"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles>
+                                        <div *ngIf="!empty(required_text); else default_required_text"
+                                            [innerHTML]="required_text">
+
+                                        </div>
+                                        <ng-template #default_required_text>
+                                            <p class="required-guide paragraph-16" style="text-align: center"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="label"
+                                            appGlobalStyles>
+                                                Required fields<span class="required-star">*</span>
+                                            </p>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="continue-buttons">
+                                <ng-container *ngIf="isMainAttendee">
+                                    <div class="bse-tb-content-wrapper back_button_container paragraph-16"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="back_button_container"
+                                            appGlobalStyles
+                                        data-visibility_toggle_type='inline'>
+                                        <button type="button" class="back button edit-element-link paragraph-16"
+                                            (click)="handleRegistrationFormSubmission(FormSubmissionActionType.back)"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="back_button"
+                                            appGlobalStyles
+                                            data-global_style_background="secondary_color"
+                                            data-global_style_border_color="secondary_color"
+                                            data-global_style_color="primary_color"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')">
+                                            <i class="fa fa-angle-double-left"></i> Back
+                                        </button>
+                                    </div>
+                                    <div class="bse-tb-content-wrapper save_and_complete_later_button_wrapper paragraph-16"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="save_and_complete_later_button_wrapper"
+                                            appGlobalStyles
+                                        data-visibility_toggle_type='inline' *ngIf="save_and_complete_enabled">
+                                        <button type="button"
+                                            (click)="handleRegistrationFormSubmission(FormSubmissionActionType.saveAndCompleteLater)"
+                                            class="save button edit-element-link paragraph-16"
+                                            [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="save_button"
+                                            data-global_style_background="secondary_color"
+                                            data-global_style_border_color="accent_color_2"
+                                            data-global_style_color="accent_color_2"
+                                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                            appGlobalStyles>Save
+                                            And Complete Later</button>
+                                    </div>
+                                </ng-container>
+                                <div class="bse-tb-content-wrapper continue_button_wrapper paragraph-16"
+                                [global_styles]="currentTemplateGlobalStyles"
+                                            [content_styles]="$content_styles"
+                                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                            [current_template_last_updated]="currentTemplateLastUpdated"
+                                            content_style_key="continue_button_wrapper"
+                                            appGlobalStyles
+                                    data-visibility_toggle_type='inline'>
+                                    <button type="button" (click)="handleRegistrationFormSubmission()"
+                                        class="continue button selected edit-element-link paragraph-16"
+                                        [global_styles]="currentTemplateGlobalStyles"
+                                        [content_styles]="$content_styles"
+                                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                        [current_template_last_updated]="currentTemplateLastUpdated"
+                                        content_style_key="continue_button"
+                                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                                        appGlobalStyles
+                                        >{{has_next_page
+                                        ? 'Continue': 'Submit'}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

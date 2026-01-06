@@ -1,0 +1,113 @@
+<div class="information registration_form_fields_container printable">
+	<div class="w-100" *ngIf="agendaItems">
+		<div class="activities_heading_button_containers" *ngIf="!empty(agendaItems)">
+			<swiper-container #sponsorsRef swiperElement [config]="meetingGalleryConfig" class="carousel-content-1 slick-carousel slick-initialized slick-slider" init="false">
+				<swiper-slide *ngFor="let date of agendaItems['data'] | keyvalue" class="swiper-wrapper">
+					<div>
+						<div class="swiper-slide slick-slide " aria-hidden="false">
+							<div>
+								<div class="agenda-dates slide agenda-dates-filter edit-element-link heading-18"
+								[class]="isActiveAccordion(getAgendaHeading($any(date.key))) ? 'active' : ''"
+								[global_styles]="currentTemplateGlobalStyles"
+								[content_styles]="$content_styles" 
+                                [mobile_content_styles]="$content_mobile_styles" 
+								[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+								[current_template_last_updated]="currentTemplateLastUpdated"
+								[content_style_key]="isActiveAccordion(getAgendaHeading($any(date.key))) ? 'active_agenda_date_tab' :  'agenda_date_tabs'" 
+								[attr.data-global_style_background]="isActiveAccordion(getAgendaHeading($any(date.key))) ? 'primary_color' : 'secondary_color'"
+								[attr.data-global_style_border_color]="isActiveAccordion(getAgendaHeading($any(date.key))) ? 'primary_color' : 'primary_color'"
+								[attr.data-global_style_color]="isActiveAccordion(getAgendaHeading($any(date.key))) ? 'secondary_color' : 'primary_color'"
+								[data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+								appGlobalStyles 
+								(click)="toggleAccordion(getAgendaHeading($any(date.key)))">
+									<span>{{ getAgendaHeading($any(date.key)) }}
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</swiper-slide>
+			</swiper-container>
+			<div class="nav-container" >
+				<div *ngIf="!empty(agendaItems)"
+					[global_styles]="currentTemplateGlobalStyles"
+					[content_styles]="$content_styles" 
+					[mobile_content_styles]="$content_mobile_styles" 
+					[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+					[current_template_last_updated]="currentTemplateLastUpdated"
+					content_style_key="agenda_header_carousel_nav" 
+					data-global_style_background="accent_color_1"
+					data-global_style_border_color="primary_color"
+					data-global_style_color="primary_color"
+					appGlobalStyles
+					class="swiper-button-prev carousel-nav nav-left edit-element-link">
+						<div class="ion-chevron-left carousel-arrow-icon-left"> <i
+								class="fa fa-angle-left carousel-arrow-icon-left"></i> </div>
+					</div>
+					<div *ngIf="!empty(agendaItems)" 
+					[global_styles]="currentTemplateGlobalStyles"
+					[content_styles]="$content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles" 
+					[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+					[current_template_last_updated]="currentTemplateLastUpdated"
+					content_style_key="agenda_header_carousel_nav" 
+					data-global_style_background="accent_color_1"
+					data-global_style_border_color="primary_color"
+					data-global_style_color="primary_color"
+					appGlobalStyles
+					class="swiper-button-next carousel-nav nav-right edit-element-link">
+						<div class="ion-chevron-right carousel-arrow-icon-right"> <i class="fa fa-angle-right"></i>
+						</div>
+					</div>
+			</div>
+		</div>
+
+		<div class="activities_wrapper" #accordionContainer>
+			<!-- Loop through each grouped activity for each day -->
+			<div *ngFor="let date of agendaItems['data'] | keyvalue">
+				<div ngbAccordion class="accordion" [closeOthers]="true" #accordion="ngbAccordion">
+					<div ngbAccordionItem="{{getAgendaHeading($any(date.key))}}" class="accordion-item" [collapsed]="!isActiveAccordion(getAgendaHeading($any(date.key)))">
+						<div ngbAccordionHeader class="accordion-header heading-18" (click)="toggleAccordion(getAgendaHeading($any(date.key)))">
+							<button ngbAccordionToggle class="" 
+							[global_styles]="currentTemplateGlobalStyles"
+							[content_styles]="$content_styles" 
+                            [mobile_content_styles]="$content_mobile_styles" 
+							[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+							[current_template_last_updated]="currentTemplateLastUpdated"
+							content_style_key="accordion_button" 
+							data-global_style_color="primary_color"
+							data-global_style_border_color="primary_color"
+							data-global_style_background="secondary_color"
+							appGlobalStyles>
+								<span class="header_nav_icon"
+									[global_styles]="currentTemplateGlobalStyles"
+									[content_styles]="$content_styles" 
+                                	[mobile_content_styles]="$content_mobile_styles" 
+									[lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+									[current_template_last_updated]="currentTemplateLastUpdated"
+									content_style_key="agenda_accordion_header_icon_container" 
+									data-global_style_background="accent_color_1"
+									data-global_style_border_color="primary_color"
+									data-global_style_color="primary_color"
+									appGlobalStyles
+									[class.toggle-accordion-icon]="activeAccordionItem === getAgendaHeading($any(date.key))">
+								<i class="fa fa-angle-down"></i></span>
+								
+								{{getAgendaHeading($any(date.key))}}</button>
+						</div>
+						<div ngbAccordionCollapse class="accordion-collapse">
+							<div ngbAccordionBody class="accordion-body" *ngIf="date.value">
+								<ng-template>
+									<app-agenda-daily-item class="daily_contanier d-block" *ngFor="let item of $any(date.value)" [agenda_item]="item"></app-agenda-daily-item>
+								</ng-template>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="empty-message" *ngIf="empty(agendaItems)">
+		There are currently no Agenda Items
+	</div>
+</div>

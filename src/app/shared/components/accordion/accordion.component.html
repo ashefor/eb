@@ -1,0 +1,26 @@
+<section class="accordion">
+    <div *ngFor="let item of items;index as i"
+      class="accordion__item mb-3" [class.disabled]="item.disabled" [class.active]="expanded.has(i)">
+      <ng-container
+        [ngTemplateOutlet]="(item?.customHeader?.templateRef || defaultHeader)"
+        [ngTemplateOutletContext]="{$implicit: item, index: i, toggle: getToggleState(i)}"></ng-container>
+      <div class="accordion__content" [class.expanded]="expanded.has(i)" [@contentExpansion]="expanded.has(i) ? 'expanded':'collapsed'">
+        <ng-container *ngTemplateOutlet="item?.content?.templateRef || null"></ng-container>
+      </div>
+    </div>
+  </section>
+
+  <ng-template #defaultHeader let-item let-index="index">
+    <header class="accordion__header"
+      (click)="item.disabled ? {} :toggleState(index)">
+      <ng-container *ngTemplateOutlet="item?.customTitle?.templateRef || defaultTitle"></ng-container>
+      <button *ngIf="showToggleIcon" class="accordion__toggle-btn text-white" [disabled]="item.disabled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+      </button>
+    </header>
+    <ng-template #defaultTitle>
+      <p class="accordion__title">{{item?.title}}</p>
+    </ng-template>
+  </ng-template>

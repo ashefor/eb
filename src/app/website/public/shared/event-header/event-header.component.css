@@ -1,0 +1,33 @@
+.event-app-header-layout { position: relative; width: 100%; background-image: url("/assets/images/header-background.png"); background-repeat: no-repeat; background-size: cover; background-position: center; /* padding-bottom: 243px; */}
+.header { display: flex; flex-direction: column; justify-content: center; align-items: center;  padding-top: 72px; padding-bottom: 68px;}
+.header .placeholder-image { width: 100%; max-width: 320px; height: 96px; margin-bottom: 24px;}
+.event-name { font-size: 32px; line-height: 40px; color: #313136; margin-bottom: 17px; font-weight: bold; font-family: 'Rammetto One', sans-serif;}
+.event-info .event-date { font-size: 24px; line-height: 40px; font-weight: 600; font-family: 'Lexend', sans-serif;}
+.event-info .event-venue { font-size: 24px; line-height: 32px; font-family: 'Lexend', sans-serif; font-weight: 300;}
+.event-app-header-layout::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* background-image: url('/assets/images/header-background.png'); */
+    opacity: 0.5;
+    z-index: -1;
+  }
+  
+  @media only screen and (max-width: 1024px ) {
+    .header { 
+      padding-left: 16px;
+      padding-right: 16px;
+      text-align: center;
+    }
+  }
+
+  @media only screen and (max-width: 767px ) {
+    .header { 
+      padding-left: 16px;
+      padding-right: 16px;
+      text-align: center;
+    }
+  }

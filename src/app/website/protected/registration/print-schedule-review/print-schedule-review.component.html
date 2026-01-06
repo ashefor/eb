@@ -1,0 +1,110 @@
+<div>
+    <div>
+        <div class="registration_content_section">
+            <div class="">
+                <div class="registration_main_content reg">
+                    <div class="personal-information registration_section_container schedule-review-main-container"
+                        style="max-width: 1200px;"
+                    >
+                        <ng-container *ngIf="(!empty(parsedAgendaRecords) && isArray(parsedAgendaRecords) && parsedAgendaRecords.length > 0); else no_agendas_template">
+                            <div class="category-title-print-container">
+                                <div class="category-template-text">
+                                    {{ categoryName }} - {{ agendaTemplateName }}
+                                </div>
+
+                                <div class="print-button-holder">
+                                    <div class="print-text-copy">
+                                        Print Schedule:
+                                    </div>
+                                    <div class="print-button-holder" (click)="printPage()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="103.287" height="32" viewBox="0 0 103.287 32">
+                                            <g id="Group_59943" data-name="Group 59943" transform="translate(-1413 -90)">
+                                                <rect id="Rectangle_186793" data-name="Rectangle 186793" width="103.287" height="32" transform="translate(1413 90)" fill="#313136"/>
+                                                <g id="Group_59942" data-name="Group 59942" transform="translate(8 96.867)">
+                                                <text id="Print" transform="translate(1467.287 14.132)" fill="#fff" font-size="14" font-family="Lexend-SemiBold, Lexend" font-weight="600"><tspan x="-16" y="0">Print</tspan></text>
+                                                <g id="print-2" data-name="print" transform="translate(1429 3)">
+                                                    <path id="Path_98833" data-name="Path 98833" d="M3.066,11.243h7.154V9.2H3.066Zm0-5.11h7.154V3.066H8.943A.763.763,0,0,1,8.176,2.3V1.022H3.066Zm9.2.511A.518.518,0,1,0,12.113,7,.491.491,0,0,0,12.265,6.643Zm1.022,0V9.965a.259.259,0,0,1-.256.256H11.243V11.5a.763.763,0,0,1-.767.767H2.811a.763.763,0,0,1-.767-.767V10.221H.256a.246.246,0,0,1-.18-.076A.246.246,0,0,1,0,9.965V6.643A1.476,1.476,0,0,1,.451,5.561,1.476,1.476,0,0,1,1.533,5.11h.511V.767A.739.739,0,0,1,2.268.224.739.739,0,0,1,2.811,0H8.176a1.843,1.843,0,0,1,.7.16,1.858,1.858,0,0,1,.607.383L10.7,1.757a1.858,1.858,0,0,1,.383.607,1.843,1.843,0,0,1,.16.7V5.11h.511a1.54,1.54,0,0,1,1.533,1.533Z" fill="#fff"/>
+                                                </g>
+                                                </g>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="">
+                                <div class="section_item" *ngFor="let day of parsedAgendaRecords">
+                                    <div class="section_item_caption heading-20">
+                                        {{ day['displayDate'] }}
+                                    </div>
+                                    <table>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Participants</th>
+                                            <th *ngIf="day['showSubtitle']">Subtitle</th>
+                                            <th *ngIf="day['showLocation']">Location</th>
+                                            <th *ngIf="day['showHost']">Host</th>
+                                        </tr>
+                                        <tr *ngFor="let agenda of day['agendaItems']">
+                                            <td>
+                                                {{ agenda['start_time'] }} - {{ agenda['end_time'] }}
+                                            </td>
+                                            <td>
+                                                <div class="participants-list" *ngIf="!empty(agenda['participants']) && isArray(agenda['participants']) && agenda['participants'].length > 0">
+                                                    <span *ngFor="let p of agenda['participants']; let i = index">
+                                                        {{ p.first_name }} {{ p.last_name }}
+                                                        <span *ngIf="p.title || p.company">
+                                                            - 
+                                                            <span *ngIf="p.title">{{ p.title }}</span>
+                                                            <span *ngIf="p.title && p.company">, </span>
+                                                            <span *ngIf="p.company">{{ p.company }}</span>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td *ngIf="day['showSubtitle']">{{ agenda['sub_title'] }}</td>
+                                            <td *ngIf="day['showLocation']">{{ agenda['location'] }}</td>
+                                            <td *ngIf="day['showHost']">
+                                                <div class="participants-list" *ngIf="!empty(agenda['hosts_data']) && isArray(agenda['hosts_data']) && agenda['hosts_data'].length > 0">
+                                                    <span *ngFor="let h of agenda['hosts_data']; let i = index">
+                                                        {{ h.first_name }} {{ h.last_name }}
+                                                        <span *ngIf="h.title || h.company">
+                                                            - 
+                                                            <span *ngIf="h.title">{{ h.title }}</span>
+                                                            <span *ngIf="h.title && h.company">, </span>
+                                                            <span *ngIf="h.company">{{ h.company }}</span>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <ng-template #no_agendas_template>
+                            <div class="no-agendas-container" [global_styles]="currentTemplateGlobalStyles"
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="no_agendas_container" appGlobalStyles>
+                                <div class="no-agendas-text"
+                                    [global_styles]="currentTemplateGlobalStyles"
+                                    [content_styles]="$content_styles"
+                                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                    [current_template_last_updated]="currentTemplateLastUpdated"
+                                    content_style_key="no_agendas_text"
+                                    data-global_style_color="primary_color"
+                                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                    appGlobalStyles
+                                >
+                                    <div style="text-align: center;">There are no agendas currently available for this category.</div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

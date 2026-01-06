@@ -1,0 +1,24 @@
+.elliptical_blast_template .template-header { display: none; }
+.elliptical_blast_template .top_section { display: none; }
+.elliptical_blast_template .tabs_section { display: none; }
+.elliptical_blast_template .registration-nav { display: none; }
+.elliptical_blast_template .registration_content_section {margin-top: 30px; margin-bottom: 30px;}
+app-footer { display: none; }
+app-header { display: none; }
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .elliptical_blast_template .template-main-container .template-main-container-inner .schedule-review-main-container .category-title-print-container .print-button-holder {display: none;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item .section_item_caption {height: 30px; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; background-color: #313136; width: 100%; font-size: 18px; line-height: 1.5; letter-spacing: 0.9px; color: white; font-family: 'IBMPlexSans', sans-serif; text-align: left; font-weight: bold; padding-left: 20px; padding-right: 20px;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table {width: 100%; border-collapse: collapse;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr {border-bottom: 1px solid #313136;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr:first-of-type {background-color: #E6E6E6; border: 1px solid #313136;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr:last-of-type {border-bottom: none;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr th {padding: 6px 20px; font-size: 14px;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr td {padding: 6px 20px; font-size: 11px;}
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr td, .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr th { font-family: 'IBMPlexSans', sans-serif; font-weight: bold; text-align: left; min-width: 150px; }
+    .elliptical_blast_template .template-main-container .template-main-container-inner .section_item table tr td .participants-list {display: flex; flex-direction: row; flex-wrap: wrap; column-gap: 14px; row-gap: 8px;}
+}

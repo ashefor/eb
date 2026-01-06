@@ -1,0 +1,242 @@
+<ng-template #defaultContentSwitchImage>
+  <div
+    *ngIf="!empty($general_template_design_settings['header_1']) && !empty($general_template_design_settings['header_1']['event_logo'])"
+    [innerHTML]="$general_template_design_settings['header_1']['event_logo']">
+  </div>
+</ng-template>
+
+<ng-template #defaultContentSwitchVideoThumbnail>
+  <img style="width: 100%;"
+    src="https://d3bp9g7eptramp.cloudfront.net/self_config/assets/images/default-video-thumbnail.png"
+    alt="default video thumbnail">
+</ng-template>
+
+<div class="elliptical_blast_template agenda_page">
+  <app-event-details-heading></app-event-details-heading>
+  <div class="template-main-container">
+    <div class="template-main-container-inner agenda">
+
+      <section class="top_section">
+        <div>
+          <div class="registration_header_section_container" 
+            [global_styles]="currentTemplateGlobalStyles"
+            [content_styles]="$content_styles" 
+            [mobile_content_styles]="$content_mobile_styles"
+            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+            [current_template_last_updated]="currentTemplateLastUpdated"
+            content_style_key="registration_header_section_container" 
+            data-global_style_color="secondary_color"
+            data-global_style_background="primary_color" 
+            appGlobalStyles>
+            <div class="page_section_container">
+
+              <ng-container
+                *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'text'">
+                <div class="agenda_header_text_main_container">
+                  <div class="agenda_page_title_container heading-24" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="agenda_page_title_container" 
+                    data-global_style_color="accent_color_1"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')" appGlobalStyles>
+                    <div class="heading-title text-editor inline-editor  ">
+                      <div class="">
+                        <div class="heading-20">
+                          <div [innerHTML]="agenda_page_title_text"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+
+              <ng-container
+                *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'image'">
+                <div class="agenda_header_image_main_container content_switch_container">
+                  <div class="agenda_info_group_image_content_container" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="agenda_info_group_image_content_container" 
+                    appGlobalStyles>
+                    <div class="fullscreen-image-preview">
+                      <div *ngIf="!empty(page_header_content_switch_image) ; else defaultContentSwitchImage"
+                        [innerHTML]="page_header_content_switch_image">
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container
+                *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'video'">
+                <div class="agenda_header_main_video_container content_switch_container">
+                  <div class="agenda_header_main_video_container_wrapper" 
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles" 
+                    [mobile_content_styles]="$content_mobile_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="agenda_header_main_video_container_wrapper" 
+                    appGlobalStyles>
+                    <div class="video_iframe_container page_header_video_preview fullscreen-video-preview">
+                      <ng-container
+                        *ngIf="!empty(page_header_content_switch_video); else defaultContentSwitchVideoThumbnail">
+                        <iframe class="fullscreen-iframe" [src]="page_header_content_switch_video" frameborder="0"
+                          allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                          allowfullscreen></iframe>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container
+                *ngIf="!empty(page_header_group_content_type) && page_header_group_content_type && strtolower(page_header_group_content_type) == 'carousel'">
+                <div class="content_switch_container agenda_header_info_carousel_container"
+                  [global_styles]="currentTemplateGlobalStyles" 
+                  [content_styles]="$content_styles"
+                  [mobile_content_styles]="$content_mobile_styles"
+                  [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                  [current_template_last_updated]="currentTemplateLastUpdated"
+                  content_style_key="agenda_header_info_carousel_container" 
+                  appGlobalStyles>
+                  <div class="content_container_general_carousel_wrapper">
+                    <swiper-container swiperElement [config]="agendaInfoHeaderContentCarouselOptions" init="false">
+                      <swiper-slide *ngFor="let slide of agenda_info_header_carousel_items; let index = index">
+                        <div class="slide_item edit-element-link">
+                          <ng-container *ngIf="slide.type == 'image'">
+                            <img [src]="slide.link | useCloudfrontUrl" class="w-100" [alt]="'Slide ' + index" srcset="">
+                          </ng-container>
+                          <ng-container *ngIf="slide.type == 'video'">
+                            <iframe class="fullscreen-iframe" [src]="slide.link | safeUrl" frameborder="0"
+                              allow="autoplay; fullscreen;" webkitallowfullscreen mozallowfullscreen
+                              allowfullscreen></iframe>
+                          </ng-container>
+                        </div>
+                      </swiper-slide>
+                    </swiper-container>
+                    <ng-container *ngIf="count(agenda_info_header_carousel_items) > 1">
+                      <div class="carousel-nav-control prev agenda_header_carousel_prev slick-arrow" aria-label="Prev"
+                        role="button">
+                        <img [src]="slide_previous_icon" alt="Prev" />
+                      </div>
+                      <div class="carousel-nav-control next agenda_header_carousel_next slick-arrow" aria-label="Next"
+                        role="button">
+                        <img [src]="slide_next_icon" alt="Next" />
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="body_container_section">
+        <div class="body_container" 
+          [global_styles]="currentTemplateGlobalStyles" 
+          [content_styles]="$content_styles"
+          [mobile_content_styles]="$content_mobile_styles"
+          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+          [current_template_last_updated]="currentTemplateLastUpdated" 
+          content_style_key="body_container"
+          data-global_style_background="secondary_color" 
+          data-global_style_color="primary_color" 
+          appGlobalStyles>
+          <div class="registration_content_section">
+            <div class="">
+
+              <div class="registration_main_content reg">
+
+                <div class="page_section_container">
+
+                  <div class="print_agenda_wrapper" *ngIf="!empty(agendaItems)">
+                    <div class="flex_container d-flex">
+                      <div class="msc_text_container">
+                        <div class="top_additional_text paragraph-16"
+                          [global_styles]="currentTemplateGlobalStyles"
+                          [content_styles]="$content_styles"
+                          [mobile_content_styles]="$content_mobile_styles"
+                          [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                          [current_template_last_updated]="currentTemplateLastUpdated"
+                          content_style_key="top_additional_text" 
+                          data-global_style_color="primary_color"
+                          [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                          appGlobalStyles>
+                          <div class="" *ngIf="!empty(top_additional_text_html); else default_additional_text;"
+                            [innerHTML]="top_additional_text_html"></div>
+                          <ng-template #default_additional_text>
+                            <div>Add Text</div>
+                          </ng-template>
+                        </div>
+                      </div>
+
+                      <div class="print_text_button_container d-flex align-items-center gap-1">
+                        <div>
+                          <div class="print_text_container paragraph-16" 
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="print_text_container" 
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                            appGlobalStyles>
+                            <div *ngIf="!empty(print_agenda_text); else default_print_agenda_text"
+                              [innerHTML]="print_agenda_text">
+                            </div>
+                            <ng-template #default_print_agenda_text>
+                              <div>Print Agenda:</div>
+                            </ng-template>
+                          </div>
+                        </div>
+
+                        <div class="print_button_container">
+                          <div class="print_agenda_button_container" 
+                            [global_styles]="currentTemplateGlobalStyles"
+                            [content_styles]="$content_styles"
+                            [mobile_content_styles]="$content_mobile_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="print_agenda_button_container" 
+                            data-global_style_color="primary_color"
+                            appGlobalStyles>
+                            <button type="button" class="print_agenda_button edit-element-link"
+                              [global_styles]="currentTemplateGlobalStyles" 
+                              [content_styles]="$content_styles"
+                              [mobile_content_styles]="$content_mobile_styles"
+                              [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                              [current_template_last_updated]="currentTemplateLastUpdated"
+                              content_style_key="print_agenda_button" 
+                              data-global_style_background="primary_color"
+                              data-global_style_border_color="primary_color" 
+                              data-global_style_color="secondary_color"
+                              [data-global_style_font_family]="(empty(use_default_fonts) ? 'button_font' : '')"
+                              appGlobalStyles (click)="printPage()">
+                              <i class="fa fa-print"></i> Print
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <app-agenda-item></app-agenda-item>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

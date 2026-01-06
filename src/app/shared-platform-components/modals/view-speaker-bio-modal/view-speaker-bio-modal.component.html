@@ -1,0 +1,58 @@
+<div class="gen-popups-panel-wrapper bse-regular-style elliptical_blast_template">
+  <div class="modal-content-x" id="bse_speaker_popup" style="display: block;"
+    [style]="(!empty(primary_color) && !empty(headline_font)) ? 'color:' + primary_color + '; font-family:' + headline_font : ''">
+    <div class="modal-content-body bse-tb-content-wrapper"
+      [style]="(!empty(secondary_color)) ? 'background:' + secondary_color + ';' : ''">
+      <div class="close_modal_hide_container">
+        <span (click)="dismiss()" role="button" class="close-modal edit-element-link bse-tb-content-wrapper"
+          [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_modal_close_icon'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_modal_close_icon']) : 'border: 1px solid ' +accent_color_2+ ';' + 'background:' +accent_color_2+ ';' + 'color: '+secondary_color+ ''">X</span>
+      </div>
+      <div class="modal-body-main">
+        <div class="speaker_popup_inner">
+          <div class="speakers_img_box bse-tb-content-wrapper"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_speakers_img_box'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_speakers_img_box']) : ''">
+            <img [src]="speaker_avatar">
+          </div>
+          <div style="display: flex; flex-direction: row; justify-content: center; column-gap: 12px">
+            <div class="edit-element-link speaker_modal_first_name_wrapper modal_title_header bse-tb-content-wrapper paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_first_name'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_first_name']) : 'color: '+primary_color+ ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')">
+              <div>
+                {{speaker_first_name}}
+              </div>
+            </div>
+            <div class="edit-element-link speaker_modal_last_name_wrapper modal_title_header bse-tb-content-wrapper paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_last_name'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_last_name']) : 'color: '+primary_color+ ';' + ((empty(use_default_fonts) && !empty(headline_font)) ? 'font-family: ' + headline_font + ';' : '')">
+              <div>
+                {{speaker_last_name}}
+              </div>
+            </div>
+          </div>
+
+
+          <div style="display: flex; flex-direction: row; justify-content: center; column-gap: 8px">
+            <div class="edit-element-link speaker_modal_title_wrapper modal_subtitle_header bse-tb-content-wrapper paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_title'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_title']) :'color: '+primary_color+ ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')">
+              <div>
+                {{speaker_title}}
+              </div>
+            </div>
+            <div
+              class="edit-element-link speaker_modal_company_name_wrapper modal_subtitle_header bse-tb-content-wrapper paragraph-16"
+              [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_company_name'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_company_name']) : 'color: '+primary_color+ ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')">
+              <div>
+                {{speaker_company}}
+              </div>
+            </div>
+          </div>
+
+          <div class="edit-element-link speaker_popup_description modal_txt_title bse-tb-content-wrapper paragraph-16"
+            [style]="(!empty(modal_popups) && !empty(modal_popups['content_styles']) && !empty(modal_popups['content_styles']['speaker_modal_popup_description'])) ? createObjectStyles(modal_popups['content_styles']['speaker_modal_popup_description']) : 'color: '+primary_color+ ';' + ((empty(use_default_fonts) && !empty(body_font)) ? 'font-family: ' + body_font + ';' : '')">
+            <div>
+              {{speaker_bio}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="agenda_heading_container heading-18">
+            <div class="agenda_heading"
+                [style]="(!empty($current_template_data) && !empty($current_template_data['content_styles']) && !empty($current_template_data['content_styles']['agenda_heading'])) ? ($current_template_data['content_styles']['agenda_heading'] | objectStyles) : ''">
+                {{agenda_heading}}
+            </div>
+        </div>

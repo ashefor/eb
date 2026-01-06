@@ -1,0 +1,89 @@
+<ng-container *ngIf="!empty(first_agenda_item) && !empty(first_agenda_item['name'])">
+    <div [ngClass]="'accordion agenda_' + date_group" id="agenda_{{ date_group }}">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="{{ date_group }}"
+                style="width:100%;"
+            >
+                <button class="accordion-button activity_accordion_button opened" type="button"
+                    id="activity_day_button_{{ date_group }}"
+                    data-bs-toggle="collapse"
+                    [attr.data-bs-target]="'#accordion_' + date_group"
+                    [attr.data-accordion_target]="'#accordion_' + date_group"
+                    [attr.data-date_group]="date_group"
+                    aria-expanded="false"
+                    [attr.aria-controls]="'accordion_' + date_group"
+                    [attr.data-agenda_accordion]="'agenda_' + date_group"
+                    data-style_output_field_name="content_styles[accordion_button]"
+                    data-background=""
+                    data-border=""
+                    data-color=""
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="accordion_button"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    data-global_style_background="secondary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                    appGlobalStyles
+                    (click)="toggleAccordionBody($event.target)"
+                >
+                    {{ first_agenda_item['display_heading'] }}
+                </button>
+                <span class="header_nav_icon"
+                    data-style_output_field_name="content_styles[agenda_accordion_header_icon_container]"
+                    data-background=""
+                    data-border=""
+                    data-color=""
+                    data-text-align=""
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="agenda_accordion_header_icon_container"
+                    data-global_style_background="accent_color_1"
+                    data-global_style_border_color="primary_color"
+                    data-global_style_color="primary_color"
+                    appGlobalStyles
+                    data-preselected_background=""
+                    data-preselected_border=""
+                    data-global_style_background="accent_color_1"
+                    data-global_style_border_color="primary_color"
+                    data-global_style_color="primary_color"
+                ><i class="button-icon fa-solid fa-angle-up" id="accordion_icon_{{date_group}}"></i></span>
+            </h2>
+            <div id="accordion_{{ date_group }}"
+                class="accordion-collapse collapse-removed activity_accordion_body_container"
+                [attr.aria-labelledby]="date_group"
+                data-bs-parent="#accordionExample"
+                style="width:100%; display: block;"
+            >
+                <div class="accordion-body paragraph-16"
+                    data-style_output_field_name="content_styles[agenda_accordion_body]"
+                    data-background=""
+                    data-border=""
+                    data-color=""
+                    [global_styles]="currentTemplateGlobalStyles"
+                    [content_styles]="$content_styles"
+                    [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                    [current_template_last_updated]="currentTemplateLastUpdated"
+                    content_style_key="agenda_accordion_body"
+                    data-global_style_color="primary_color"
+                    data-global_style_border_color="primary_color"
+                    data-global_style_background="secondary_color"
+                    [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                    appGlobalStyles
+                >
+                    <app-activities-day-group-category class="daily_contanier" *ngFor="let activity_group_by_category of daily_grouped_activities | keyvalue: disableSorting; let isFirst = first"
+                        [activityGroupByCategory]="activity_group_by_category"
+                        [isFirst]="isFirst"
+                        [attendeeData]="attendee_data"
+                        style="width: 100%;"
+                    >
+                    </app-activities-day-group-category>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>

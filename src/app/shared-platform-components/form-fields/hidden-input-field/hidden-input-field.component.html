@@ -1,0 +1,10 @@
+<input
+  type="hidden"
+  readonly="readonly"
+  [attr.name]="(isString(fieldName) && !empty(trim(fieldName))) ? fieldName : null"
+  [attr.value]="(isString(fieldName) && !empty(trim(fieldName))) ? htmlentities(fieldName) : null"
+  [formControl]="!empty(fieldName)?attendeeFormGroupRef.get(fieldName):''"
+  [attr.data-guest_control]="(!empty(dataAttributes['data-guest_control']) && isString(dataAttributes['data-guest_control']) && !empty(trim(dataAttributes['data-guest_control']))) ? dataAttributes['data-guest_control'] : null"
+  [attr.data-value]="(!empty(dataAttributes['data-value']) && isString(dataAttributes['data-value']) && !empty(trim(dataAttributes['data-value']))) ? dataAttributes['data-value'] : null"
+  [attr.data-selected]="(!empty(dataAttributes['data-selected']) && isString(dataAttributes['data-selected']) && !empty(trim(dataAttributes['data-selected']))) ? dataAttributes['data-selected'] : null"
+/>

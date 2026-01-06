@@ -1,0 +1,9 @@
+<div class="" [formGroup]="form">
+  <label [attr.for]="field.machine_name" class="custom-form-label" [ngClass]="field.required_for_frontend == 'Yes' ? 'required': ''">{{field.display_name}}</label>
+  <div class="input-container">
+    <input type="text" [placeholder]="field.placeholder" [formControlName]="field.machine_name" class="custom-form-input" [ngClass]="socialIcon ? 'pr-40': ''">
+  <span class="social-icon" *ngIf="socialIcon">
+    <img [src]="'assets/images/' + socialIcon + '.svg'" alt="" srcset="">
+  </span>
+  </div>
+</div>

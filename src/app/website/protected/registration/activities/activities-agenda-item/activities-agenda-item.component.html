@@ -1,0 +1,162 @@
+<ng-container *ngIf="!empty(agenda_name) && !empty(agenda_id);">
+    <div class="item-schedule activity-item-row custom-radio">
+        <div class="agenda_flex_container d-flex">
+            <ng-container *ngIf="!empty(agenda_image);">
+                <div class="agenda_image_container">
+                    <img [src]="agenda_image" alt="Agenda logo">
+                </div>
+            </ng-container>
+            <div class="agenda_content_container">
+                <div class="activty_title_wrapper">
+                    <div class="agenda_title heading-20" data-style_output_field_name="content_styles[agenda_title]"
+                        [global_styles]="currentTemplateGlobalStyles" 
+                        [content_styles]="$content_styles"
+                        [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                        [current_template_last_updated]="currentTemplateLastUpdated" 
+                        content_style_key="agenda_title"
+                        data-global_style_color="primary_color"
+                        [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                        appGlobalStyles>
+                        {{ agenda_name }}
+                    </div>
+                </div>
+
+                <ng-container *ngIf="!empty(agenda_sub_title);">
+                    <div class="agenda_sub_title_wrapper">
+                        <div class="agenda_sub_title paragraph-16" data-style_output_field_name="content_styles[agenda_sub_title]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_sub_title" 
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                            {{ agenda_sub_title }}
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="!empty(agenda_time)">
+                    <div class="activity_time_wrapper">
+                        <div class="agenda_time heading-20" data-style_output_field_name="content_styles[agenda_time]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated" 
+                            content_style_key="agenda_time"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'headline_font' : '')"
+                            appGlobalStyles>
+                            {{ agenda_time }}
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="capacity_full">
+                    <div class="agenda_no_spot_left_wrapper">
+                        <div class="agenda_no_spot_left_text"
+                            data-style_output_field_name="content_styles[agenda_no_spot_left_text]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_no_spot_left_text" 
+                            data-global_style_color="neutral_color_1"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles (mouseenter)="showNoSpacePopup(agenda_id);">
+                            <ng-container *ngIf="!waiting_list_full; else no_space_left_text">
+                                <span class="paragraph-16">(0 Spot (s) Left | {{ waiting_list_spot_left }} Waitlist)</span>
+                            </ng-container>
+                            <ng-template #no_space_left_text>
+                                <span class="paragraph-16">No more spots available</span>
+                            </ng-template>
+                        </div>
+
+                        <!-- hover popup -->
+                        <div style="display: none;"
+                            class="concurrent-error-container activities_list_with_available_slot_popup has_item_list"
+                            [attr.data-date_group]="agenda_group_date" [attr.data-name_slug]="agenda_name_slug"
+                            [attr.data-activity_id]="agenda_id"
+                            [attr.data-no_space_pop_up_id]="'no_space_pop_up_' + agenda_id">
+                            <div class="concurrent-error-close" (click)="hideNoSpacePopup(agenda_id);">
+                                <p>x</p>
+                            </div>
+                            <div class="available_slot_popup_container paragraph-16 "
+                                data-style_output_field_name="content_styles[available_slot_popup_container]"
+                                [global_styles]="currentTemplateGlobalStyles" 
+                                [content_styles]="$content_styles"
+                                [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                                [current_template_last_updated]="currentTemplateLastUpdated"
+                                content_style_key="available_slot_popup_container"
+                                data-global_style_color="primary_color"
+                                [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                                appGlobalStyles>
+                                <div *ngIf="!empty(activities_list_with_available_slot_popup_html); else default_activities_list_with_available_slot_popup_html"
+                                    [innerHTML]="activities_list_with_available_slot_popup_html">
+                                </div>
+                                <ng-template #default_activities_list_with_available_slot_popup_html>
+                                    <div class="paragraph-16">
+                                        <p>Please consider selecting other available agenda items for this timeframe</p>
+                                        <p class="second-paragraph">Current available times for this agenda item: </p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                            <div class="activities_list_with_available_slot"></div>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="!empty(agenda_location)">
+                    <div class="agenda_location_wrapper">
+                        <div class="agenda_location paragraph-16" data-style_output_field_name="content_styles[agenda_location]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_location" 
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                            {{ agenda_location }}
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="!empty(agenda_host_string)">
+                    <div class="agenda_host_wrapper">
+                        <div class="agenda_host paragraph-16" data-style_output_field_name="content_styles[agenda_host]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated" 
+                            content_style_key="agenda_host"
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles>
+                            {{ agenda_host_string }}
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="agenda_description">
+                    <div class="agenda_description_wrapper">
+                        <div class="agenda_description paragraph-16"
+                            data-style_output_field_name="content_styles[agenda_description]"
+                            [global_styles]="currentTemplateGlobalStyles" 
+                            [content_styles]="$content_styles"
+                            [lasted_updated_global_styling]="lastedUpdatedGlobalStyling"
+                            [current_template_last_updated]="currentTemplateLastUpdated"
+                            content_style_key="agenda_description" 
+                            data-global_style_color="primary_color"
+                            [data-global_style_font_family]="(empty(use_default_fonts) ? 'body_font' : '')"
+                            appGlobalStyles [innerHTML]="agenda_description">
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+        <app-activities-attendee-field-item [agendaItem]="agenda" [attendeeData]="attendee_data">
+        </app-activities-attendee-field-item>
+    </div>
+</ng-container>

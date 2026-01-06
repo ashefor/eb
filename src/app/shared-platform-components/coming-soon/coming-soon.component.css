@@ -1,0 +1,18 @@
+
+.wrap { text-align: center; background:url(/assets/images/no_page_access/bsc_bg.jpg) no-repeat center center; -webkit-background-size: cover; background-size: cover; position: absolute; width: 100%; height: 100%; left: 0; top: 0; }
+.blue { background-color:#EF3340; opacity:0.7; width: 100%; padding: 15% 0 15%; }
+.blue h1 { color:#fff; padding:0 0 0; margin: 0 0 15px; font-size:80px; font-weight: normal;line-height: 90px  }
+.blue h2 { color:#fff; margin: 0 0 15px; padding: 0; font-size:27px; font-weight: normal;line-height: 34px }
+p { color:#666666; margin: 0 0 15px; }
+p a { text-decoration: underline; color:#666666; }
+p a:hover { color:#EF3340; }
+img { display: block; margin: 40px auto; }
+
+@media (max-width: 767px) {
+  .blue { background-color:#EF3340; opacity:0.7; width: 100%; padding: 25% 0 25%; }
+  .blue h1 { color:#fff; padding:0px 20px; margin: 0 0 20px; font-size:40px; font-weight: normal; font-weight: 700 }
+  .blue h2 { color:#fff; margin: 0 0 15px; padding: 0px 20px; font-size:20px; font-weight: normal;line-height: 26px }
+  img { display: block; margin: 60px auto 40px;width: 100%;max-width: 277px }
+  p { color:#666666; margin: 0 0 15px;padding: 0px 20px;line-height: 21px}
+  span {display: block;padding: 0px 20px}
+}
